@@ -766,13 +766,15 @@ textarea { min-height: 72px; resize: vertical; }
 .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 #gal.gal-grid { display: flex; flex-direction: column; gap: 44px; }
 .gal-bike-title { font-size: clamp(24px, 3vw, 34px); margin: 0 0 14px; }
-.gal-photos { display: grid; gap: 14px; }
-.gal-photos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.gal-photos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.gal-photos.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (max-width: 560px) {
-  .gal-photos.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gal-photos.n3 .img:first-child { grid-column: 1 / -1; }
+.gal-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.gal-photos .img { border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .gal-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .rev-card {
@@ -2710,7 +2712,7 @@ $("gal").innerHTML = MEDIA.bikes.map(function(b) {
     '<h3 class="gal-bike-title disp">' + b.name + '</h3>' +
     '<div class="gal-photos n' + b.images.length + '">' +
       b.images.map(function(src, i) {
-        return slot(src, b.name + " " + (i + 1), "4/3", "#2563eb");
+        return slot(src, b.name + " " + (i + 1), "1/1", "#2563eb");
       }).join("") +
     '</div></section>';
 }).join("");
