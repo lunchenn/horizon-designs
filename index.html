@@ -451,6 +451,34 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   margin-top: 18px;
 }
 .pdp-gallery { position: sticky; top: 88px; }
+[hidden] { display: none !important; }
+.multi-box { margin-top: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.multi-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.multi-pick { width: 42px; height: 38px; padding: 2px; border: 1px solid #b8c2d1; border-radius: 6px; background: var(--surface); cursor: pointer; flex-shrink: 0; }
+.multi-hex { flex: 1; font-family: ui-monospace, monospace; text-transform: uppercase; }
+.multi-del { border: 0; background: var(--err-bg); color: var(--err); border-radius: 6px; width: 34px; height: 38px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
+#s-big { position: relative; }
+.gal-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(248,249,251,0.95); color: var(--ink); font-size: 24px; line-height: 1;
+  cursor: pointer; box-shadow: var(--shadow-sm); display: grid; place-items: center;
+}
+.gal-nav:hover { border-color: var(--accent); color: var(--accent); }
+.gal-nav.prev { left: 10px; } .gal-nav.next { right: 10px; }
+.gal-count {
+  position: absolute; right: 12px; bottom: 12px; z-index: 3;
+  background: rgba(17,24,39,0.8); color: #fff; font-size: 12px; font-weight: 700;
+  padding: 3px 9px; border-radius: 99px;
+}
+.pdp-thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pdp-thumbs:empty { display: none; }
+.gal-thumb {
+  width: 64px; height: 64px; padding: 0; border: 2px solid var(--line); border-radius: 8px;
+  overflow: hidden; cursor: pointer; background: var(--surface); opacity: .75; transition: all .15s;
+}
+.gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal-thumb.active, .gal-thumb:hover { border-color: var(--accent); opacity: 1; }
 .pdp-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .kit-chip {
   border: 1px solid var(--line); background: var(--surface);
@@ -1102,7 +1130,7 @@ textarea { min-height: 72px; resize: vertical; }
     <div class="w" style="padding-bottom:72px">
       <div class="collection-toolbar">
         <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted)"><span data-i18n="col_color_lbl">FARBVORSCHAU:</span> <strong id="color-label" style="color:var(--ink)">orange + blue</strong></div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted)"><span data-i18n="col_color_lbl">FARBVORSCHAU:</span> <strong id="color-label" style="color:var(--ink)">Schwarz / Black</strong></div>
           <div class="swatches" id="sw" role="group" aria-label="Color"></div>
         </div>
       </div>
@@ -1169,6 +1197,7 @@ textarea { min-height: 72px; resize: vertical; }
       <div class="pdp-grid">
         <div class="pdp-gallery">
           <div id="s-big"></div>
+          <div class="pdp-thumbs" id="pdp-thumbs"></div>
           <div style="margin-top:16px;font-size:12px;font-weight:700;color:var(--muted)" data-i18n="switch_design">DESIGN WECHSELN:</div>
           <div class="pdp-switcher" id="kit-switcher"></div>
         </div>
@@ -1199,8 +1228,13 @@ textarea { min-height: 72px; resize: vertical; }
           </div>
 
           <div class="form-group">
-            <div class="form-label"><span data-i18n="lbl_color">Color:</span> <span id="cfg-color-name">orange + blue</span></div>
+            <div class="form-label"><span data-i18n="lbl_color">Color:</span> <span id="cfg-color-name">Schwarz / Black</span></div>
             <div class="swatches" id="sw2" role="group" aria-label="Kit Color"></div>
+            <div class="multi-box" id="multi-box" hidden>
+              <div class="cfg-inline-note" data-i18n="multi_note"></div>
+              <div id="multi-rows"></div>
+              <button type="button" class="btn outline sm" id="multi-add" data-i18n="multi_add"></button>
+            </div>
           </div>
 
           <div class="cfg-section-title" data-i18n="sec_bike">BIKE DETAILS</div>
@@ -1762,17 +1796,17 @@ var MEDIA = {
 };
 
 var C = [
-  {n:"orange + blue", h:"#2563eb"},
-  {n:"Rot / Red", h:"#dc2626"},
-  {n:"Violett / Violet", h:"#7c3aed"},
-  {n:"Blau / Blue", h:"#2563eb"},
-  {n:"Türkis / Turquoise", h:"#0891b2"},
-  {n:"Pink", h:"#db2777"},
-  {n:"Gelb / Yellow", h:"#eab308"},
-  {n:"Orange", h:"#ea580c"},
+  {n:"Schwarz / Black", h:"#1f2937"},
   {n:"Weiß / White", h:"#f8fafc"},
+  {n:"Grau / Grey", h:"#6b7280"},
+  {n:"Rot / Red", h:"#dc2626"},
+  {n:"Orange", h:"#ea580c"},
+  {n:"Gelb / Yellow", h:"#eab308"},
   {n:"Grün / Green", h:"#16a34a"},
-  {n:"Schwarz / Black", h:"#1f2937"}
+  {n:"Blau / Blue", h:"#2563eb"},
+  {n:"Violett / Violet", h:"#7c3aed"},
+  {n:"Pink", h:"#db2777"},
+  {n:"Multicolor", h:"#7c3aed", multi:true}
 ];
 
 var DEFAULT_DECALS = [
@@ -1794,7 +1828,10 @@ function getSemiCustomImg(shortName, colorName) {
 var I18N = {
   de: {
     banner: 'GRATIS VERSAND IN DER EU',
-    upload_note: 'Die Fotos werden nicht automatisch übertragen – bitte schick sie nach dem Absenden an <strong>horizondecalsx@gmail.com</strong>.',
+    upload_note: 'Die Fotos werden automatisch mit deiner Anfrage mitgeschickt (max. 5, werden verkleinert). Klappt das nicht, schick sie bitte an <strong>horizondecalsx@gmail.com</strong>.',
+    multi_note: 'Gib bis zu 5 Farben als Hex-Code ein (z. B. #FF5500) oder wähle sie mit dem Farbfeld.',
+    multi_add: '+ Farbe hinzufügen',
+    multi_err: 'Bitte gib bei Multicolor mindestens einen gültigen Hex-Code ein (z. B. #FF5500).',
     nav_home: 'Start', nav_home_full: 'Startseite',
     nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€250,00)',
     nav_full: 'Full Custom', nav_full_full: 'Full Custom (€350,00)',
@@ -1916,7 +1953,7 @@ var I18N = {
     tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
     tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
     tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
-    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten über den Formulardienst Web3Forms an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
+    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über den Formulardienst Web3Forms an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
     priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
     terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof, Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
     terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen ersten Entwurf in max. 48 h. Anpassungen sind bis zu deiner Freigabe inklusive.',
@@ -1948,13 +1985,16 @@ var I18N = {
     dr_send_err: 'Direkter Versand fehlgeschlagen (Web3Forms Key prüfen).',
     dr_copy: 'Anfrage-Text kopieren',
     dr_copied: 'Text kopiert',
-    dr_attach_hint: 'Hinweis: Gewählte Bike-Fotos oder eigene Logos kannst du bei Bedarf zusätzlich an <strong>horizondecalsx@gmail.com</strong> senden.',
+    dr_attach_hint: 'Hinweis: Eigene Logos kannst du bei Bedarf zusätzlich an <strong>horizondecalsx@gmail.com</strong> senden.',
     ty_btn: 'Zurück zur Seite',
     img_lbl: 'Bild'
   },
   en: {
     banner: 'FREE DELIVERY IN THE EU',
-    upload_note: 'Photos are not uploaded automatically – please send them to <strong>horizondecalsx@gmail.com</strong> after submitting.',
+    upload_note: 'Photos are sent along with your inquiry automatically (max. 5, resized). If that fails, please email them to <strong>horizondecalsx@gmail.com</strong>.',
+    multi_note: 'Enter up to 5 colors as hex codes (e.g. #FF5500) or pick them with the color field.',
+    multi_add: '+ Add color',
+    multi_err: 'Please enter at least one valid hex code for Multicolor (e.g. #FF5500).',
     nav_home: 'Home', nav_home_full: 'Home',
     nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€250,00)',
     nav_full: 'Full Custom', nav_full_full: 'Full Custom (€350,00)',
@@ -2076,7 +2116,7 @@ var I18N = {
     tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
     tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
     tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
-    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are sent via the form service Web3Forms to <code>horizondecalsx@gmail.com</code> solely to prepare your design proof, follow up, and deliver if applicable.',
+    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details and any selected bike photos are sent via the form service Web3Forms to <code>horizondecalsx@gmail.com</code> solely to prepare your design proof, follow up, and deliver if applicable.',
     priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
     terms_h1: 'Terms & Notes', terms_p: 'Details on design proof, cart storage, EU shipping and custom fabrication.',
     terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Your decals are saved in the cart so you can review, edit or remove them before submitting. After your inquiry you receive your first proof in max. 48h. Revisions are included until approval.',
@@ -2108,7 +2148,7 @@ var I18N = {
     dr_send_err: 'Direct sending failed (check Web3Forms key).',
     dr_copy: 'Copy Inquiry Text',
     dr_copied: 'Copied',
-    dr_attach_hint: 'Note: Selected bike photos or personal logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
+    dr_attach_hint: 'Note: Custom logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
     ty_btn: 'Back to Site',
     img_lbl: 'Image'
   }
@@ -2180,12 +2220,16 @@ var st = {
   items: initialCart,
   nextId: computedNextId,
   editingId: null,
+  imgIdx: 0,
   cookieConsent: loadCookieConsent(),
   lastText: "",
   lastSubject: "",
   lastPayload: null,
   lastSummaryHtml: "",
-  lastCustomerName: ""
+  lastCustomerName: "",
+  fileObjs: [],
+  fileStore: {},
+  photosHint: false
 };
 
 function esc(x) {
@@ -2225,6 +2269,35 @@ document.addEventListener("keydown", function(e) {
   if (e.key !== "Escape") return;
   closeDrawer(); closeCookieModal(); closeThankYou();
 });
+
+/* Produkt-Galerie: Pfeile, Thumbnails, Tastatur, Wischen */
+function galStep(delta) {
+  var dd = D[st.d];
+  var n = (dd && st.mode !== "full" && dd.images) ? dd.images.length : 0;
+  if (n < 2) return;
+  st.imgIdx = (st.imgIdx + delta + n) % n;
+  render();
+}
+document.addEventListener("click", function(e) {
+  var nb = e.target.closest("[data-gnav]");
+  if (nb) { galStep(+nb.dataset.gnav); return; }
+  var th = e.target.closest("[data-gthumb]");
+  if (th) { st.imgIdx = +th.dataset.gthumb; render(); }
+});
+document.addEventListener("keydown", function(e) {
+  if (st.route !== "product" || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
+  if (e.key === "ArrowLeft") galStep(-1);
+  if (e.key === "ArrowRight") galStep(1);
+});
+(function() {
+  var x0 = null, big = document.getElementById("s-big");
+  big.addEventListener("touchstart", function(e) { x0 = e.touches[0].clientX; }, { passive: true });
+  big.addEventListener("touchend", function(e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) galStep(dx < 0 ? 1 : -1);
+  });
+})();
 
 /* Cookie Banner & Modal Wiring */
 function openCookieModal() {
@@ -2318,7 +2391,70 @@ function slot(src, label, ratio, hex) {
     '</div>';
 }
 
-function kitImg(dIdx, colorName) { return getSemiCustomImg(D[dIdx] ? D[dIdx].short : "", colorName); }
+function kitImg(dIdx, colorName) {
+  var dd = D[dIdx];
+  if (dd && dd.images && dd.images.length) return dd.images[0];
+  return getSemiCustomImg(dd ? dd.short : "", colorName);
+}
+
+var multiColors = ["#ff5500", "#2563eb"];
+function normHex(x) {
+  var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(x || "").trim());
+  if (!m) return "";
+  var h = m[1].toLowerCase();
+  if (h.length === 3) h = h.split("").map(function(ch) { return ch + ch; }).join("");
+  return "#" + h;
+}
+function validMultiHexes() { return multiColors.map(normHex).filter(Boolean); }
+function colorLabel() {
+  if (!C[st.c].multi) return C[st.c].n;
+  var hx = validMultiHexes();
+  return "Multicolor" + (hx.length ? " (" + hx.join(", ") + ")" : "");
+}
+function currentColorHex() { return C[st.c].multi ? (validMultiHexes()[0] || C[st.c].h) : C[st.c].h; }
+function renderMultiBox() {
+  var on = !!C[st.c].multi;
+  $("multi-box").hidden = !on;
+  if (!on) return;
+  $("multi-rows").innerHTML = multiColors.map(function(hx, i) {
+    return '<div class="multi-row">' +
+      '<input type="color" class="multi-pick" data-mi="' + i + '" value="' + (normHex(hx) || "#000000") + '" aria-label="Color ' + (i + 1) + '">' +
+      '<input type="text" class="multi-hex" data-mi="' + i + '" maxlength="7" value="' + esc(hx) + '" placeholder="#FF5500" aria-label="Hex ' + (i + 1) + '">' +
+      (multiColors.length > 1 ? '<button type="button" class="multi-del" data-mdel="' + i + '" aria-label="Remove">✕</button>' : '') +
+    '</div>';
+  }).join("");
+  $("multi-add").hidden = multiColors.length >= 5;
+}
+$("multi-box").addEventListener("input", function(e) {
+  var i = e.target.dataset.mi;
+  if (i === undefined) return;
+  var row = e.target.closest(".multi-row");
+  var hexInp = row.querySelector(".multi-hex");
+  if (e.target.classList.contains("multi-pick")) {
+    multiColors[i] = e.target.value;
+    hexInp.value = e.target.value;
+    hexInp.classList.remove("field-invalid");
+  } else {
+    multiColors[i] = e.target.value.trim();
+    var ok = normHex(e.target.value);
+    e.target.classList.toggle("field-invalid", !ok && !!e.target.value.trim());
+    if (ok) row.querySelector(".multi-pick").value = ok;
+  }
+  $("cfg-color-name").textContent = colorLabel();
+});
+$("multi-box").addEventListener("click", function(e) {
+  var del = e.target.closest("[data-mdel]");
+  if (!del) return;
+  multiColors.splice(+del.dataset.mdel, 1);
+  renderMultiBox();
+  $("cfg-color-name").textContent = colorLabel();
+});
+$("multi-add").onclick = function() {
+  if (multiColors.length >= 5) return;
+  multiColors.push("#ffffff");
+  renderMultiBox();
+  $("cfg-color-name").textContent = colorLabel();
+};
 
 function swatches(el) {
   el.innerHTML = "";
@@ -2326,7 +2462,7 @@ function swatches(el) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "swatch-btn";
-    b.style.background = c.n === "orange + blue" ? "linear-gradient(135deg, #ea580c 50%, #2563eb 50%)" : c.h;
+    b.style.background = c.multi ? "conic-gradient(#dc2626, #eab308, #16a34a, #2563eb, #7c3aed, #dc2626)" : c.h;
     b.title = c.n;
     b.setAttribute("aria-label", c.n);
     b.setAttribute("aria-pressed", i == st.c);
@@ -2348,7 +2484,7 @@ function createProductCard(d) {
     '</div>' +
     '<h3 class="product-title">' + d.n + '</h3>' +
     '<div class="product-meta"><span>' + (t("card_sub") + ': ' + C[st.c].n) + '</span><span class="product-price">' + fmtEur(d.price || PRICE_SEMI) + '</span></div>';
-  card.onclick = function() { st.d = d.id; st.mode = "semi"; render(); go("product"); };
+  card.onclick = function() { st.d = d.id; st.mode = "semi"; st.imgIdx = 0; render(); go("product"); };
   return card;
 }
 
@@ -2387,7 +2523,8 @@ function render() {
   swatches($("sw"));
   swatches($("sw2"));
   $("color-label").textContent = C[st.c].n;
-  $("cfg-color-name").textContent = C[st.c].n;
+  $("cfg-color-name").textContent = colorLabel();
+  renderMultiBox();
 
   var homeGrid = $("home-featured-grid");
   homeGrid.innerHTML = "";
@@ -2403,9 +2540,19 @@ function render() {
   var d = D[st.d] || DEFAULT_DECALS[0], total = calcSinglePrice();
   var isFull = st.mode === "full";
   var displayTitle = isFull ? t("full_kit_title") : d.n;
-  var activeImg = isFull ? (MEDIA.fullCustom || "") : kitImg(st.d, C[st.c].n);
+  var imgs = isFull ? [] : (d.images || []);
+  if (st.imgIdx >= imgs.length) st.imgIdx = 0;
+  var activeImg = isFull ? (MEDIA.fullCustom || "") : (imgs.length ? imgs[st.imgIdx] : kitImg(st.d, C[st.c].n));
 
-  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "1/1", C[st.c].h);
+  var nav = imgs.length > 1
+    ? '<button type="button" class="gal-nav prev" data-gnav="-1" aria-label="Previous">‹</button>' +
+      '<button type="button" class="gal-nav next" data-gnav="1" aria-label="Next">›</button>' +
+      '<span class="gal-count">' + (st.imgIdx + 1) + ' / ' + imgs.length + '</span>'
+    : "";
+  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "1/1", C[st.c].h) + nav;
+  $("pdp-thumbs").innerHTML = imgs.length > 1 ? imgs.map(function(src, i) {
+    return '<button type="button" class="gal-thumb' + (i === st.imgIdx ? ' active' : '') + '" data-gthumb="' + i + '"><img src="' + src + '" alt=""></button>';
+  }).join("") : "";
   $("pdp-mode-label").textContent = isFull ? t("mode_lbl_full") : t("mode_lbl_semi");
   $("kname").textContent = displayTitle;
   $("crumb-kit").textContent = isFull ? t("nav_full") : d.short;
@@ -2417,7 +2564,7 @@ function render() {
     chip.type = "button";
     chip.className = "kit-chip" + (!isFull && item.id === st.d ? " active" : "");
     chip.textContent = item.short;
-    chip.onclick = function() { st.d = item.id; st.mode = "semi"; setMode("semi"); };
+    chip.onclick = function() { st.d = item.id; st.mode = "semi"; st.imgIdx = 0; setMode("semi"); };
     swWrap.appendChild(chip);
   });
 
@@ -2435,9 +2582,51 @@ document.querySelectorAll("#finish-pills .pill-btn").forEach(function(btn) {
   };
 });
 
+var MAX_FILE_BYTES = 5 * 1024 * 1024;
+function shrinkImage(file) {
+  return new Promise(function(resolve) {
+    if (!/^image\//.test(file.type)) return resolve(null);
+    var fallback = function() { resolve(file.size <= MAX_FILE_BYTES ? file : null); };
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function() {
+      var sc = Math.min(1, 1600 / Math.max(img.width, img.height));
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * sc);
+      cv.height = Math.round(img.height * sc);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(function(b) {
+        if (!b) return fallback();
+        resolve(new File([b], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }));
+      }, "image/jpeg", 0.85);
+    };
+    img.onerror = function() { URL.revokeObjectURL(url); fallback(); };
+    img.src = url;
+  });
+}
 function handleFiles(fileList) {
-  st.files = Array.from(fileList || []).map(function(f) { return f.name; });
-  $("file-status").textContent = st.files.length ? st.files.length + " · " + st.files.join(", ") : t("no_file");
+  var list = Array.from(fileList || []).slice(0, 5);
+  if (!list.length) return;
+  $("file-status").textContent = "…";
+  Promise.all(list.map(shrinkImage)).then(function(res) {
+    st.fileObjs = res.filter(Boolean);
+    st.files = st.fileObjs.map(function(f) { return f.name; });
+    $("file-status").textContent = st.files.length ? st.files.length + " · " + st.files.join(", ") : t("no_file");
+  });
+}
+function collectAttachments() {
+  var seen = {}, out = [], missing = false;
+  st.items.forEach(function(it) {
+    var fs = st.fileStore[it.id];
+    if (fs && fs.length) {
+      fs.forEach(function(f) {
+        var k = f.name + "|" + f.size;
+        if (!seen[k]) { seen[k] = 1; out.push(f); }
+      });
+    } else if (it.files && it.files.length) { missing = true; }
+  });
+  if (out.length > 5) { out = out.slice(0, 5); missing = true; }
+  return { files: out, missing: missing };
 }
 $("choose-file-btn").onclick = function() { $("bike-files").click(); };
 $("bike-files").onchange = function() { handleFiles(this.files); };
@@ -2457,10 +2646,10 @@ function openThankYou(userName, summaryText) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
     $("ty-headline").textContent = "THANK YOU FOR YOUR TRUST, WE WON'T LET YOU DOWN, " + labelName + "!";
-    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h. You can send bike photos or logos to horizondecalsx@gmail.com.";
+    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.");
   } else {
     $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
-    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Bike-Fotos oder Logos kannst du an horizondecalsx@gmail.com schicken.";
+    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.");
   }
   $("ty-summary").innerHTML = summaryText;
   $("ty-backdrop").classList.add("open");
@@ -2541,7 +2730,7 @@ function buildInquiryFromItems(items, customerEmail) {
   st.lastSummaryHtml =
     "<strong>" + items.length + " " + (items.length === 1 ? "Dekor" : "Dekore") + "</strong> · " + totalStr + "<br>" +
     items.map(function(it, idx) {
-      return (idx + 1) + ". <strong>" + esc(it.kitName) + "</strong> (" + it.colorName + ") – " + esc(it.brand) + " " + esc(it.model) + " (" + fmtEur(it.price) + ")";
+      return (idx + 1) + ". <strong>" + esc(it.kitName) + "</strong> (" + esc(it.colorName) + ") – " + esc(it.brand) + " " + esc(it.model) + " (" + fmtEur(it.price) + ")";
     }).join("<br>") +
     (emailVal ? "<br>E-Mail: <strong>" + esc(emailVal) + "</strong>" : "");
 }
@@ -2569,7 +2758,7 @@ function renderSummaryPage() {
 
   box.innerHTML = st.items.map(function(it, idx) {
     var isEditing = st.editingId === it.id;
-    var colorOpts = C.map(function(col) {
+    var colorOpts = C.filter(function(c) { return !c.multi; }).map(function(col) {
       return '<option value="' + col.n + '"' + (col.n === it.colorName ? ' selected' : '') + '>' + col.n + '</option>';
     }).join("");
 
@@ -2577,7 +2766,9 @@ function renderSummaryPage() {
       ? '<div class="inline-edit-panel">' +
           '<div><label>Marke</label><input type="text" data-edit-field="brand" data-id="' + it.id + '" value="' + (esc(it.brand) || "").replace(/"/g, "&quot;") + '"></div>' +
           '<div><label>Modell &amp; Baujahr</label><input type="text" data-edit-field="model" data-id="' + it.id + '" value="' + (esc(it.model) || "").replace(/"/g, "&quot;") + '"></div>' +
-          '<div><label>Farbe</label><select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select></div>' +
+          '<div><label>Farbe</label>' + (String(it.colorName).indexOf("Multicolor") === 0
+            ? '<input type="text" data-edit-field="colorName" data-id="' + it.id + '" value="' + esc(it.colorName) + '">'
+            : '<select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select>') + '</div>' +
           '<div><label>Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
             '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
             '<option value="Glossy"' + (it.finish === "Glossy" ? " selected" : "") + '>Glossy</option>' +
@@ -2599,7 +2790,7 @@ function renderSummaryPage() {
         slot(it.img, esc(it.short) || esc(it.kitName), "1/1", it.colorHex) +
         '<div>' +
           '<div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15.5px">' +
-            '<span>' + (idx + 1) + '. ' + esc(it.kitName) + ' (' + it.colorName + ')</span>' +
+            '<span>' + (idx + 1) + '. ' + esc(it.kitName) + ' (' + esc(it.colorName) + ')</span>' +
             '<span style="white-space:nowrap">' + fmtEur(it.price) + '</span>' +
           '</div>' +
           '<div class="cart-specs">' +
@@ -2624,7 +2815,7 @@ function renderSummaryPage() {
           '<span>' + fmtEur(it.price) + '</span>' +
         '</div>' +
         '<div class="full-summary-meta">' +
-          '<div>Farbe: <strong>' + it.colorName + '</strong></div>' +
+          '<div>Farbe: <strong>' + esc(it.colorName) + '</strong></div>' +
           '<div>Bike: <strong>' + esc(it.brand) + ' ' + esc(it.model) + '</strong></div>' +
           '<div>Plastics: <strong>' + (esc(it.plastics) || "–") + '</strong></div>' +
           '<div>Startnummer: <strong>' + (esc(it.raceNumber) || "–") + '</strong></div>' +
@@ -2758,23 +2949,41 @@ function sendSummaryEmail(e) {
   btn.disabled = true;
   btn.textContent = t("dr_sending");
 
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    },
-    body: JSON.stringify(st.lastPayload)
-  })
-    .then(function(res) { return res.json(); })
+  var att = collectAttachments();
+  function post(withFiles) {
+    var opts;
+    if (withFiles && att.files.length) {
+      var fd = new FormData();
+      Object.keys(st.lastPayload).forEach(function(k) { fd.append(k, st.lastPayload[k]); });
+      att.files.forEach(function(f) { fd.append("attachment", f, f.name); });
+      opts = { method: "POST", body: fd };
+    } else {
+      opts = {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(st.lastPayload)
+      };
+    }
+    return fetch("https://api.web3forms.com/submit", opts).then(function(res) { return res.json(); });
+  }
+
+  post(true)
+    .catch(function() { return { success: false }; })
     .then(function(data) {
+      if (data && data.success) return { data: data, attached: att.files.length > 0 };
+      if (!att.files.length) return { data: data, attached: false };
+      return post(false).then(function(d) { return { data: d, attached: false }; });
+    })
+    .then(function(r) {
       btn.disabled = false;
       btn.textContent = origText;
-      if (!data || !data.success) {
-        throw new Error((data && data.message) || "Send failed");
+      if (!r.data || !r.data.success) {
+        throw new Error((r.data && r.data.message) || "Send failed");
       }
+      st.photosHint = att.missing || (att.files.length > 0 && !r.attached);
       openThankYou(st.lastCustomerName, st.lastSummaryHtml);
       st.items = [];
+      st.fileStore = {};
       st.editingId = null;
       removeStorage(STORAGE_KEYS.cart);
       renderDrawer();
@@ -2800,6 +3009,7 @@ $("add-to-cart").onclick = function() {
   var okCustomBrand = !isOther || !!customBrandVal;
   var okModel = !!modelVal;
   var okName = !!nameVal;
+  var okColor = !C[st.c].multi || validMultiHexes().length > 0;
 
   markField("marke", "lbl-marke-el", okBrand);
   markField("custom-brand", "lbl-custom-brand-el", okCustomBrand);
@@ -2807,9 +3017,9 @@ $("add-to-cart").onclick = function() {
   markField("name", "lbl-name-el", okName);
   markField("mail", "lbl-mail-el", mailOk);
 
-  if (!okBrand || !okCustomBrand || !okModel || !okName || !mailOk) {
-    $("err").textContent = t("err_req");
-    var firstBad = document.querySelector(".field-invalid");
+  if (!okBrand || !okCustomBrand || !okModel || !okName || !mailOk || !okColor) {
+    $("err").textContent = (!okColor && okBrand && okCustomBrand && okModel && okName && mailOk) ? t("multi_err") : t("err_req");
+    var firstBad = document.querySelector(".field-invalid") || (!okColor ? $("multi-box") : null);
     if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
@@ -2825,7 +3035,7 @@ $("add-to-cart").onclick = function() {
   var modeName = isFull ? "Full Custom (€350)" : "Semi Custom (€250)";
   var kitName = (isFull ? "Full Custom Design" : d.n);
   var shortName = isFull ? "Full Custom" : d.short;
-  var colorName = C[st.c].n;
+  var colorName = colorLabel();
   var title = kitName + " (" + colorName + ")";
   var itemImg = (isFull ? (MEDIA.fullCustom || "") : kitImg(st.d, colorName));
   var neededInfo = d.needed || "Marke, Modell, Baujahr, Startnummer, Finish";
@@ -2837,7 +3047,7 @@ $("add-to-cart").onclick = function() {
     short: shortName,
     modeName: modeName,
     colorName: colorName,
-    colorHex: C[st.c].h,
+    colorHex: currentColorHex(),
     img: itemImg,
     needed: neededInfo,
     price: calcSinglePrice(),
@@ -2855,6 +3065,11 @@ $("add-to-cart").onclick = function() {
     customerName: nameVal,
     customerEmail: mailVal
   });
+  st.fileStore[st.items[st.items.length - 1].id] = st.fileObjs.slice();
+  st.fileObjs = [];
+  st.files = [];
+  $("bike-files").value = "";
+  $("file-status").textContent = t("no_file");
 
   saveCartToStorage();
 
