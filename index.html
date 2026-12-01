@@ -764,6 +764,16 @@ textarea { min-height: 72px; resize: vertical; }
 
 /* Customer Gallery & Reviews */
 .gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+#gal.gal-grid { display: flex; flex-direction: column; gap: 44px; }
+.gal-bike-title { font-size: clamp(24px, 3vw, 34px); margin: 0 0 14px; }
+.gal-photos { display: grid; gap: 14px; }
+.gal-photos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gal-photos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gal-photos.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .gal-photos.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal-photos.n3 .img:first-child { grid-column: 1 / -1; }
+}
 .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .rev-card {
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
