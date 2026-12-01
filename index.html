@@ -2695,7 +2695,15 @@ $("ty-backdrop").onclick = function(e) { if (e.target === $("ty-backdrop")) clos
 
 $("s-hero").innerHTML = slot(MEDIA.hero, "HORIZON DESIGNS Hero", "4/5", "#2563eb");
 $("s-full-custom").innerHTML = slot(MEDIA.fullCustom, "Full Custom Preview", "4/3", "#2563eb");
-$("gal").innerHTML = MEDIA.bikes.map(function(s, i) { return slot(s, (i + 1), "4/3", "#2563eb"); }).join("");
+$("gal").innerHTML = MEDIA.bikes.map(function(b) {
+  return '<section class="gal-bike">' +
+    '<h3 class="gal-bike-title disp">' + b.name + '</h3>' +
+    '<div class="gal-photos n' + b.images.length + '">' +
+      b.images.map(function(src, i) {
+        return slot(src, b.name + " " + (i + 1), "4/3", "#2563eb");
+      }).join("") +
+    '</div></section>';
+}).join("");
 $("extra-parts").onchange = render;
 
 function buildInquiryFromItems(items, customerEmail) {
