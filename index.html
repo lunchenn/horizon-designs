@@ -1,0 +1,3123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HORIZON DESIGNS – Supermoto & Enduro Grafik-Kits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f5;
+  --bg-alt: #e4e8ee;
+  --surface: #f8f9fb;
+  --ink: #111827;
+  --muted: #526071;
+  --line: #cfd6e0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-ink: #ffffff;
+  --badge-bg: #111827;
+  --badge-ink: #ffffff;
+  --warn-bg: #eff6ff;
+  --warn-border: #93c5fd;
+  --warn-ink: #1e3a8a;
+  --err: #dc2626;
+  --err-bg: #fef2f2;
+  --ok: #15803d;
+  --ok-bg: #f0fdf4;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 8px rgba(17,24,39,0.05);
+  --shadow-md: 0 12px 32px rgba(17,24,39,0.1);
+  --container: 1280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; min-width: 0; }
+
+.w { max-width: var(--container); margin: 0 auto; padding: 0 24px; width: 100%; }
+.disp {
+  font-family: "Barlow Condensed", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; max-width: 100%; }
+
+/* View Switching */
+.view { display: none; animation: fadeView .2s ease; }
+.view.active { display: block; }
+@keyframes fadeView {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Static Centered Top Banner */
+.top-banner {
+  background: #111827;
+  color: #f8f9fb;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.top-banner-text {
+  font-family: "Barlow Condensed", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(14.5px, 1.5vw, 17px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Sticky Header: Logo Left, Nav + Actions Right */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(248, 249, 251, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(22px, 2.2vw, 28px);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.logo i { color: var(--accent); font-style: inherit; }
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.nav-links {
+  display: flex;
+  gap: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  align-items: center;
+}
+.nav-links a {
+  position: relative;
+  padding: 6px 2px;
+  color: var(--muted);
+  transition: color .15s;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--ink); }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--accent); transform: scaleX(0); transition: transform .2s ease;
+}
+.nav-links a.active::after, .nav-links a:hover::after { transform: scaleX(1); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-alt);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .15s ease;
+  white-space: nowrap;
+}
+.lang-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.icon-btn {
+  background: none; border: 0; padding: 6px; cursor: pointer; position: relative;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--ink);
+  flex-shrink: 0;
+}
+.mobile-menu-btn { display: none; }
+.cart-badge {
+  position: absolute; top: 0; right: -2px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 10px; font-weight: 700;
+  min-width: 18px; height: 18px; border-radius: 99px;
+  display: grid; place-items: center; padding: 0 4px;
+}
+
+/* Mobile Nav Drawer */
+.mobile-nav {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 24px;
+  flex-direction: column;
+  gap: 10px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { font-weight: 700; font-size: 15px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+/* Breadcrumbs */
+.breadcrumbs {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 13px; color: var(--muted);
+  padding: 18px 0 0;
+}
+.breadcrumbs a:hover { color: var(--ink); text-decoration: underline; }
+.breadcrumbs span { color: var(--ink); font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
+  background: #111827; color: #fff;
+  border: 1.5px solid #111827; border-radius: var(--radius);
+  padding: 12px 22px; cursor: pointer; transition: all .18s ease;
+  max-width: 100%; text-align: center;
+}
+.btn:hover { background: #1f2937; transform: translateY(-1px); }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.outline { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn.full { width: 100%; padding: 14px 20px; font-size: 14.5px; }
+.btn.sm { padding: 8px 14px; font-size: 12.5px; }
+
+.remove-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  font-size: 12px; font-weight: 700;
+  color: var(--err);
+  background: var(--err-bg);
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.remove-btn:hover {
+  background: var(--err);
+  color: #fff;
+  border-color: var(--err);
+}
+
+.edit-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px; margin-left: 8px;
+  padding: 5px 10px;
+  font-size: 12px; font-weight: 700;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border: 1px solid var(--warn-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.edit-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #e5e9f0 0%, #eef1f5 55%, #dbeafe 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 52px 0 64px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--accent-soft); color: var(--accent-hover);
+  border: 1px solid var(--warn-border);
+  padding: 4px 10px; border-radius: 4px; margin-bottom: 14px;
+}
+.hero h1 { font-size: clamp(42px, 6vw, 76px); margin: 0 0 16px; }
+.hero p { font-size: clamp(15px, 1.3vw, 17px); color: var(--muted); max-width: 480px; margin: 0 0 26px; }
+.hero-acts { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-trust {
+  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; padding-top: 18px;
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); font-weight: 600;
+}
+.hero-media { position: relative; }
+.plate-tag {
+  position: absolute; left: 14px; bottom: 14px;
+  background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius-lg);
+  padding: 10px 16px; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 12px; max-width: calc(100% - 28px);
+}
+.plate-num { font-size: 30px; line-height: 1; color: var(--accent); flex-shrink: 0; }
+.plate-txt { font-size: 12px; line-height: 1.3; font-weight: 700; }
+.plate-txt small { display: block; color: var(--muted); font-weight: 500; }
+
+/* Image Slots */
+.img {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  background: #dde3ec; aspect-ratio: var(--r, 4/3);
+  display: grid; place-items: center; text-align: center;
+  color: var(--muted); font-size: 13px; border: 1px dashed #aeb8c7;
+}
+.img.f { border: 0; }
+.img::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(-55deg, transparent 0 14px, color-mix(in srgb, var(--c, #2563eb) 18%, transparent) 14px 22px);
+}
+.img.f::before { display: none; }
+.img span {
+  position: relative; background: var(--surface); padding: 6px 14px;
+  border-radius: 99px; font-weight: 600; box-shadow: var(--shadow-sm);
+  max-width: 90%;
+}
+.img img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: transform .4s ease;
+}
+
+/* Trust Bar */
+.trust-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  padding: 28px 0; border-bottom: 1px solid var(--line);
+}
+.trust-item { display: flex; align-items: flex-start; gap: 12px; }
+.trust-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--accent-soft); color: var(--accent-hover);
+  display: grid; place-items: center; flex-shrink: 0; font-weight: 800; font-size: 13px;
+}
+.trust-item b { display: block; font-size: 14px; }
+.trust-item span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+/* Collection Banner & Toolbar */
+.collection-header {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0 36px;
+  margin-bottom: 32px;
+}
+.collection-header h1 { font-size: clamp(34px, 4.8vw, 54px); margin: 10px 0 8px; }
+.collection-header p { color: var(--muted); max-width: 580px; margin: 0; }
+
+.collection-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+  padding-bottom: 22px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Section & Grid */
+.section { padding: 52px 0; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 26px;
+}
+.section-head h2 { font-size: clamp(30px, 3.8vw, 44px); margin: 0; }
+.section-head p { color: var(--muted); margin: 4px 0 0; max-width: 540px; }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.swatch-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--surface); box-shadow: 0 0 0 1px #9aa5b4;
+  cursor: pointer; padding: 0; transition: transform .15s;
+}
+.swatch-btn:hover { transform: scale(1.1); }
+.swatch-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); transform: scale(1.1); }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+.product-card { cursor: pointer; display: flex; flex-direction: column; }
+.product-media { position: relative; margin-bottom: 12px; }
+.product-card:hover .img img { transform: scale(1.04); }
+.product-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  background: var(--badge-bg); color: var(--badge-ink);
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 4px 9px; border-radius: 4px;
+}
+.product-badge.blue { background: var(--accent); color: #fff; }
+.quick-add {
+  position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2;
+  background: rgba(248, 249, 251, 0.96); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 10px; font-size: 12.5px; font-weight: 700; text-align: center;
+  opacity: 0; transform: translateY(6px); transition: all .2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+.product-title { font-weight: 700; font-size: 15.5px; margin: 0 0 3px; }
+.product-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.product-price { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* Mode Switcher in Configurator */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--bg-alt);
+  padding: 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+  line-height: 1.25;
+}
+.mode-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Product Detail Page */
+.pdp-wrap { padding: 16px 0 72px; }
+.pdp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 18px;
+}
+.pdp-gallery { position: sticky; top: 88px; }
+.pdp-switcher { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.kit-chip {
+  border: 1px solid var(--line); background: var(--surface);
+  padding: 6px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.kit-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.pdp-info {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.pdp-vendor { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.pdp-title { font-size: clamp(30px, 3.6vw, 40px); margin: 4px 0 8px; }
+.pdp-rating { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; margin-bottom: 14px; color: var(--muted); }
+.stars { color: #d97706; letter-spacing: 1px; }
+.pdp-price-row {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+}
+.pdp-price { font-size: clamp(24px, 2.5vw, 30px); font-weight: 800; }
+.pdp-tax { font-size: 12px; color: var(--muted); }
+
+/* Feature & Fitment Highlights */
+.perk-list {
+  list-style: none; padding: 0; margin: 0 0 16px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px;
+  font-size: 12.5px; font-weight: 600;
+}
+.perk-list li { display: flex; align-items: flex-start; gap: 6px; line-height: 1.35; }
+.perk-list li::before { content: "•"; color: var(--accent); font-weight: 900; font-size: 15px; line-height: 1.1; flex-shrink: 0; }
+
+.fitment-banner {
+  background: var(--accent-soft);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.cfg-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 22px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.cfg-subnote {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+.cfg-inline-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+/* Aligned Form Rows & Validation */
+.form-group { margin-bottom: 15px; }
+.form-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 15px; }
+.form-label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  font-size: 13px; font-weight: 700; margin-bottom: 6px; line-height: 1.35;
+}
+.form-label span.opt { font-weight: 500; color: var(--muted); font-size: 12px; }
+
+input[type="text"], input[type="email"], input[type="number"], select, textarea {
+  width: 100%; font-size: 14px; color: var(--ink);
+  background: var(--surface); border: 1px solid #b8c2d1; border-radius: var(--radius);
+  padding: 10px 13px; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+textarea { min-height: 72px; resize: vertical; }
+
+.field-invalid {
+  border-color: var(--err) !important;
+  background: var(--err-bg) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+}
+.label-invalid { color: var(--err) !important; }
+
+#custom-brand-wrap {
+  display: none;
+  margin-top: 10px;
+}
+#custom-brand-wrap.open {
+  display: block;
+  animation: fadeView .18s ease;
+}
+
+/* Variant Pills */
+.pill-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pill-group.single { grid-template-columns: minmax(0, 1fr); }
+.pill-btn {
+  border: 1px solid #b8c2d1; background: var(--surface); color: var(--ink);
+  border-radius: var(--radius); padding: 10px 12px;
+  font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+  transition: all .15s; line-height: 1.25;
+}
+.pill-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* File Dropzone */
+.dropzone {
+  border: 1.5px dashed #9aa5b4;
+  border-radius: var(--radius);
+  padding: 15px;
+  background: var(--bg);
+  text-align: center;
+  transition: border-color .15s, background .15s;
+}
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dropzone input[type="file"] { display: none; }
+.dropzone-actions {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted);
+}
+.file-trigger {
+  background: var(--surface); border: 1px solid #9aa5b4; border-radius: 6px;
+  padding: 6px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+}
+.file-trigger:hover { border-color: var(--accent); color: var(--accent); }
+.file-status { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+/* Capacity Alert */
+.capacity-box {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  color: var(--warn-ink);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.capacity-box strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+
+/* Firebase Save Box */
+.fb-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 14px;
+}
+.fb-status {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.fb-status.ok { color: var(--ok); }
+.fb-status.err { color: var(--err); }
+
+/* Accordion Details */
+.accordion { margin-top: 22px; border-top: 1px solid var(--line); }
+.accordion details { border-bottom: 1px solid var(--line); padding: 13px 0; }
+.accordion summary {
+  font-size: 13.5px; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: "+"; font-size: 18px; font-weight: 400; color: var(--accent); flex-shrink: 0; }
+.accordion details[open] summary::after { content: "−"; }
+.accordion p { font-size: 13px; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
+
+/* Summary Page (#view-summary) */
+.summary-layout {
+  max-width: 820px;
+  margin: 0 auto;
+  padding-bottom: 76px;
+}
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.summary-item {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.summary-item:first-child { padding-top: 0; }
+.summary-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1.5px solid var(--line);
+  font-size: 18px;
+  font-weight: 800;
+}
+.inline-edit-panel {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.inline-edit-panel .full-span { grid-column: 1 / -1; }
+.inline-edit-panel label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.inline-edit-panel input,
+.inline-edit-panel select {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.full-summary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.full-summary-card h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+.full-summary-block {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.full-summary-block:first-of-type { padding-top: 4px; border-top: 0; }
+.full-summary-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.full-summary-meta strong { color: var(--ink); font-weight: 600; }
+
+.newsletter-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+.newsletter-box h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0 0 6px;
+}
+.newsletter-box p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.newsletter-row input[type="email"] {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 15px;
+  border-radius: var(--radius);
+}
+.newsletter-row .btn {
+  white-space: nowrap;
+  padding: 13px 24px;
+}
+
+/* Process Steps */
+.steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.step-card {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
+  background: var(--surface);
+}
+.step-num {
+  display: inline-block; font-size: 11.5px; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent-hover);
+  padding: 3px 9px; border-radius: 4px; margin-bottom: 12px;
+}
+.step-card h3 { font-size: 16.5px; margin: 0 0 6px; }
+.step-card p { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* Customer Gallery & Reviews */
+.gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.rev-card {
+  border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
+  background: var(--surface);
+}
+.rev-verified { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+
+/* Legal Pages */
+.legal-box { max-width: 780px; margin: 0 auto; padding-bottom: 76px; }
+.legal-notice-banner {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.legal-notice-banner strong { display: block; font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
+.legal-notice-banner p { margin: 0; font-size: 14px; color: var(--ink); }
+.legal-box h2 {
+  font-size: 19px; margin: 28px 0 10px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.legal-box p, .legal-box li { font-size: 14px; color: #263142; line-height: 1.68; }
+.legal-box ul { padding-left: 20px; }
+.legal-table {
+  width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.legal-table th, .legal-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+}
+.legal-table th { background: var(--bg-alt); font-weight: 800; color: var(--ink); }
+.legal-table tr:last-child td { border-bottom: 0; }
+
+/* Footer */
+.site-footer { background: #111827; color: #f8f9fb; padding: 56px 0 28px; }
+.footer-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px;
+  padding-bottom: 42px; border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 14px; color: #fff; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #9ca3af; }
+.footer-col a:hover { color: #60a5fa; }
+.footer-link-btn {
+  background: none; border: 0; padding: 0; color: inherit; font: inherit;
+  cursor: pointer; text-align: left;
+}
+.footer-link-btn:hover { color: #60a5fa; text-decoration: underline; }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  padding-top: 22px; font-size: 12.5px; color: #9ca3af;
+}
+.footer-legal-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.footer-legal-links a:hover, .footer-legal-links button:hover { color: #fff; text-decoration: underline; }
+
+/* Slide-Out Cart Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(17,24,39,0.52);
+  z-index: 90; opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 440px;
+  background: var(--surface); z-index: 100; display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -12px 0 40px rgba(0,0,0,0.18);
+}
+.cart-drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 22px; border-bottom: 1px solid var(--line);
+}
+.drawer-head h3 { margin: 0; font-size: 17px; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.cart-item {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.cart-specs { font-size: 12px; color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
+.drawer-foot {
+  padding: 18px 22px; border-top: 1px solid var(--line); background: var(--bg-alt);
+}
+.subtotal-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 6px; }
+.err-msg { color: var(--err); font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+/* Cookie Banner & Preferences Modal */
+.cookie-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 120;
+  max-width: 960px; margin: 0 auto;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow-md);
+  display: none;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cookie-banner.open { display: flex; }
+.cookie-banner-copy { flex: 1 1 420px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.cookie-banner-copy strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 3px; }
+.cookie-banner-copy a { color: var(--accent-hover); font-weight: 700; text-decoration: underline; }
+.cookie-banner-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.cookie-modal-backdrop {
+  position: fixed; inset: 0; z-index: 130;
+  background: rgba(17, 24, 39, 0.62);
+  backdrop-filter: blur(4px);
+  display: none; place-items: center; padding: 20px;
+}
+.cookie-modal-backdrop.open { display: grid; }
+.cookie-modal {
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 26px 24px; box-shadow: 0 24px 64px rgba(17, 24, 39, 0.25);
+}
+.cookie-modal h3 { margin: 0 0 8px; font-size: 20px; }
+.cookie-cat {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
+  margin: 12px 0; background: var(--bg);
+}
+.cookie-cat-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-weight: 700; font-size: 14px;
+}
+.cookie-cat p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.cookie-badge-req {
+  font-size: 11px; font-weight: 800; text-transform: uppercase;
+  background: var(--accent-soft); color: var(--accent-hover); padding: 3px 8px; border-radius: 4px;
+}
+
+/* Animated Thank You Modal Window */
+.ty-backdrop {
+  position: fixed; inset: 0; z-index: 140;
+  background: rgba(17, 24, 39, 0.68);
+  backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .28s ease;
+}
+.ty-backdrop.open { opacity: 1; pointer-events: auto; }
+.ty-modal {
+  width: 100%; max-width: 540px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 34px 28px 30px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(17, 24, 39, 0.28);
+  transform: translateY(22px) scale(0.95);
+  opacity: 0;
+  transition: transform .36s cubic-bezier(.18, .9, .32, 1.15), opacity .28s ease;
+  position: relative;
+  overflow: hidden;
+}
+.ty-backdrop.open .ty-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.ty-pulse-ring {
+  width: 68px; height: 68px; margin: 0 auto 18px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid; place-items: center;
+  position: relative;
+  animation: popBadge .45s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+.ty-pulse-ring::after {
+  content: "";
+  position: absolute; inset: -6px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  opacity: 0;
+  animation: pulseHalo 1.8s ease-out infinite;
+}
+@keyframes popBadge {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes pulseHalo {
+  0% { transform: scale(0.95); opacity: 0.55; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.ty-headline {
+  font-size: clamp(28px, 4.2vw, 38px);
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.ty-thanks {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 22px;
+  line-height: 1.6;
+}
+.ty-summary {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 15px;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+}
+@media (max-width: 960px) {
+  .hero-grid, .pdp-grid { grid-template-columns: 1fr; }
+  .pdp-gallery { position: static; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-bar, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .product-grid, .rev-grid, .footer-grid, .gal-grid, .perk-list, .mode-switch, .inline-edit-panel, .full-summary-meta { grid-template-columns: 1fr; }
+  .newsletter-row { flex-direction: column; }
+  .header-cta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Static Centered Top Banner -->
+<div class="top-banner" aria-label="Shipping notice">
+  <span class="top-banner-text" id="top-banner-text">FREE DELIVERY IN EU</span>
+</div>
+
+<!-- Sticky Header: Logo Left, Nav + Actions Right -->
+<header class="site-header">
+  <div class="w header-inner">
+    <div class="brand-wrap">
+      <button class="icon-btn mobile-menu-btn" id="mobile-toggle" aria-label="Menü">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <a class="logo disp" href="#home" data-route="home">
+        HORIZON<i>DESIGNS</i>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <nav class="nav-links" id="desktop-nav">
+        <a href="#home" data-route="home" data-i18n="nav_home" class="active">Start</a>
+        <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi">Semi Custom</a>
+        <a href="#full-custom" data-route="full-custom" data-i18n="nav_full">Full Custom</a>
+        <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps">Ablauf</a>
+        <a href="#bikes" data-route="bikes" data-i18n="nav_bikes">Galerie</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="#product" data-route="product" class="btn accent header-cta" data-i18n="cta_design" style="padding: 8px 14px; font-size: 12.5px;">Konfigurator</a>
+        <button class="icon-btn" id="open-cart" aria-label="Warenkorb">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#home" data-route="home" data-i18n="nav_home_full">Startseite</a>
+    <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€250,00)</a>
+    <a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€350,00)</a>
+    <a href="#product" data-route="product" data-i18n="nav_cfg">Konfigurator</a>
+    <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a>
+    <a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a>
+    <a href="#impressum" data-route="impressum" data-i18n="nav_legal">Impressum &amp; Rechtliches</a>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: HOME -->
+  <div class="view active" id="view-home">
+    <section class="hero">
+      <div class="w hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_eyebrow">HORIZON DESIGNS · MX &amp; SUPERMOTO</span>
+          <h1 class="disp" data-i18n="hero_h1">Dein Bike.<br>Dein Dekor.</h1>
+          <p data-i18n="hero_p">Semi-Custom-Kits für €250,00 und Full-Custom-Designs für €350,00. Passgenau für dein Modell und Baujahr – first design proof in max. 48h.</p>
+          <div class="hero-acts">
+            <a class="btn accent" href="#semi-custom" data-route="semi-custom" data-i18n="hero_btn1">Semi Custom (€250)</a>
+            <a class="btn outline" href="#full-custom" data-route="full-custom" data-i18n="hero_btn2">Full Custom (€350)</a>
+          </div>
+          <div class="hero-trust">
+            <span data-i18n="hero_t1">First design proof in max. 48h</span>
+            <span data-i18n="hero_t2">Free delivery in EU</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div id="s-hero"></div>
+          <div class="plate-tag">
+            <div class="plate-num disp">#77</div>
+            <div class="plate-txt"><span data-i18n="plate_title">Custom Startnummer</span><small data-i18n="plate_sub">Individuell anpassbar</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w">
+      <div class="trust-bar">
+        <div class="trust-item"><div class="trust-icon">01</div><div><b data-i18n="tr1_b">Semi Custom · €250</b><span data-i18n="tr1_s">Bestehende Designs angepasst an dein Bike</span></div></div>
+        <div class="trust-item"><div class="trust-icon">02</div><div><b data-i18n="tr2_b">Full Custom · €350</b><span data-i18n="tr2_s">Komplett individuelles Design nach Wunsch</span></div></div>
+        <div class="trust-item"><div class="trust-icon">03</div><div><b data-i18n="tr3_b">First design proof in max. 48h</b><span data-i18n="tr3_s">Erster Entwurf in maximal 48 Stunden</span></div></div>
+        <div class="trust-item"><div class="trust-icon">04</div><div><b data-i18n="tr4_b">Free Delivery in EU</b><span data-i18n="tr4_s">Kostenloser Versand innerhalb der EU</span></div></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="w">
+        <div class="section-head">
+          <div>
+            <h2 class="disp" data-i18n="feat_h2">Semi Custom &amp; Full Custom</h2>
+            <p data-i18n="feat_p">Wähle ein Design aus oder starte direkt ein Full-Custom-Kit für €350,00.</p>
+          </div>
+          <a href="#semi-custom" data-route="semi-custom" class="btn outline" data-i18n="feat_all">Alle Semi-Custom-Kits →</a>
+        </div>
+        <div class="product-grid" id="home-featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--bg-alt); border-top:1px solid var(--line)">
+      <div class="w">
+        <div class="section-head">
+          <div>
+            <h2 class="disp" data-i18n="rev_h2">Das sagen Fahrer</h2>
+            <p data-i18n="rev_p">Platzhalter-Bewertungen – vor dem Launch durch echte Stimmen ersetzen.</p>
+          </div>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-card">
+            <div class="stars">★★★★★ <span class="rev-verified" data-i18n="ph_tag">Platzhalter</span></div>
+            <p style="margin:12px 0" data-i18n="rev1_q">„Saubere Passform auf den Kunststoffen und unkomplizierte Abstimmung.“</p>
+            <strong style="font-size:13px">Lukas M. · GasGas EC 350F</strong>
+          </div>
+          <div class="rev-card">
+            <div class="stars">★★★★★ <span class="rev-verified" data-i18n="ph_tag">Platzhalter</span></div>
+            <p style="margin:12px 0" data-i18n="rev2_q">„Schnelle Rückmeldung und der Proof per E-Mail hat genau gepasst.“</p>
+            <strong style="font-size:13px">Fabian K. · Husqvarna 701 SM</strong>
+          </div>
+          <div class="rev-card">
+            <div class="stars">★★★★★ <span class="rev-verified" data-i18n="ph_tag">Platzhalter</span></div>
+            <p style="margin:12px 0" data-i18n="rev3_q">„Starke Farbkombination und präziser Zuschnitt.“</p>
+            <strong style="font-size:13px">Marco S. · KTM EXC 450</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW 2: SEMI CUSTOM COLLECTION (€250) -->
+  <div class="view" id="view-semi-custom">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_semi">Semi Custom</span></div>
+        <h1 class="disp" data-i18n="semi_h1">Semi Custom Kits</h1>
+        <p data-i18n="semi_p">Standardpreis €250,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.</p>
+      </div>
+    </div>
+
+    <div class="w" style="padding-bottom:72px">
+      <div class="collection-toolbar">
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted)"><span data-i18n="col_color_lbl">FARBVORSCHAU:</span> <strong id="color-label" style="color:var(--ink)">orange + blue</strong></div>
+          <div class="swatches" id="sw" role="group" aria-label="Color"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <label for="sort-select" style="font-size:13px;font-weight:600;color:var(--muted)" data-i18n="sort_lbl">Sortieren:</label>
+          <select id="sort-select" style="width:auto;padding:8px 12px;font-size:13px">
+            <option value="featured" data-i18n="sort_feat">Empfohlen</option>
+            <option value="price-asc" data-i18n="sort_asc">Preis: Niedrig nach Hoch</option>
+            <option value="price-desc" data-i18n="sort_desc">Preis: Hoch nach Niedrig</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: FULL CUSTOM TAB (€350) -->
+  <div class="view" id="view-full-custom">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_full">Full Custom</span></div>
+        <h1 class="disp" data-i18n="full_h1">Full Custom Design</h1>
+        <p data-i18n="full_p">Preis €350,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.</p>
+      </div>
+    </div>
+
+    <div class="w" style="padding-bottom:72px">
+      <div class="pdp-grid" style="margin-top:0">
+        <div class="pdp-info">
+          <div class="pdp-vendor">HORIZON DESIGNS · FULL CUSTOM</div>
+          <h2 class="pdp-title disp" data-i18n="full_box_h">Full Custom Kit · €350,00</h2>
+          <p class="cfg-subnote" data-i18n="full_box_p">
+            Von Grund auf auf dein Bike abgestimmtes Unikat-Design. Inklusive Design-Proof vor dem Druck, Anpassungen bis zur Freigabe sowie Standard-Print-Base und Matt- oder Glossy-Finish.
+          </p>
+          <ul class="perk-list">
+            <li data-i18n="fc_p1">Komplett eigenes Layout (€350,00)</li>
+            <li data-i18n="fc_p2">Eigene Logos &amp; Sponsoren möglich</li>
+            <li data-i18n="fc_p3">First design proof in max. 48h</li>
+            <li data-i18n="fc_p4">Matt oder Glossy Finish</li>
+          </ul>
+          <button type="button" class="btn accent full" id="start-full-custom-btn" data-i18n="full_cta">
+            Full Custom im Konfigurator starten (€350,00)
+          </button>
+        </div>
+
+        <div class="steps-grid" style="grid-template-columns:1fr">
+          <div id="s-full-custom"></div>
+          <div class="step-card">
+            <span class="step-num">FULL CUSTOM</span>
+            <h3 data-i18n="fc_s1_t">Idee &amp; Referenz senden</h3>
+            <p data-i18n="fc_s1_b">Beschreibe Stil, Farbkonzept, Logos und Startnummer – Fotos deines Bikes helfen bei der Abstimmung.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">PROOF</span>
+            <h3 data-i18n="fc_s2_t">Entwurf prüfen &amp; verfeinern</h3>
+            <p data-i18n="fc_s2_b">Du erhältst deinen ersten Design-Proof in max. 48h und kannst Details bis zur Druckfreigabe anpassen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: PRODUCT DETAIL / CONFIGURATOR -->
+  <div class="view" id="view-product">
+    <div class="w pdp-wrap">
+      <div class="breadcrumbs">
+        <a href="#home" data-route="home" data-i18n="bc_home">Home</a> /
+        <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi">Semi Custom</a> /
+        <span id="crumb-kit">SLICKRACING</span>
+      </div>
+
+      <div class="pdp-grid">
+        <div class="pdp-gallery">
+          <div id="s-big"></div>
+          <div style="margin-top:16px;font-size:12px;font-weight:700;color:var(--muted)" data-i18n="switch_design">DESIGN WECHSELN:</div>
+          <div class="pdp-switcher" id="kit-switcher"></div>
+        </div>
+
+        <div class="pdp-info">
+          <div class="mode-switch" role="group" aria-label="Kit Mode">
+            <button type="button" class="mode-btn active" data-mode="semi" data-i18n="mode_semi">Semi Custom · €250,00</button>
+            <button type="button" class="mode-btn" data-mode="full" data-i18n="mode_full">Full Custom · €350,00</button>
+          </div>
+
+          <div class="pdp-vendor" id="pdp-mode-label">HORIZON DESIGNS · SEMI CUSTOM</div>
+          <h1 class="pdp-title disp" id="kname">SLICKRACING – GRAPHICS KIT</h1>
+          <div class="pdp-rating">
+            <span class="stars">★★★★★</span>
+            <span data-i18n="pdp_rating">4.9 (48 Bewertungen · Platzhalter)</span>
+          </div>
+
+          <div class="pdp-price-row">
+            <span class="pdp-price" id="price">€250,00</span>
+            <span class="pdp-tax" data-i18n="pdp_tax">First design proof in max. 48h · Free delivery in EU</span>
+          </div>
+
+          <ul class="perk-list">
+            <li data-i18n="perk1">Free Unlimited Adjustments</li>
+            <li data-i18n="perk2">Designed until it’s perfect</li>
+            <li data-i18n="perk3">Produced with the best machines</li>
+            <li data-i18n="perk4">Only the #1 quality</li>
+            <li data-i18n="perk5">Fitment &amp; Quality Guaranteed</li>
+            <li data-i18n="perk6">Build with only pro quality materials</li>
+            <li data-i18n="perk7">Free delivery in EU</li>
+            <li data-i18n="perk8">First design proof in max. 48h</li>
+          </ul>
+
+          <div class="fitment-banner" data-i18n="fitment_banner">
+            Design Fits On All Bikes, Brands &amp; Years!
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span data-i18n="lbl_color">Color:</span> <span id="cfg-color-name">orange + blue</span></div>
+            <div class="swatches" id="sw2" role="group" aria-label="Kit Color"></div>
+          </div>
+
+          <div class="cfg-section-title" data-i18n="sec_bike">BIKE DETAILS</div>
+
+          <div class="form-group">
+            <label class="form-label" id="lbl-marke-el" for="marke"><span data-i18n="lbl_brand">Bike Brand *</span></label>
+            <select id="marke">
+              <option value="" data-i18n="opt_choose_brand">Choose Bike Brand</option>
+              <option>KTM</option><option>Husqvarna</option><option>GasGas</option>
+              <option>Beta</option><option>Fantic</option><option>Yamaha</option>
+              <option>Honda</option><option>Suzuki</option><option>Kawasaki</option>
+              <option>Sherco</option><option>Stark</option>
+              <option value="Other" data-i18n="opt_other">Andere / Other</option>
+            </select>
+            <div id="custom-brand-wrap">
+              <label class="form-label" id="lbl-custom-brand-el" for="custom-brand" style="margin-top:8px">
+                <span data-i18n="lbl_custom_brand">Name der anderen Motorradmarke *</span>
+              </label>
+              <input type="text" id="custom-brand" data-i18n-ph="ph_custom_brand" placeholder="z. B. TM Racing, Rieju, SWM ...">
+            </div>
+          </div>
+
+          <div class="form-stack">
+            <div>
+              <label class="form-label" id="lbl-modell-el" for="modell"><span data-i18n="lbl_model">Model &amp; Year *</span></label>
+              <input type="text" id="modell" data-i18n-ph="ph_model" placeholder="z. B. EXC 350, 2024">
+            </div>
+            <div>
+              <label class="form-label" for="aftermarket">
+                <span data-i18n="lbl_plastics">Aftermarket / Non-Standard Plastics?</span>
+                <span class="opt" data-i18n="opt_tag">Optional</span>
+              </label>
+              <select id="aftermarket">
+                <option value="Standard OEM plastics" data-i18n="pl_no">No – Standard OEM plastics</option>
+                <option value="Aftermarket / Non-Standard plastics" data-i18n="pl_yes">Yes – Aftermarket / Non-Standard</option>
+                <option value="Unsure / Mixed plastics" data-i18n="pl_unsure">Unsure / Mixed plastics</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="cfg-section-title" data-i18n="sec_changes">DESIGN CHANGES</div>
+          <p class="cfg-subnote" data-i18n="sub_changes">
+            Fully customizable at no extra cost. We keep designing until you are 100% satisfied with your kit. First design proof in max. 48h.
+          </p>
+
+          <div class="form-stack">
+            <div>
+              <label class="form-label" for="wunsch">
+                <span data-i18n="lbl_dchanges">Design / Color Changes?</span>
+                <span class="opt" data-i18n="opt_tag">Optional</span>
+              </label>
+              <textarea id="wunsch" data-i18n-ph="ph_any_changes" placeholder="Any changes?"></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="schrift">
+                <span data-i18n="lbl_textlogo">Text / Logo Changes?</span>
+                <span class="opt" data-i18n="opt_tag">Optional</span>
+              </label>
+              <input type="text" id="schrift" data-i18n-ph="ph_textlogo" placeholder="Name, Sponsoren oder Logos">
+              <div class="cfg-inline-note" data-i18n="note_logos">Personal logos can be sent to <strong>horizondecalsx@gmail.com</strong> after sending your inquiry.</div>
+            </div>
+            <div>
+              <label class="form-label" for="nummer">
+                <span data-i18n="lbl_racenum">Race Number</span>
+                <span class="opt" data-i18n="opt_tag">Optional</span>
+              </label>
+              <input type="text" id="nummer" maxlength="4" data-i18n-ph="ph_racenum" placeholder="z. B. 77">
+            </div>
+          </div>
+
+          <div class="cfg-section-title" data-i18n="sec_mat">MATERIALS &amp; FINISHES</div>
+
+          <div class="form-group">
+            <div class="form-label"><span data-i18n="lbl_base">Print Base</span></div>
+            <div class="pill-group single" id="base-pills">
+              <button type="button" class="pill-btn active" data-val="Standard" data-i18n="base_std">Standard</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span data-i18n="lbl_finish">Finish</span> <span class="opt" id="finish-label">Matt</span></div>
+            <div class="pill-group" id="finish-pills">
+              <button type="button" class="pill-btn active" data-val="Matt" data-i18n="fin_matt">Matt</button>
+              <button type="button" class="pill-btn" data-val="Glossy" data-i18n="fin_glossy">Glossy</button>
+            </div>
+          </div>
+
+          <div class="cfg-section-title" data-i18n="sec_extras">EXTRA'S &amp; BIKE PHOTOS</div>
+
+          <div class="form-group">
+            <label class="form-label" for="extra-parts"><span data-i18n="lbl_extra_parts">Do You Need Extra Printed Parts?</span></label>
+            <select id="extra-parts" data-extra-select>
+              <option value="0" data-n="" data-i18n="opt_please_select">-- Please select --</option>
+              <option value="19" data-n="Extra Front Fender Decal" data-i18n="ep_fender">Extra Front Fender Decal (+€19,00)</option>
+              <option value="22" data-n="Extra Swingarm Decals" data-i18n="ep_swing">Extra Swingarm Decals (+€22,00)</option>
+              <option value="35" data-n="Extra Shroud / Radiator Decals" data-i18n="ep_shroud">Extra Shroud / Radiator Decals (+€35,00)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span data-i18n="lbl_upload">Upload Picture(s) Of Your Bike</span> <span class="opt" data-i18n="opt_parens">(optional)</span></div>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="bike-files" accept="image/*" multiple>
+              <div class="dropzone-actions">
+                <button type="button" class="file-trigger" id="choose-file-btn" data-i18n="btn_choose_file">Choose file</button>
+                <span data-i18n="txt_drop_file">or drop file to upload</span>
+              </div>
+              <div class="file-status" id="file-status" data-i18n="no_file">Keine ausgewählt</div>
+            </div>
+          </div>
+
+          <div class="cfg-section-title" data-i18n="sec_contact">KONTAKT FÜR DEN DESIGN-PROOF</div>
+          <div class="form-stack">
+            <div>
+              <label class="form-label" id="lbl-name-el" for="name"><span data-i18n="lbl_name">Dein Name *</span></label>
+              <input type="text" id="name" autocomplete="name" data-i18n-ph="ph_name" placeholder="Dein Name">
+            </div>
+            <div>
+              <label class="form-label" id="lbl-mail-el" for="mail"><span data-i18n="lbl_email">Deine E-Mail *</span></label>
+              <input type="email" id="mail" autocomplete="email" data-i18n-ph="ph_email" placeholder="deine@email.com">
+            </div>
+          </div>
+
+          <div class="capacity-box">
+            <strong data-i18n="cap_title">FIRST DESIGN PROOF IN MAX. 48H</strong>
+            <span data-i18n="cap_body">We craft every layout with full attention to detail and deliver your first design proof in max. 48h.</span>
+          </div>
+
+          <button class="btn accent full" id="add-to-cart" type="button">
+            <span data-i18n="btn_req_proof">Dekor zur Konfiguration hinzufügen</span> · <span id="btn-price">€250,00</span>
+          </button>
+          <div class="err-msg" id="err" role="alert"></div>
+
+          <div class="fb-box">
+            <div class="form-label" style="margin-bottom:6px">
+              <span data-i18n="fb_save_title">Firebase: Dekor mit Bild, Name &amp; benötigten Infos speichern</span>
+            </div>
+            <div class="form-stack" style="gap:10px;margin-bottom:10px">
+              <div>
+                <label class="form-label" for="fb-decal-name" style="margin-bottom:4px">
+                  <span data-i18n="fb_name_lbl">Dekor-Name</span>
+                </label>
+                <input type="text" id="fb-decal-name" placeholder="z. B. SLICKRACING oder Custom Kit">
+              </div>
+              <div>
+                <label class="form-label" for="fb-decal-img" style="margin-bottom:4px">
+                  <span data-i18n="fb_img_lbl">Bild-URL / Pfad</span>
+                </label>
+                <input type="text" id="fb-decal-img" placeholder="z. B. Downloads/IMG_4192.jpg oder https://...">
+              </div>
+              <div>
+                <label class="form-label" for="fb-needed-info" style="margin-bottom:4px">
+                  <span data-i18n="fb_needed_lbl">Was man braucht (benötigte Angaben &amp; Details)</span>
+                </label>
+                <input type="text" id="fb-needed-info" placeholder="z. B. Marke, Modell, Baujahr, Startnummer, Finish, Fotos">
+              </div>
+            </div>
+            <button type="button" class="btn outline full" id="save-decal-firebase-btn" data-i18n="fb_save_btn">
+              In Firebase speichern (Bild, Name &amp; was man braucht)
+            </button>
+            <div class="fb-status" id="fb-status" role="status"></div>
+          </div>
+
+          <div class="accordion">
+            <details open>
+              <summary data-i18n="acc1_t">Lieferumfang &amp; Material</summary>
+              <p data-i18n="acc1_b">Enthält Aufkleber für Lichtmaske, Kotflügel vorne &amp; hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge in Standard-Print-Base mit Matt- oder Glossy-Finish.</p>
+            </details>
+            <details>
+              <summary data-i18n="acc2_t">So funktioniert die Proof-Freigabe</summary>
+              <p data-i18n="acc2_b">First design proof in max. 48h auf deinem Bike-Template. Erst wenn du zufrieden bist, wird gedruckt.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: SUMMARY + INLINE EDIT + FULL SUMMARY + NEWSLETTER-STYLE SUBMIT (#summary) -->
+  <div class="view" id="view-summary">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs">
+          <a href="#home" data-route="home" data-i18n="bc_home">Home</a> /
+          <span data-i18n="sum_bc">Zusammenfassung</span>
+        </div>
+        <h1 class="disp" data-i18n="sum_h1">Zusammenfassung</h1>
+        <p data-i18n="sum_p">Prüfe oder ändere deine Dekore im Kleinformat, lies die komplette Zusammenfassung und sende die Anfrage per E-Mail ab.</p>
+      </div>
+    </div>
+
+    <div class="w summary-layout">
+      <div class="summary-card">
+        <div id="summary-items"></div>
+        <div class="summary-total-row">
+          <span data-i18n="dr_sub">Gesamt</span>
+          <span id="summary-total">€0,00</span>
+        </div>
+      </div>
+
+      <div class="full-summary-card">
+        <h3 data-i18n="sum_full_h">Komplette Zusammenfassung</h3>
+        <div id="summary-full-details"></div>
+      </div>
+
+      <div class="newsletter-box">
+        <h2 class="disp" data-i18n="sum_mail_h">Anfrage per E-Mail absenden</h2>
+        <p data-i18n="sum_mail_p">E-Mail-Adresse eingeben und auf Absenden klicken – first design proof in max. 48h.</p>
+
+        <form class="newsletter-row" id="summary-email-form" novalidate>
+          <input type="email" id="summary-email-input" autocomplete="email" data-i18n-ph="ph_email" placeholder="deine@email.com">
+          <button type="submit" class="btn accent" id="summary-submit-btn" data-i18n="sum_submit_btn">Absenden</button>
+        </form>
+        <div class="err-msg" id="summary-err" role="alert"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button type="button" class="btn outline" id="summary-back-btn" data-i18n="sum_back_btn">← Weiteres Dekor hinzufügen</button>
+          <button type="button" class="btn outline" id="summary-copy-btn" data-i18n="dr_copy">Anfrage-Text kopieren</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 6: ABLAUF PAGE -->
+  <div class="view" id="view-ablauf">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="bc_steps">Ablauf</span></div>
+        <h1 class="disp" data-i18n="steps_h1">In 4 Schritten zum fertigen Bike</h1>
+        <p data-i18n="steps_p">First design proof in max. 48h – erst Entwurf prüfen, dann Freigabe erteilen.</p>
+      </div>
+    </div>
+
+    <div class="w" style="padding-bottom:72px">
+      <div class="steps-grid">
+        <div class="step-card"><span class="step-num" data-i18n="s1_n">SCHRITT 01</span><h3 data-i18n="s1_t">Semi oder Full Custom wählen</h3><p data-i18n="s1_b">Semi Custom (€250,00) oder Full Custom (€350,00), Finish, Nummer und Bikedaten festlegen.</p></div>
+        <div class="step-card"><span class="step-num" data-i18n="s2_n">SCHRITT 02</span><h3 data-i18n="s2_t">First design proof in max. 48h</h3><p data-i18n="s2_b">Entwurf per E-Mail erhalten und Änderungswünsche bis zur Freigabe abstimmen.</p></div>
+        <div class="step-card"><span class="step-num" data-i18n="s3_n">SCHRITT 03</span><h3 data-i18n="s3_t">Druck &amp; Laminat</h3><p data-i18n="s3_b">Nach deiner Freigabe wird das Kit gedruckt, in Matt oder Glossy laminiert und geschnitten.</p></div>
+        <div class="step-card"><span class="step-num" data-i18n="s4_n">SCHRITT 04</span><h3 data-i18n="s4_t">Verkleben &amp; Fahren</h3><p data-i18n="s4_b">Free delivery in EU – auspacken, verkleben, losfahren.</p></div>
+      </div>
+
+      <div style="margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:19px" data-i18n="cta_box_h">Bereit für dein individuelles Dekor?</h3>
+          <p style="margin:0;color:var(--muted)" data-i18n="cta_box_p">Starte jetzt deine Design-Proof-Anfrage – first design proof in max. 48h.</p>
+        </div>
+        <a href="#product" data-route="product" class="btn accent" data-i18n="cta_box_btn">Zum Konfigurator →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 7: GALERIE -->
+  <div class="view" id="view-bikes">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="bc_bikes">Galerie</span></div>
+        <h1 class="disp" data-i18n="bikes_h1">Galerie</h1>
+        <p data-i18n="bikes_p">Builds aus der Supermoto- und Enduro-Community.</p>
+      </div>
+    </div>
+
+    <div class="w" style="padding-bottom:72px">
+      <div class="gal-grid" id="gal"></div>
+      <div style="text-align:center;margin-top:44px">
+        <a href="#semi-custom" data-route="semi-custom" class="btn accent" data-i18n="bikes_btn">Semi Custom Kits ansehen</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 8: IMPRESSUM -->
+  <div class="view" id="view-impressum">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="bc_imp">Impressum</span></div>
+        <h1 class="disp" data-i18n="imp_h1">Impressum &amp; Offenlegung</h1>
+        <p data-i18n="imp_p">Angaben gemäß § 5 ECG und Offenlegung nach § 25 Mediengesetz (Österreich).</p>
+      </div>
+    </div>
+
+    <div class="w legal-box">
+      <div class="legal-notice-banner">
+        <strong data-i18n="hobby_banner_t">Hinweis: Privates Hobbyprojekt (Reine Kostendeckung)</strong>
+        <p data-i18n="hobby_banner_b">
+          HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Beträge (€250,00 Semi Custom / €350,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.
+        </p>
+      </div>
+
+      <h2 data-i18n="imp_h2_1">Verantwortlich für den Inhalt</h2>
+      <p>
+        <strong>Lukas Billensteiner</strong><br>
+        3388 Markersdorf-Haindorf<br>
+        <span data-i18n="imp_country">Niederösterreich, Österreich</span>
+      </p>
+
+      <h2 data-i18n="imp_h2_2">Kontakt</h2>
+      <p>
+        <span data-i18n="imp_email_lbl">E-Mail:</span> <a href="mailto:horizondecalsx@gmail.com" style="text-decoration:underline;font-weight:600">horizondecalsx@gmail.com</a>
+      </p>
+
+      <h2 data-i18n="imp_h2_3">Gegenstand der Website</h2>
+      <p data-i18n="imp_p_3">
+        Information und Design-Proof-Anfrage für individuell gestaltete Motorrad-Aufklebersätze. First design proof in max. 48h.
+      </p>
+
+      <h2 data-i18n="imp_h2_4">Haftung &amp; Urheberrecht</h2>
+      <p data-i18n="imp_p_4">
+        Inhalte wurden sorgfältig erstellt, eine Gewähr für Richtigkeit, Vollständigkeit und Aktualität wird nicht übernommen. Genannte Motorradmarken sind Marken der jeweiligen Hersteller und dienen der Zuordnung der Passform.
+      </p>
+    </div>
+  </div>
+
+  <!-- VIEW 9: DATENSCHUTZERKLÄRUNG & COOKIES / WARENKORB-SPEICHERUNG / FIREBASE -->
+  <div class="view" id="view-datenschutz">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="bc_priv">Datenschutz</span></div>
+        <h1 class="disp" data-i18n="priv_h1">Datenschutzerklärung</h1>
+        <p data-i18n="priv_p">Informationen zur Datenverarbeitung, Cookies, Warenkorb-Speicherung, Firebase und deinen Rechten nach DSGVO &amp; TKG.</p>
+      </div>
+    </div>
+
+    <div class="w legal-box">
+      <h2 data-i18n="priv_h2_1">1. Verantwortlicher</h2>
+      <p>
+        <strong>Lukas Billensteiner</strong>, 3388 Markersdorf-Haindorf, <span data-i18n="imp_country">Niederösterreich, Österreich</span><br>
+        <span data-i18n="imp_email_lbl">E-Mail:</span> <a href="mailto:horizondecalsx@gmail.com" style="text-decoration:underline">horizondecalsx@gmail.com</a>
+      </p>
+
+      <h2 data-i18n="priv_h2_2">2. Cookies, Local Storage, Warenkorb &amp; Firebase</h2>
+      <p data-i18n="priv_cookie_intro">
+        Diese Website setzt <strong>keine Werbe- oder Tracking-Cookies</strong> und verwendet keine Drittanbieter-Analyse-Tracker. Für den Warenkorb, Einstellungen und gespeicherte Dekore kommen Browser-Speicher (<code>localStorage</code>) sowie optional Firebase Firestore zum Einsatz:
+      </p>
+      <ul>
+        <li data-i18n="priv_li_cart"><strong>Speichern des Warenkorbs (Technisch erforderlich):</strong> Wenn du ein Dekor zur Konfiguration hinzufügst, bearbeitest oder entfernst, wird dein Warenkorb lokal in deinem Browser gespeichert (<code>localStorage</code>), damit deine Auswahl beim Neuladen oder beim Wechsel zwischen den Ansichten nicht verloren geht. In Österreich stützt sich diese Speicherung auf § 165 Abs. 3 TKG 2021 sowie unser berechtigtes Interesse an der Warenkorbfunktion (Art. 6 Abs. 1 lit. f DSGVO).</li>
+        <li data-i18n="priv_li_pref"><strong>Sprache &amp; Cookie-Einstellungen:</strong> Deine gewählte Sprache (DE/EN) und deine Cookie-Entscheidung werden lokal gespeichert, damit deine Einstellung erhalten bleibt.</li>
+        <li data-i18n="priv_li_opt"><strong>Optionale Komfort-Speicherung (Einwilligung):</strong> Nur wenn du im Cookie-Banner oder in den Cookie-Einstellungen zustimmst, werden optionale Komfort-Einstellungen im Browser gespeichert. Diese Einwilligung ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO) und jederzeit widerrufbar.</li>
+        <li data-i18n="priv_li_fb"><strong>Firebase Firestore (Dekor-Daten):</strong> Beim Speichern eines Dekors in Firebase werden Dekor-Name, Bildpfad/-URL, benötigte Angaben sowie die gewählten Bike-/Design-Details in einer Firestore-Collection gespeichert.</li>
+      </ul>
+
+      <table class="legal-table" aria-label="Übersicht Speicher & Cookies">
+        <thead>
+          <tr>
+            <th data-i18n="tbl_col_name">Speicher / Kategorie</th>
+            <th data-i18n="tbl_col_purpose">Zweck &amp; Warenkorb-Bezug</th>
+            <th data-i18n="tbl_col_legal">Rechtsgrundlage &amp; Dauer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Warenkorb-Speicher</strong><br><code>localStorage</code></td>
+            <td data-i18n="tbl_r1_p">Speichert deine ausgewählten Dekore, Bike-Daten, Extras, Startnummer, Finish und Gesamtpreis bis zum Absenden oder Löschen.</td>
+            <td data-i18n="tbl_r1_l">§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zum Entfernen, Leeren oder Löschen der Browserdaten.</td>
+          </tr>
+          <tr>
+            <td><strong>Einwilligung &amp; Sprache</strong><br><code>localStorage</code></td>
+            <td data-i18n="tbl_r2_p">Merkt sich deine Cookie-Entscheidung und Sprachwahl (DE / EN).</td>
+            <td data-i18n="tbl_r2_l">§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.</td>
+          </tr>
+          <tr>
+            <td><strong>Komfort-Speicherung</strong><br>Optional</td>
+            <td data-i18n="tbl_r3_p">Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).</td>
+            <td data-i18n="tbl_r3_l">Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <button type="button" class="btn outline sm" id="open-cookie-settings-legal" data-i18n="cookie_open_btn">Cookie-Einstellungen öffnen</button>
+      </p>
+
+      <h2 data-i18n="priv_h2_3">3. Anfrage-Übermittlung</h2>
+      <p data-i18n="priv_p_3">
+        Wenn du deine Anfrage abschickst, werden die eingegebenen Daten an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs (first design proof in max. 48h), zur Rücksprache und gegebenenfalls zur Lieferung verwendet.
+      </p>
+
+      <h2 data-i18n="priv_h2_4">4. Hosting, Schriftarten &amp; Deine Rechte</h2>
+      <p data-i18n="priv_p_4">
+        Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.
+      </p>
+    </div>
+  </div>
+
+  <!-- VIEW 10: HINWEISE & BEDINGUNGEN -->
+  <div class="view" id="view-agb">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="bc_terms">Hinweise</span></div>
+        <h1 class="disp" data-i18n="terms_h1">Hinweise &amp; Bedingungen</h1>
+        <p data-i18n="terms_p">Infos zu Design-Proof (max. 48h), Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.</p>
+      </div>
+    </div>
+
+    <div class="w legal-box">
+      <h2 data-i18n="terms_h2_1">1. Design-Proof, Warenkorb &amp; Ablauf</h2>
+      <p data-i18n="terms_p_1">
+        Deine im Konfigurator zusammengestellten Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, im Kleinformat bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen first design proof in max. 48h. Anpassungen sind bis zu deiner Freigabe enthalten.
+      </p>
+
+      <h2 data-i18n="terms_h2_2">2. Freigabe &amp; Sonderanfertigung</h2>
+      <p data-i18n="terms_p_2">
+        Nach ausdrücklicher Proof-Freigabe wird das Kit individuell für dein Bike gefertigt. Bei individuell nach Kundenspezifikation angefertigten Artikeln ist ein Umtausch oder Rücktritt nach Druckfreigabe ausgeschlossen.
+      </p>
+
+      <h2 data-i18n="terms_h2_3">3. Bike-Angaben, Versand &amp; Verklebung</h2>
+      <p data-i18n="terms_p_3">
+        Bitte Marke, Modell, Baujahr sowie abweichende Verkleidungsteile vorab genau angeben. Free delivery in EU. Für Verklebefehler wird keine Haftung übernommen.
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="w">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="logo disp" href="#home" data-route="home" style="color:#fff">HORIZON<i>DESIGNS</i></a>
+        <p style="color:#9ca3af; font-size:13.5px; margin-top:12px; max-width:290px" data-i18n="ft_about">
+          Individuelle Grafik-Kits für Supermoto und Enduro. First design proof in max. 48h und free delivery in EU.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_nav_h">Navigation</h4>
+        <ul>
+          <li><a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€250,00)</a></li>
+          <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€350,00)</a></li>
+          <li><a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a></li>
+          <li><a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_leg_h">Rechtliches</h4>
+        <ul>
+          <li><a href="#impressum" data-route="impressum" data-i18n="bc_imp">Impressum</a></li>
+          <li><a href="#datenschutz" data-route="datenschutz" data-i18n="bc_priv">Datenschutz</a></li>
+          <li><a href="#agb" data-route="agb" data-i18n="bc_terms">Hinweise</a></li>
+          <li><button type="button" class="footer-link-btn" id="open-cookie-settings-footer" data-i18n="cookie_link">Cookie-Einstellungen</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_con_h">Kontakt &amp; Standort</h4>
+        <p style="color:#9ca3af; font-size:13.5px; margin:0; line-height:1.6">
+          Lukas Billensteiner<br>
+          3388 Markersdorf-Haindorf, <span data-i18n="country_short">Österreich</span><br>
+          <a href="mailto:horizondecalsx@gmail.com" style="color:#60a5fa;text-decoration:underline">horizondecalsx@gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="ft_copy">© 2026 HORIZON DESIGNS · Lukas Billensteiner</span>
+      <div class="footer-legal-links">
+        <a href="#impressum" data-route="impressum" data-i18n="bc_imp">Impressum</a>
+        <a href="#datenschutz" data-route="datenschutz" data-i18n="bc_priv">Datenschutz</a>
+        <a href="#agb" data-route="agb" data-i18n="bc_terms">Hinweise</a>
+        <button type="button" class="footer-link-btn" id="open-cookie-settings-bottom" data-i18n="cookie_link">Cookie-Einstellungen</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie Banner -->
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie Hinweis">
+  <div class="cookie-banner-copy">
+    <strong data-i18n="cb_title">Cookies &amp; Warenkorb-Speicherung</strong>
+    <span data-i18n="cb_text">
+      Wir nutzen technisch notwendige Browser-Speicherung (<code>localStorage</code>), um deinen Warenkorb und deine Sprache zu erhalten – ohne Werbe- oder Tracking-Cookies. Details findest du in der
+    </span>
+    <a href="#datenschutz" data-route="datenschutz" data-i18n="bc_priv">Datenschutzerklärung</a>.
+  </div>
+  <div class="cookie-banner-acts">
+    <button type="button" class="btn outline sm" id="cb-settings-btn" data-i18n="cb_settings">Einstellungen</button>
+    <button type="button" class="btn outline sm" id="cb-essential-btn" data-i18n="cb_essential">Nur notwendige</button>
+    <button type="button" class="btn accent sm" id="cb-accept-all-btn" data-i18n="cb_accept_all">Alle akzeptieren</button>
+  </div>
+</div>
+
+<!-- Cookie Settings Modal -->
+<div class="cookie-modal-backdrop" id="cookie-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="cookie-modal">
+    <h3 id="cm-title" data-i18n="cm_title">Cookie- &amp; Speicher-Einstellungen</h3>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--muted)" data-i18n="cm_desc">
+      Verwalte hier, wie Browser-Speicher für Warenkorb und Einstellungen verwendet wird.
+    </p>
+
+    <div class="cookie-cat">
+      <div class="cookie-cat-head">
+        <span data-i18n="cm_cat1_t">1. Technisch notwendig (Warenkorb &amp; Sprache)</span>
+        <span class="cookie-badge-req" data-i18n="cm_always_on">Immer aktiv</span>
+      </div>
+      <p data-i18n="cm_cat1_p">
+        Speichert deinen konfigurierten Warenkorb, Bearbeitungen und deine Sprachwahl lokal im Browser (§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+    </div>
+
+    <div class="cookie-cat">
+      <div class="cookie-cat-head">
+        <label for="cm-comfort-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0">
+          <input type="checkbox" id="cm-comfort-toggle">
+          <span data-i18n="cm_cat2_t">2. Optionale Komfort-Speicherung</span>
+        </label>
+      </div>
+      <p data-i18n="cm_cat2_p">
+        Optional: Merkt sich zusätzliche Komfort-Voreinstellungen im Browser. Keine Werbe- oder Tracking-Cookies. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).
+      </p>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn outline sm" id="cm-clear-cart-btn" data-i18n="cm_clear_cart">Gespeicherten Warenkorb löschen</button>
+      <button type="button" class="btn outline sm" id="cm-cancel-btn" data-i18n="cm_cancel">Abbrechen</button>
+      <button type="button" class="btn accent sm" id="cm-save-btn" data-i18n="cm_save">Auswahl speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slide-Out Cart Drawer -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="cart-drawer" id="drawer" aria-label="Cart / Configuration">
+  <div class="drawer-head">
+    <h3 data-i18n="dr_title">Deine Konfiguration</h3>
+    <button class="icon-btn" id="close-cart" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot" style="display:none">
+    <div class="subtotal-row">
+      <span data-i18n="dr_sub">Gesamt</span>
+      <span id="drawer-total">€250,00</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin:0 0 14px" data-i18n="dr_note">First design proof in max. 48h · Free delivery in EU.</p>
+    <button class="btn accent full" id="send-mail-btn" type="button" data-i18n="dr_send">Anfrage direkt absenden</button>
+    <button class="btn outline full" id="copy-btn" type="button" style="margin-top:8px" data-i18n="dr_copy">Anfrage-Text kopieren</button>
+  </div>
+</aside>
+
+<!-- Animated Thank You Window (Modal) -->
+<div class="ty-backdrop" id="ty-backdrop" role="dialog" aria-modal="true" aria-labelledby="ty-headline">
+  <div class="ty-modal">
+    <div class="ty-pulse-ring" aria-hidden="true">
+      <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+    </div>
+    <h2 class="ty-headline disp" id="ty-headline">DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN!</h2>
+    <p class="ty-thanks" id="ty-thanks">
+      Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen first design proof erhältst du in max. 48h.
+    </p>
+    <div class="ty-summary" id="ty-summary"></div>
+    <button type="button" class="btn accent full" id="ty-close-btn" data-i18n="ty_btn">Zurück zur Seite</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+var EMPFAENGER = "horizondecalsx@gmail.com";
+var WEB3FORMS_KEY = "DEIN_WEB3FORMS_ACCESS_KEY";
+var PRICE_SEMI = 250;
+var PRICE_FULL = 350;
+
+// Trage hier deine Firebase-Projektkonfiguration aus der Firebase Console ein
+const firebaseConfig = {
+  apiKey: "AIzaSyDLMDC5G9bvM9_LkPaG7szXyBbyo0fxPX4",
+  authDomain: "horizon-designs-e9279.firebaseapp.com",
+  projectId: "horizon-designs-e9279",
+  storageBucket: "horizon-designs-e9279.firebasestorage.app",
+  messagingSenderId: "536967212264",
+  appId: "1:536967212264:web:7e29e92644ca9744892d5d",
+  measurementId: "G-YFQV783H9E"
+};
+var FIREBASE_DECALS_COLLECTION = "decals";
+
+var db = null;
+var firebaseReady = false;
+if (FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.projectId.indexOf("DEIN_") !== 0) {
+  try {
+    var fbApp = initializeApp(FIREBASE_CONFIG);
+    db = getFirestore(fbApp);
+    firebaseReady = true;
+  } catch (err) {
+    firebaseReady = false;
+  }
+}
+
+var STORAGE_KEYS = {
+  cart: "horizon_designs_cart_v1",
+  consent: "horizon_designs_cookie_consent_v1",
+  lang: "horizon_designs_lang_v1"
+};
+
+var MEDIA = {
+  topBannerText: "FREE DELIVERY IN EU",
+  hero: "Downloads/IMG_4192.jpg",
+  fullCustom: "",
+  semiCustom: {
+    "SLICKRACING": { default: "", colors: {} },
+    "Razor": { default: "", colors: {} },
+    "Camo Shift": { default: "", colors: {} },
+    "Drift": { default: "", colors: {} },
+    "Voltage": { default: "", colors: {} },
+    "Gravel": { default: "", colors: {} }
+  },
+  bikes: ["", "", "", ""]
+};
+
+var C = [
+  {n:"orange + blue", h:"#2563eb"},
+  {n:"Rot / Red", h:"#dc2626"},
+  {n:"Violett / Violet", h:"#7c3aed"},
+  {n:"Blau / Blue", h:"#2563eb"},
+  {n:"Türkis / Turquoise", h:"#0891b2"},
+  {n:"Pink", h:"#db2777"},
+  {n:"Gelb / Yellow", h:"#eab308"},
+  {n:"Orange", h:"#ea580c"},
+  {n:"Weiß / White", h:"#f8fafc"},
+  {n:"Grün / Green", h:"#16a34a"},
+  {n:"Schwarz / Black", h:"#1f2937"}
+];
+
+var DEFAULT_DECALS = [
+  {id:0, n:"SLICKRACING – GRAPHICS KIT", short:"SLICKRACING", badgeKey:"b_best", img:"", needed:"Marke, Modell, Baujahr, Startnummer, Finish, evtl. Bike-Fotos"},
+  {id:1, n:"Razor", short:"Razor", badgeKey:"b_new", img:"", needed:"Marke, Modell, Baujahr, Startnummer, Finish"},
+  {id:2, n:"Camo Shift", short:"Camo Shift", badgeKey:"", img:"", needed:"Marke, Modell, Baujahr, Farbverlauf, Finish"},
+  {id:3, n:"Drift", short:"Drift", badgeKey:"", img:"", needed:"Marke, Modell, Baujahr, Startnummer, Finish"},
+  {id:4, n:"Voltage", short:"Voltage", badgeKey:"b_pro", img:"", needed:"Marke, Modell, Baujahr, Startnummer, Finish"},
+  {id:5, n:"Gravel", short:"Gravel", badgeKey:"", img:"", needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
+];
+
+var D = DEFAULT_DECALS.slice();
+
+function getSemiCustomImg(shortName, colorName) {
+  var found = D.find(function(item) { return item.short === shortName || item.n === shortName; });
+  if (found && found.img) return found.img;
+  var entry = MEDIA.semiCustom && MEDIA.semiCustom[shortName];
+  if (!entry) return "";
+  if (typeof entry === "string") return entry;
+  if (entry.colors && colorName && entry.colors[colorName]) return entry.colors[colorName];
+  return entry.default || "";
+}
+
+var I18N = {
+  de: {
+    nav_home: 'Start', nav_home_full: 'Startseite',
+    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€250,00)',
+    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€350,00)',
+    nav_cfg: 'Konfigurator',
+    nav_steps: 'Ablauf', nav_steps_full: 'So läuft es ab',
+    nav_bikes: 'Galerie', nav_bikes_full: 'Galerie',
+    nav_legal: 'Impressum & Rechtliches',
+    cta_design: 'Konfigurator',
+    hero_eyebrow: 'HORIZON DESIGNS · MX & SUPERMOTO',
+    hero_h1: 'Dein Bike.<br>Dein Dekor.',
+    hero_p: 'Semi-Custom-Kits für €250,00 und Full-Custom-Designs für €350,00. Passgenau für dein Modell und Baujahr – first design proof in max. 48h.',
+    hero_btn1: 'Semi Custom (€250)',
+    hero_btn2: 'Full Custom (€350)',
+    hero_t1: 'First design proof in max. 48h',
+    hero_t2: 'Free delivery in EU',
+    plate_title: 'Custom Startnummer', plate_sub: 'Individuell anpassbar',
+    tr1_b: 'Semi Custom · €250', tr1_s: 'Bestehende Designs angepasst an dein Bike',
+    tr2_b: 'Full Custom · €350', tr2_s: 'Komplett individuelles Design nach Wunsch',
+    tr3_b: 'First design proof in max. 48h', tr3_s: 'Erster Entwurf in maximal 48 Stunden',
+    tr4_b: 'Free Delivery in EU', tr4_s: 'Kostenloser Versand innerhalb der EU',
+    feat_h2: 'Semi Custom & Full Custom', feat_p: 'Wähle ein Design aus oder starte direkt ein Full-Custom-Kit für €350,00.',
+    feat_all: 'Alle Semi-Custom-Kits →',
+    rev_h2: 'Das sagen Fahrer', rev_p: 'Platzhalter-Bewertungen – vor dem Launch durch echte Stimmen ersetzen.',
+    ph_tag: 'Platzhalter',
+    rev1_q: '„Saubere Passform auf den Kunststoffen und unkomplizierte Abstimmung.“',
+    rev2_q: '„Schnelle Rückmeldung und der Proof per E-Mail hat genau gepasst.“',
+    rev3_q: '„Starke Farbkombination und präziser Zuschnitt.“',
+    bc_home: 'Home', bc_steps: 'Ablauf', bc_bikes: 'Galerie',
+    bc_imp: 'Impressum', bc_priv: 'Datenschutz', bc_terms: 'Hinweise',
+    semi_h1: 'Semi Custom Kits', semi_p: 'Standardpreis €250,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.',
+    full_h1: 'Full Custom Design', full_p: 'Preis €350,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.',
+    full_box_h: 'Full Custom Kit · €350,00',
+    full_box_p: 'Von Grund auf auf dein Bike abgestimmtes Unikat-Design. First design proof in max. 48h, Anpassungen bis zur Freigabe sowie Standard-Print-Base und Matt- oder Glossy-Finish.',
+    fc_p1: 'Komplett eigenes Layout (€350,00)', fc_p2: 'Eigene Logos & Sponsoren möglich',
+    fc_p3: 'First design proof in max. 48h', fc_p4: 'Matt oder Glossy Finish',
+    full_cta: 'Full Custom im Konfigurator starten (€350,00)',
+    fc_s1_t: 'Idee & Referenz senden', fc_s1_b: 'Beschreibe Stil, Farbkonzept, Logos und Startnummer – Fotos deines Bikes helfen bei der Abstimmung.',
+    fc_s2_t: 'Entwurf prüfen & verfeinern', fc_s2_b: 'Du erhältst deinen ersten Design-Proof in max. 48h und kannst Details bis zur Druckfreigabe anpassen.',
+    col_color_lbl: 'FARBVORSCHAU:',
+    sort_lbl: 'Sortieren:', sort_feat: 'Empfohlen', sort_asc: 'Preis: Niedrig nach Hoch', sort_desc: 'Preis: Hoch nach Niedrig',
+    b_best: 'Semi Custom', b_new: 'Neu', b_pro: 'Pro',
+    card_sub: 'Farbe', card_open: 'Konfigurieren (€250,00)',
+    switch_design: 'DESIGN WECHSELN:',
+    mode_semi: 'Semi Custom · €250,00',
+    mode_full: 'Full Custom · €350,00',
+    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM (€250,00)',
+    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM (€350,00)',
+    full_kit_title: 'FULL CUSTOM DESIGN',
+    pdp_rating: '4.9 (48 Bewertungen · Platzhalter)',
+    pdp_tax: 'First design proof in max. 48h · Free delivery in EU',
+    perk1: 'Free Unlimited Adjustments', perk2: 'Designed until it’s perfect',
+    perk3: 'Produced with the best machines', perk4: 'Only the #1 quality',
+    perk5: 'Fitment & Quality Guaranteed', perk6: 'Build with only pro quality materials',
+    perk7: 'Free delivery in EU', perk8: 'First design proof in max. 48h',
+    fitment_banner: 'Design Fits On All Bikes, Brands & Years!',
+    lbl_color: 'Color:',
+    sec_bike: 'BIKE DETAILS',
+    lbl_brand: 'Bike Brand *', opt_choose_brand: 'Choose Bike Brand', opt_other: 'Andere / Other',
+    lbl_custom_brand: 'Name der anderen Motorradmarke *', ph_custom_brand: 'z. B. TM Racing, Rieju, SWM ...',
+    lbl_model: 'Model & Year *', ph_model: 'z. B. EXC 350, 2024',
+    lbl_plastics: 'Aftermarket / Non-Standard Plastics?', opt_tag: 'Optional', opt_parens: '(optional)',
+    pl_no: 'No – Standard OEM plastics', pl_yes: 'Yes – Aftermarket / Non-Standard', pl_unsure: 'Unsure / Mixed plastics',
+    sec_changes: 'DESIGN CHANGES',
+    sub_changes: 'Fully customizable at no extra cost. We keep designing until you are 100% satisfied with your kit. First design proof in max. 48h.',
+    lbl_dchanges: 'Design / Color Changes?', ph_any_changes: 'Any changes?',
+    lbl_textlogo: 'Text / Logo Changes?', ph_textlogo: 'Name, Sponsoren oder Logos',
+    note_logos: 'Personal logos can be sent to <strong>horizondecalsx@gmail.com</strong> after sending your inquiry.',
+    lbl_racenum: 'Race Number', ph_racenum: 'z. B. 77',
+    sec_mat: 'MATERIALS & FINISHES',
+    lbl_base: 'Print Base', base_std: 'Standard',
+    lbl_finish: 'Finish', fin_matt: 'Matt', fin_glossy: 'Glossy',
+    sec_extras: "EXTRA'S & BIKE PHOTOS",
+    lbl_extra_parts: 'Do You Need Extra Printed Parts?',
+    opt_please_select: '-- Please select --',
+    ep_fender: 'Extra Front Fender Decal (+€19,00)', ep_swing: 'Extra Swingarm Decals (+€22,00)', ep_shroud: 'Extra Shroud / Radiator Decals (+€35,00)',
+    lbl_upload: 'Upload Picture(s) Of Your Bike', btn_choose_file: 'Choose file', txt_drop_file: 'or drop file to upload',
+    no_file: 'Keine ausgewählt',
+    sec_contact: 'KONTAKT FÜR DEN DESIGN-PROOF',
+    lbl_name: 'Dein Name *', ph_name: 'Dein Name', lbl_email: 'Deine E-Mail *', ph_email: 'deine@email.com',
+    cap_title: 'FIRST DESIGN PROOF IN MAX. 48H',
+    cap_body: 'We craft every layout with full attention to detail and deliver your first design proof in max. 48h.',
+    btn_req_proof: 'Dekor zur Konfiguration hinzufügen',
+    err_req: 'Bitte fülle alle rot markierten Pflichtfelder (*) korrekt aus.',
+    fb_save_title: 'Firebase: Dekor mit Bild, Name & benötigten Infos speichern',
+    fb_name_lbl: 'Dekor-Name',
+    fb_img_lbl: 'Bild-URL / Pfad',
+    fb_needed_lbl: 'Was man braucht (benötigte Angaben & Details)',
+    fb_save_btn: 'In Firebase speichern (Bild, Name & was man braucht)',
+    fb_no_cfg: 'Firebase ist noch nicht konfiguriert (FIREBASE_CONFIG in <script> eintragen).',
+    fb_saved: 'In Firebase gespeichert: Bild, Name & benötigte Infos aktualisiert.',
+    fb_err: 'Fehler beim Speichern in Firebase.',
+    acc1_t: 'Lieferumfang & Material', acc1_b: 'Enthält Aufkleber für Lichtmaske, Kotflügel vorne & hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge in Standard-Print-Base mit Matt- oder Glossy-Finish.',
+    acc2_t: 'So funktioniert die Proof-Freigabe', acc2_b: 'First design proof in max. 48h auf deinem Bike-Template. Erst wenn du zufrieden bist, wird gedruckt.',
+    sum_bc: 'Zusammenfassung',
+    sum_h1: 'Zusammenfassung',
+    sum_p: 'Prüfe oder ändere deine Dekore im Kleinformat, lies die komplette Zusammenfassung und sende die Anfrage per E-Mail ab.',
+    sum_full_h: 'Komplette Zusammenfassung',
+    sum_mail_h: 'Anfrage per E-Mail absenden',
+    sum_mail_p: 'E-Mail-Adresse eingeben und auf Absenden klicken – first design proof in max. 48h.',
+    sum_submit_btn: 'Absenden',
+    sum_back_btn: '← Weiteres Dekor hinzufügen',
+    sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    steps_h1: 'In 4 Schritten zum fertigen Bike', steps_p: 'First design proof in max. 48h – erst Entwurf prüfen, dann Freigabe erteilen.',
+    s1_n: 'SCHRITT 01', s1_t: 'Semi oder Full Custom wählen', s1_b: 'Semi Custom (€250,00) oder Full Custom (€350,00), Finish, Nummer und Bikedaten festlegen.',
+    s2_n: 'SCHRITT 02', s2_t: 'First design proof in max. 48h', s2_b: 'Entwurf per E-Mail erhalten und Änderungswünsche bis zur Freigabe abstimmen.',
+    s3_n: 'SCHRITT 03', s3_t: 'Druck & Laminat', s3_b: 'Nach deiner Freigabe wird das Kit gedruckt, in Matt oder Glossy laminiert und geschnitten.',
+    s4_n: 'SCHRITT 04', s4_t: 'Verkleben & Fahren', s4_b: 'Free delivery in EU – auspacken, verkleben, losfahren.',
+    cta_box_h: 'Bereit für dein individuelles Dekor?', cta_box_p: 'Starte jetzt deine Design-Proof-Anfrage – first design proof in max. 48h.', cta_box_btn: 'Zum Konfigurator →',
+    bikes_h1: 'Galerie', bikes_p: 'Builds aus der Supermoto- und Enduro-Community.', bikes_btn: 'Semi Custom Kits ansehen',
+    imp_h1: 'Impressum & Offenlegung', imp_p: 'Angaben gemäß § 5 ECG und Offenlegung nach § 25 Mediengesetz (Österreich).',
+    hobby_banner_t: 'Hinweis: Privates Hobbyprojekt (Reine Kostendeckung)',
+    hobby_banner_b: 'HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Beträge (€250,00 Semi Custom / €350,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.',
+    imp_h2_1: 'Verantwortlich für den Inhalt', imp_country: 'Niederösterreich, Österreich', country_short: 'Österreich',
+    imp_h2_2: 'Kontakt', imp_email_lbl: 'E-Mail:',
+    imp_h2_3: 'Gegenstand der Website', imp_p_3: 'Information und Design-Proof-Anfrage für individuell gestaltete Motorrad-Aufklebersätze. First design proof in max. 48h.',
+    imp_h2_4: 'Haftung & Urheberrecht', imp_p_4: 'Inhalte wurden sorgfältig erstellt, eine Gewähr für Richtigkeit, Vollständigkeit und Aktualität wird nicht übernommen. Genannte Motorradmarken sind Marken der jeweiligen Hersteller und dienen der Zuordnung der Passform.',
+    priv_h1: 'Datenschutzerklärung', priv_p: 'Informationen zur Datenverarbeitung, Cookies, Warenkorb-Speicherung, Firebase und deinen Rechten nach DSGVO & TKG.',
+    priv_h2_1: '1. Verantwortlicher', priv_h2_2: '2. Cookies, Local Storage, Warenkorb & Firebase',
+    priv_cookie_intro: 'Diese Website setzt <strong>keine Werbe- oder Tracking-Cookies</strong> und verwendet keine Drittanbieter-Analyse-Tracker. Für den Warenkorb, Einstellungen und gespeicherte Dekore kommen Browser-Speicher (<code>localStorage</code>) sowie optional Firebase Firestore zum Einsatz:',
+    priv_li_cart: '<strong>Speichern des Warenkorbs (Technisch erforderlich):</strong> Wenn du ein Dekor zur Konfiguration hinzufügst, bearbeitest oder entfernst, wird dein Warenkorb lokal in deinem Browser gespeichert (<code>localStorage</code>), damit deine Auswahl beim Neuladen oder beim Wechsel zwischen den Ansichten nicht verloren geht. In Österreich stützt sich diese Speicherung auf § 165 Abs. 3 TKG 2021 sowie unser berechtigtes Interesse an der Warenkorbfunktion (Art. 6 Abs. 1 lit. f DSGVO).',
+    priv_li_pref: '<strong>Sprache &amp; Cookie-Einstellungen:</strong> Deine gewählte Sprache (DE/EN) und deine Cookie-Entscheidung werden lokal gespeichert, damit deine Einstellung erhalten bleibt.',
+    priv_li_opt: '<strong>Optionale Komfort-Speicherung (Einwilligung):</strong> Nur wenn du im Cookie-Banner oder in den Cookie-Einstellungen zustimmst, werden optionale Komfort-Einstellungen im Browser gespeichert. Diese Einwilligung ist freiwillig (Art. 6 Abs. 1 lit. a DSGVO) und jederzeit widerrufbar.',
+    priv_li_fb: '<strong>Firebase Firestore (Dekor-Daten):</strong> Beim Speichern eines Dekors in Firebase werden Dekor-Name, Bildpfad/-URL, benötigte Angaben sowie die gewählten Bike-/Design-Details in einer Firestore-Collection gespeichert.',
+    tbl_col_name: 'Speicher / Kategorie', tbl_col_purpose: 'Zweck & Warenkorb-Bezug', tbl_col_legal: 'Rechtsgrundlage & Dauer',
+    tbl_r1_p: 'Speichert deine ausgewählten Dekore, Bike-Daten, Extras, Startnummer, Finish und Gesamtpreis bis zum Absenden oder Löschen.',
+    tbl_r1_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zum Entfernen, Leeren oder Löschen der Browserdaten.',
+    tbl_r2_p: 'Merkt sich deine Cookie-Entscheidung und Sprachwahl (DE / EN).',
+    tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
+    tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
+    tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
+    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs (first design proof in max. 48h), zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
+    priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
+    terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof (max. 48h), Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
+    terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine im Konfigurator zusammengestellten Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, im Kleinformat bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen first design proof in max. 48h. Anpassungen sind bis zu deiner Freigabe enthalten.',
+    terms_h2_2: '2. Freigabe & Sonderanfertigung', terms_p_2: 'Nach ausdrücklicher Proof-Freigabe wird das Kit individuell für dein Bike gefertigt. Bei individuell nach Kundenspezifikation angefertigten Artikeln ist ein Umtausch oder Rücktritt nach Druckfreigabe ausgeschlossen.',
+    terms_h2_3: '3. Bike-Angaben, Versand & Verklebung', terms_p_3: 'Bitte Marke, Modell, Baujahr sowie abweichende Verkleidungsteile vorab genau angeben. Free delivery in EU. Für Verklebefehler wird keine Haftung übernommen.',
+    ft_about: 'Individuelle Grafik-Kits für Supermoto und Enduro. First design proof in max. 48h und free delivery in EU.',
+    ft_nav_h: 'Navigation', ft_leg_h: 'Rechtliches', ft_con_h: 'Kontakt & Standort',
+    ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
+    cookie_link: 'Cookie-Einstellungen', cookie_open_btn: 'Cookie-Einstellungen öffnen',
+    cb_title: 'Cookies & Warenkorb-Speicherung',
+    cb_text: 'Wir nutzen technisch notwendige Browser-Speicherung (<code>localStorage</code>), um deinen Warenkorb und deine Sprache zu erhalten – ohne Werbe- oder Tracking-Cookies. Details findest du in der ',
+    cb_settings: 'Einstellungen', cb_essential: 'Nur notwendige', cb_accept_all: 'Alle akzeptieren',
+    cm_title: 'Cookie- & Speicher-Einstellungen',
+    cm_desc: 'Verwalte hier, wie Browser-Speicher für Warenkorb und Einstellungen verwendet wird.',
+    cm_cat1_t: '1. Technisch notwendig (Warenkorb & Sprache)', cm_always_on: 'Immer aktiv',
+    cm_cat1_p: 'Speichert deinen konfigurierten Warenkorb, Bearbeitungen und deine Sprachwahl lokal im Browser (§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO).',
+    cm_cat2_t: '2. Optionale Komfort-Speicherung',
+    cm_cat2_p: 'Optional: Merkt sich zusätzliche Komfort-Voreinstellungen im Browser. Keine Werbe- oder Tracking-Cookies. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).',
+    cm_clear_cart: 'Gespeicherten Warenkorb löschen', cm_cancel: 'Abbrechen', cm_save: 'Auswahl speichern',
+    dr_title: 'Deine Konfiguration',
+    dr_empty: 'Noch kein Dekor in deiner Konfiguration.',
+    dr_remove: 'Entfernen',
+    dr_edit: 'Bearbeiten',
+    dr_done: 'Fertig',
+    dr_sub: 'Gesamt',
+    dr_note: 'First design proof in max. 48h · Free delivery in EU.',
+    dr_send: 'Anfrage direkt absenden',
+    dr_sending: 'Wird gesendet...',
+    dr_send_err: 'Direkter Versand fehlgeschlagen (Web3Forms Key prüfen).',
+    dr_copy: 'Anfrage-Text kopieren',
+    dr_copied: 'Text kopiert',
+    dr_attach_hint: 'Hinweis: Gewählte Bike-Fotos oder eigene Logos kannst du bei Bedarf zusätzlich an <strong>horizondecalsx@gmail.com</strong> senden.',
+    ty_btn: 'Zurück zur Seite',
+    img_lbl: 'Bild'
+  },
+  en: {
+    nav_home: 'Home', nav_home_full: 'Home',
+    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€250,00)',
+    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€350,00)',
+    nav_cfg: 'Configurator',
+    nav_steps: 'How It Works', nav_steps_full: 'How It Works',
+    nav_bikes: 'Gallery', nav_bikes_full: 'Gallery',
+    nav_legal: 'Imprint & Legal',
+    cta_design: 'Configurator',
+    hero_eyebrow: 'HORIZON DESIGNS · MX & SUPERMOTO',
+    hero_h1: 'Your Bike.<br>Your Graphics.',
+    hero_p: 'Semi-custom kits at €250.00 and full-custom designs at €350.00. Tailored to your model and year – first design proof in max. 48h.',
+    hero_btn1: 'Semi Custom (€250)',
+    hero_btn2: 'Full Custom (€350)',
+    hero_t1: 'First design proof in max. 48h',
+    hero_t2: 'Free delivery in EU',
+    plate_title: 'Custom Race Number', plate_sub: 'Fully customizable',
+    tr1_b: 'Semi Custom · €250', tr1_s: 'Existing layouts adapted to your bike',
+    tr2_b: 'Full Custom · €350', tr2_s: 'Bespoke design built to your specs',
+    tr3_b: 'First design proof in max. 48h', tr3_s: 'First draft within 48 hours max.',
+    tr4_b: 'Free Delivery in EU', tr4_s: 'Free shipping across the EU',
+    feat_h2: 'Semi Custom & Full Custom', feat_p: 'Pick a layout or start a full-custom design for €350.00.',
+    feat_all: 'All Semi-Custom Kits →',
+    rev_h2: 'Rider Feedback', rev_p: 'Placeholder reviews – replace with real customer feedback before launch.',
+    ph_tag: 'Placeholder',
+    rev1_q: '“Clean fit on the plastics and straightforward communication.”',
+    rev2_q: '“Fast reply and the email proof matched what I wanted.”',
+    rev3_q: '“Strong color combo and clean contour cutting.”',
+    bc_home: 'Home', bc_steps: 'How It Works', bc_bikes: 'Gallery',
+    bc_imp: 'Imprint', bc_priv: 'Privacy Policy', bc_terms: 'Terms & Notes',
+    semi_h1: 'Semi Custom Kits', semi_p: 'Standard price €250.00. Based on existing layouts – tailored to your model, year, race number and colors.',
+    full_h1: 'Full Custom Design', full_p: 'Price €350.00. Ground-up custom graphics designed around your ideas, sponsors, flow and details.',
+    full_box_h: 'Full Custom Kit · €350,00',
+    full_box_p: 'One-of-a-kind layout crafted for your bike. First design proof in max. 48h, revisions until approval, Standard print base and Matt or Glossy finish.',
+    fc_p1: 'Bespoke custom layout (€350.00)', fc_p2: 'Custom logos & sponsors supported',
+    fc_p3: 'First design proof in max. 48h', fc_p4: 'Matt or Glossy finish',
+    full_cta: 'Start Full Custom in Configurator (€350,00)',
+    fc_s1_t: 'Send Idea & Reference', fc_s1_b: 'Describe style, color direction, logos and race number – bike photos help match fitment.',
+    fc_s2_t: 'Review & Refine Proof', fc_s2_b: 'Receive your first design proof in max. 48h and refine details prior to approval.',
+    col_color_lbl: 'COLOR PREVIEW:',
+    sort_lbl: 'Sort:', sort_feat: 'Featured', sort_asc: 'Price: Low to High', sort_desc: 'Price: High to Low',
+    b_best: 'Semi Custom', b_new: 'New', b_pro: 'Pro',
+    card_sub: 'Color', card_open: 'Configure (€250,00)',
+    switch_design: 'SWITCH DESIGN:',
+    mode_semi: 'Semi Custom · €250,00',
+    mode_full: 'Full Custom · €350,00',
+    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM (€250,00)',
+    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM (€350,00)',
+    full_kit_title: 'FULL CUSTOM DESIGN',
+    pdp_rating: '4.9 (48 Reviews · Placeholder)',
+    pdp_tax: 'First design proof in max. 48h · Free delivery in EU',
+    perk1: 'Free Unlimited Adjustments', perk2: 'Designed until it’s perfect',
+    perk3: 'Produced with the best machines', perk4: 'Only the #1 quality',
+    perk5: 'Fitment & Quality Guaranteed', perk6: 'Build with only pro quality materials',
+    perk7: 'Free delivery in EU', perk8: 'First design proof in max. 48h',
+    fitment_banner: 'Design Fits On All Bikes, Brands & Years!',
+    lbl_color: 'Color:',
+    sec_bike: 'BIKE DETAILS',
+    lbl_brand: 'Bike Brand *', opt_choose_brand: 'Choose Bike Brand', opt_other: 'Other',
+    lbl_custom_brand: 'Name of the Other Bike Brand *', ph_custom_brand: 'e.g. TM Racing, Rieju, SWM ...',
+    lbl_model: 'Model & Year *', ph_model: 'e.g. EXC 350, 2024',
+    lbl_plastics: 'Aftermarket / Non-Standard Plastics?', opt_tag: 'Optional', opt_parens: '(optional)',
+    pl_no: 'No – Standard OEM plastics', pl_yes: 'Yes – Aftermarket / Non-Standard', pl_unsure: 'Unsure / Mixed plastics',
+    sec_changes: 'DESIGN CHANGES',
+    sub_changes: 'Fully customizable at no extra cost. We keep designing until you are 100% satisfied with your kit. First design proof in max. 48h.',
+    lbl_dchanges: 'Design / Color Changes?', ph_any_changes: 'Any changes?',
+    lbl_textlogo: 'Text / Logo Changes?', ph_textlogo: 'Name, sponsors or logos',
+    note_logos: 'Personal logos can also be sent to <strong>horizondecalsx@gmail.com</strong> after sending your inquiry.',
+    lbl_racenum: 'Race Number', ph_racenum: 'e.g. 77',
+    sec_mat: 'MATERIALS & FINISHES',
+    lbl_base: 'Print Base', base_std: 'Standard',
+    lbl_finish: 'Finish', fin_matt: 'Matt', fin_glossy: 'Glossy',
+    sec_extras: "EXTRA'S & BIKE PHOTOS",
+    lbl_extra_parts: 'Do You Need Extra Printed Parts?',
+    opt_please_select: '-- Please select --',
+    ep_fender: 'Extra Front Fender Decal (+€19,00)', ep_swing: 'Extra Swingarm Decals (+€22,00)', ep_shroud: 'Extra Shroud / Radiator Decals (+€35,00)',
+    lbl_upload: 'Upload Picture(s) Of Your Bike', btn_choose_file: 'Choose file', txt_drop_file: 'or drop file to upload',
+    no_file: 'No file selected',
+    sec_contact: 'CONTACT FOR YOUR DESIGN PROOF',
+    lbl_name: 'Your Name *', ph_name: 'Your Name', lbl_email: 'Your Email *', ph_email: 'you@example.com',
+    cap_title: 'FIRST DESIGN PROOF IN MAX. 48H',
+    cap_body: 'We craft every layout with full attention to detail and deliver your first design proof in max. 48h.',
+    btn_req_proof: 'Add Decal to Configuration',
+    err_req: 'Please complete all required fields (*) marked in red.',
+    fb_save_title: 'Firebase: Save Decal with Image, Name & Needed Info',
+    fb_name_lbl: 'Decal Name',
+    fb_img_lbl: 'Image URL / Path',
+    fb_needed_lbl: 'What Is Needed (Required Specs & Details)',
+    fb_save_btn: 'Save to Firebase (Image, Name & What Is Needed)',
+    fb_no_cfg: 'Firebase is not configured yet (add FIREBASE_CONFIG in <script>).',
+    fb_saved: 'Saved to Firebase: image, name & required details stored.',
+    fb_err: 'Failed to save to Firebase.',
+    acc1_t: 'What’s Included & Materials', acc1_b: 'Includes graphics for front plate, front & rear fenders, radiator shrouds, airbox, side panels and swingarm on Standard print base with Matt or Glossy finish.',
+    acc2_t: 'How Design Proof Approval Works', acc2_b: 'First design proof in max. 48h on your bike template. Printing only starts after your approval.',
+    sum_bc: 'Summary',
+    sum_h1: 'Summary',
+    sum_p: 'Review or edit your decals in compact view, read the full summary, and send your inquiry by email.',
+    sum_full_h: 'Complete Summary',
+    sum_mail_h: 'Send Inquiry by Email',
+    sum_mail_p: 'Enter your email address and click Submit – first design proof in max. 48h.',
+    sum_submit_btn: 'Submit',
+    sum_back_btn: '← Add Another Decal',
+    sum_bad_mail: 'Please enter a valid email address.',
+    steps_h1: '4 Steps To Your Bike', steps_p: 'First design proof in max. 48h – review your proof first, approve it after.',
+    s1_n: 'STEP 01', s1_t: 'Choose Semi or Full Custom', s1_b: 'Semi Custom (€250.00) or Full Custom (€350.00), finish, number and bike specs.',
+    s2_n: 'STEP 02', s2_t: 'First design proof in max. 48h', s2_b: 'Receive your first design proof in max. 48h and refine details prior to approval.',
+    s3_n: 'STEP 03', s3_t: 'Print & Laminate', s3_b: 'Once approved, the kit is printed, laminated in Matt or Glossy and cut.',
+    s4_n: 'STEP 04', s4_t: 'Apply & Ride', s4_b: 'Free delivery in EU – unpack, apply and hit the road or track.',
+    cta_box_h: 'Ready for custom graphics?', cta_box_p: 'Start your design proof request now – first design proof in max. 48h.', cta_box_btn: 'Go to Configurator →',
+    bikes_h1: 'Gallery', bikes_p: 'Supermoto and enduro builds from riders.', bikes_btn: 'View Semi Custom Kits',
+    imp_h1: 'Imprint & Disclosure', imp_p: 'Details under § 5 ECG and § 25 Media Act (Austria).',
+    hobby_banner_t: 'Notice: Private Hobby Project (Cost Recovery Only)',
+    hobby_banner_b: 'HORIZON DESIGNS is run as a private hobby project with no profit intent; listed amounts (€250.00 Semi Custom / €350.00 Full Custom) only cover material, printing, lamination, machine, and shipping costs.',
+    imp_h2_1: 'Responsible Person', imp_country: 'Lower Austria, Austria', country_short: 'Austria',
+    imp_h2_2: 'Contact', imp_email_lbl: 'Email:',
+    imp_h2_3: 'Purpose of Website', imp_p_3: 'Information and design proof requests for custom motorcycle decal kits. First design proof in max. 48h.',
+    imp_h2_4: 'Liability & Copyright', imp_p_4: 'Content is created with care, without warranty for completeness or timeliness. Bike brand names belong to their respective owners and identify model fitment.',
+    priv_h1: 'Privacy Policy', priv_p: 'Information on data processing, cookies, cart storage, Firebase, and your rights under GDPR & TKG.',
+    priv_h2_1: '1. Controller', priv_h2_2: '2. Cookies, Local Storage, Cart & Firebase',
+    priv_cookie_intro: 'This site sets <strong>no advertising or tracking cookies</strong> and uses no third-party analytics trackers. For cart persistence, settings, and saved decals, it uses browser storage (<code>localStorage</code>) and optionally Firebase Firestore:',
+    priv_li_cart: '<strong>Saving Your Cart (Strictly Necessary):</strong> When you add, edit, or remove a decal, your cart is stored locally in your browser (<code>localStorage</code>) so your items persist across reloads and view switches. In Austria, this aligns with § 165(3) TKG 2021 and our legitimate interest in cart persistence (Art. 6(1)(f) GDPR).',
+    priv_li_pref: '<strong>Language &amp; Cookie Settings:</strong> Your chosen language (DE/EN) and cookie preference are stored locally to keep your selection.',
+    priv_li_opt: '<strong>Optional Convenience Storage (Consent):</strong> Only if you consent in the cookie banner or settings are optional convenience preferences stored in your browser. Consent is optional (Art. 6(1)(a) GDPR) and can be withdrawn anytime.',
+    priv_li_fb: '<strong>Firebase Firestore (Decal Data):</strong> When saving a decal to Firebase, decal name, image path/URL, required details, and selected bike/design specs are stored in a Firestore collection.',
+    tbl_col_name: 'Storage / Category', tbl_col_purpose: 'Purpose & Cart Relevance', tbl_col_legal: 'Legal Basis & Retention',
+    tbl_r1_p: 'Stores selected decals, bike specs, extras, race number, finish, and total until submitted or removed.',
+    tbl_r1_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until removed, cleared, or browser storage is wiped.',
+    tbl_r2_p: 'Remembers your cookie choice and language selection (DE / EN).',
+    tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
+    tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
+    tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
+    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are sent to <code>horizondecalsx@gmail.com</code> solely to prepare your design proof (first design proof in max. 48h), follow up, and deliver if applicable.',
+    priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
+    terms_h1: 'Terms & Notes', terms_p: 'Details on design proof (max. 48h), cart storage, EU shipping, and custom fabrication.',
+    terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Decals configured in the configurator are saved in your cart so you can review, edit in compact view, or remove them before submitting. After submitting your inquiry, you receive your first design proof in max. 48h. Revisions are included until approval.',
+    terms_h2_2: '2. Approval & Custom Fabrication', terms_p_2: 'After explicit proof approval, the kit is custom-made for your bike. Custom-made items cannot be returned or cancelled after print approval.',
+    terms_h2_3: '3. Bike Info, Delivery & Application', terms_p_3: 'Please provide accurate bike brand, model, year and any non-standard plastics beforehand. Free delivery in EU. No liability is assumed for application errors.',
+    ft_about: 'Custom graphic kits for supermoto and enduro. First design proof in max. 48h and free delivery in EU.',
+    ft_nav_h: 'Navigation', ft_leg_h: 'Legal', ft_con_h: 'Contact & Location',
+    ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
+    cookie_link: 'Cookie Settings', cookie_open_btn: 'Open Cookie Settings',
+    cb_title: 'Cookies & Cart Storage',
+    cb_text: 'We use strictly necessary browser storage (<code>localStorage</code>) to keep your cart and language – with no ad or tracking cookies. See details in our ',
+    cb_settings: 'Settings', cb_essential: 'Essential Only', cb_accept_all: 'Accept All',
+    cm_title: 'Cookie & Storage Settings',
+    cm_desc: 'Manage how browser storage is used for your cart and preferences.',
+    cm_cat1_t: '1. Strictly Necessary (Cart & Language)', cm_always_on: 'Always Active',
+    cm_cat1_p: 'Stores your configured cart, edits, and language selection locally in your browser (§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR).',
+    cm_cat2_t: '2. Optional Convenience Storage',
+    cm_cat2_p: 'Optional: Remembers extra convenience preferences in your browser. No ad or tracking cookies. Legal basis: Consent (Art. 6(1)(a) GDPR).',
+    cm_clear_cart: 'Clear Saved Cart', cm_cancel: 'Cancel', cm_save: 'Save Selection',
+    dr_title: 'Your Configuration',
+    dr_empty: 'No decals in your configuration yet.',
+    dr_remove: 'Remove',
+    dr_edit: 'Edit',
+    dr_done: 'Done',
+    dr_sub: 'Total',
+    dr_note: 'First design proof in max. 48h · Free delivery in EU.',
+    dr_send: 'Send Inquiry Directly',
+    dr_sending: 'Sending...',
+    dr_send_err: 'Direct sending failed (check Web3Forms key).',
+    dr_copy: 'Copy Inquiry Text',
+    dr_copied: 'Copied',
+    dr_attach_hint: 'Note: Selected bike photos or personal logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
+    ty_btn: 'Back to Site',
+    img_lbl: 'Image'
+  }
+};
+
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch (err) { return null; }
+}
+function writeStorage(key, val) {
+  try { localStorage.setItem(key, val); } catch (err) {}
+}
+function removeStorage(key) {
+  try { localStorage.removeItem(key); } catch (err) {}
+}
+
+function loadSavedCart() {
+  try {
+    var raw = readStorage(STORAGE_KEYS.cart);
+    if (!raw) return [];
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveCartToStorage() {
+  writeStorage(STORAGE_KEYS.cart, JSON.stringify(st.items));
+}
+
+function loadCookieConsent() {
+  try {
+    var raw = readStorage(STORAGE_KEYS.consent);
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    return typeof parsed === "object" && parsed !== null ? parsed : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function saveCookieConsent(comfortEnabled) {
+  var payload = {
+    essential: true,
+    comfort: !!comfortEnabled,
+    updatedAt: new Date().toISOString()
+  };
+  writeStorage(STORAGE_KEYS.consent, JSON.stringify(payload));
+  st.cookieConsent = payload;
+  $("cookie-banner").classList.remove("open");
+}
+
+var savedLang = readStorage(STORAGE_KEYS.lang);
+var initialCart = loadSavedCart();
+var computedNextId = initialCart.reduce(function(maxId, it) {
+  return Math.max(maxId, Number(it.id) || 0);
+}, 0) + 1;
+
+var st = {
+  lang: (savedLang === "en" || savedLang === "de") ? savedLang : "de",
+  route: "home",
+  mode: "semi",
+  c: 0,
+  d: 0,
+  sort: "featured",
+  base: "Standard",
+  finish: "Matt",
+  files: [],
+  items: initialCart,
+  nextId: computedNextId,
+  editingId: null,
+  cookieConsent: loadCookieConsent(),
+  lastText: "",
+  lastSubject: "",
+  lastPayload: null,
+  lastSummaryHtml: "",
+  lastCustomerName: ""
+};
+
+function $(i) { return document.getElementById(i); }
+function v(i) { return $(i) ? $(i).value.trim() : ""; }
+function t(key) { return (I18N[st.lang] && I18N[st.lang][key]) || I18N.de[key] || ""; }
+function fmtEur(num) {
+  return st.lang === "en"
+    ? "€" + Number(num).toFixed(2)
+    : "€" + Number(num).toFixed(2).replace(".", ",");
+}
+function basePrice() { return st.mode === "full" ? PRICE_FULL : PRICE_SEMI; }
+
+function applyTranslations() {
+  document.documentElement.lang = st.lang;
+  if ($("top-banner-text")) $("top-banner-text").textContent = MEDIA.topBannerText || "FREE DELIVERY IN EU";
+  document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.lang === st.lang); });
+  document.querySelectorAll("[data-i18n]").forEach(function(el) { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el) { el.placeholder = t(el.dataset.i18nPh); });
+  if (!st.files.length) $("file-status").textContent = t("no_file");
+}
+
+document.querySelectorAll(".lang-btn").forEach(function(btn) {
+  btn.onclick = function() {
+    st.lang = btn.dataset.lang;
+    writeStorage(STORAGE_KEYS.lang, st.lang);
+    applyTranslations();
+    render();
+    renderDrawer();
+    renderSummaryPage();
+  };
+});
+
+/* Cookie Banner & Modal Wiring */
+function openCookieModal() {
+  $("cookie-banner").classList.remove("open");
+  $("cm-comfort-toggle").checked = !!(st.cookieConsent && st.cookieConsent.comfort);
+  $("cookie-modal-backdrop").classList.add("open");
+}
+function closeCookieModal() {
+  $("cookie-modal-backdrop").classList.remove("open");
+}
+
+$("cb-accept-all-btn").onclick = function() { saveCookieConsent(true); };
+$("cb-essential-btn").onclick = function() { saveCookieConsent(false); };
+$("cb-settings-btn").onclick = openCookieModal;
+$("cm-cancel-btn").onclick = closeCookieModal;
+$("cookie-modal-backdrop").onclick = function(e) { if (e.target === $("cookie-modal-backdrop")) closeCookieModal(); };
+$("cm-save-btn").onclick = function() {
+  saveCookieConsent($("cm-comfort-toggle").checked);
+  closeCookieModal();
+};
+$("cm-clear-cart-btn").onclick = function() {
+  st.items = [];
+  st.editingId = null;
+  removeStorage(STORAGE_KEYS.cart);
+  renderDrawer();
+  renderSummaryPage();
+  closeCookieModal();
+};
+$("open-cookie-settings-footer").onclick = openCookieModal;
+$("open-cookie-settings-bottom").onclick = openCookieModal;
+$("open-cookie-settings-legal").onclick = openCookieModal;
+
+if (!st.cookieConsent) {
+  $("cookie-banner").classList.add("open");
+}
+
+function go(route, scrollTop) {
+  if (!document.getElementById("view-" + route)) route = "home";
+  st.route = route;
+  document.querySelectorAll(".view").forEach(function(el) { el.classList.remove("active"); });
+  document.getElementById("view-" + route).classList.add("active");
+  document.querySelectorAll("[data-route]").forEach(function(link) { link.classList.toggle("active", link.dataset.route === route); });
+  $("mobile-nav").classList.remove("open");
+  if (location.hash !== "#" + route) history.pushState(null, "", "#" + route);
+  if (scrollTop !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", function(e) {
+  var link = e.target.closest("[data-route]");
+  if (link) { e.preventDefault(); go(link.dataset.route); }
+});
+
+window.addEventListener("popstate", function() {
+  go(location.hash.replace("#", "") || "home", false);
+});
+
+$("mobile-toggle").onclick = function() { $("mobile-nav").classList.toggle("open"); };
+
+function syncCustomBrandField() {
+  var isOther = $("marke").value === "Other";
+  $("custom-brand-wrap").classList.toggle("open", isOther);
+  if (!isOther) {
+    $("custom-brand").value = "";
+    markField("custom-brand", "lbl-custom-brand-el", true);
+  }
+}
+$("marke").addEventListener("change", function() {
+  syncCustomBrandField();
+  markField("marke", "lbl-marke-el", !!this.value);
+});
+
+function markField(inputId, labelId, isValid) {
+  var inp = $(inputId);
+  var lbl = $(labelId);
+  if (!inp) return;
+  inp.classList.toggle("field-invalid", !isValid);
+  if (lbl) lbl.classList.toggle("label-invalid", !isValid);
+}
+
+["custom-brand", "modell", "name", "mail"].forEach(function(id) {
+  var map = { "custom-brand": "lbl-custom-brand-el", "modell": "lbl-modell-el", "name": "lbl-name-el", "mail": "lbl-mail-el" };
+  $(id).addEventListener("input", function() {
+    var ok = id === "mail" ? /^\S+@\S+\.\S+$/.test(this.value.trim()) : !!this.value.trim();
+    markField(id, map[id], ok);
+  });
+});
+
+function slot(src, label, ratio, hex) {
+  return '<div class="img' + (src ? ' f' : '') + '" style="--r:' + ratio + ';--c:' + (hex || "#2563eb") + '">' +
+    (src ? '<img src="' + src + '" alt="' + label + '">' : '<span>' + t("img_lbl") + ': ' + label + '</span>') +
+    '</div>';
+}
+
+function kitImg(dIdx, colorName) { return getSemiCustomImg(D[dIdx] ? D[dIdx].short : "", colorName); }
+
+function swatches(el) {
+  el.innerHTML = "";
+  C.forEach(function(c, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch-btn";
+    b.style.background = c.n === "orange + blue" ? "linear-gradient(135deg, #ea580c 50%, #2563eb 50%)" : c.h;
+    b.title = c.n;
+    b.setAttribute("aria-label", c.n);
+    b.setAttribute("aria-pressed", i == st.c);
+    b.onclick = function() { st.c = i; render(); };
+    el.appendChild(b);
+  });
+}
+
+function createProductCard(d) {
+  var card = document.createElement("div");
+  card.className = "product-card";
+  var badgeText = d.badgeKey ? t(d.badgeKey) : (d.badge || "");
+  var badgeHtml = badgeText ? '<span class="product-badge' + (d.badgeKey === "b_best" ? " blue" : "") + '">' + badgeText + '</span>' : '';
+  card.innerHTML =
+    '<div class="product-media">' +
+      badgeHtml +
+      slot(kitImg(d.id, C[st.c].n), d.short + " · " + C[st.c].n, "4/3", C[st.c].h) +
+      '<div class="quick-add">' + t("card_open") + '</div>' +
+    '</div>' +
+    '<h3 class="product-title">' + d.n + '</h3>' +
+    '<div class="product-meta"><span>' + (d.needed ? d.needed : (t("card_sub") + ': ' + C[st.c].n)) + '</span><span class="product-price">' + fmtEur(d.price || PRICE_SEMI) + '</span></div>';
+  card.onclick = function() { st.d = d.id; st.mode = "semi"; syncFirebaseInputsFromCurrent(); render(); go("product"); };
+  return card;
+}
+
+function calcSinglePrice() {
+  var s = basePrice();
+  var extraSel = $("extra-parts");
+  if (extraSel && +extraSel.value > 0) s += +extraSel.value;
+  return s;
+}
+
+function recalcItemPrice(it) {
+  var base = it.modeName && it.modeName.indexOf("Full Custom") === 0 ? PRICE_FULL : PRICE_SEMI;
+  var extraMap = {
+    "": 0,
+    "Extra Front Fender Decal": 19,
+    "Extra Swingarm Decals": 22,
+    "Extra Shroud / Radiator Decals": 35
+  };
+  return base + (extraMap[it.extraName || ""] || 0);
+}
+
+function calcCartTotal() {
+  return st.items.reduce(function(sum, item) { return sum + item.price; }, 0);
+}
+
+function setMode(mode) {
+  st.mode = mode;
+  document.querySelectorAll(".mode-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.mode === mode); });
+  render();
+}
+
+document.querySelectorAll(".mode-btn").forEach(function(btn) { btn.onclick = function() { setMode(btn.dataset.mode); }; });
+$("start-full-custom-btn").onclick = function() { setMode("full"); syncFirebaseInputsFromCurrent(); go("product"); };
+
+function syncFirebaseInputsFromCurrent() {
+  var cur = D[st.d] || DEFAULT_DECALS[0];
+  var isFull = st.mode === "full";
+  if ($("fb-decal-name")) $("fb-decal-name").value = isFull ? t("full_kit_title") : cur.n;
+  if ($("fb-decal-img")) $("fb-decal-img").value = isFull ? (MEDIA.fullCustom || "") : (cur.img || "");
+  if ($("fb-needed-info")) {
+    $("fb-needed-info").value = cur.needed || "Marke, Modell, Baujahr, Startnummer, Finish, evtl. Bike-Fotos";
+  }
+}
+
+async function saveDecalToFirebase(customRecord) {
+  var statusEl = $("fb-status");
+  if (!firebaseReady || !db) {
+    if (statusEl) {
+      statusEl.className = "fb-status err";
+      statusEl.textContent = t("fb_no_cfg");
+    }
+    return false;
+  }
+
+  var cur = D[st.d] || DEFAULT_DECALS[0];
+  var isFull = st.mode === "full";
+  var nameVal = (customRecord && customRecord.name) || v("fb-decal-name") || (isFull ? t("full_kit_title") : cur.n);
+  var imgVal = (customRecord && customRecord.img) || v("fb-decal-img") || (isFull ? (MEDIA.fullCustom || "") : (cur.img || ""));
+  var neededVal = (customRecord && customRecord.needed) || v("fb-needed-info") || "Marke, Modell, Baujahr, Startnummer, Finish, evtl. Bike-Fotos";
+
+  var docData = {
+    name: nameVal,
+    short: nameVal.split("–")[0].trim() || nameVal,
+    img: imgVal,
+    needed: neededVal,
+    mode: isFull ? "Full Custom (€350)" : "Semi Custom (€250)",
+    price: calcSinglePrice(),
+    colorName: C[st.c].n,
+    brand: v("marke") === "Other" ? v("custom-brand") : v("marke"),
+    model: v("modell"),
+    plastics: $("aftermarket").value,
+    raceNumber: v("nummer"),
+    textLogo: v("schrift"),
+    changes: v("wunsch"),
+    base: st.base,
+    finish: st.finish,
+    files: st.files.slice(),
+    customerName: v("name"),
+    customerEmail: v("mail"),
+    contactEmail: EMPFAENGER,
+    createdAt: serverTimestamp()
+  };
+
+  try {
+    await addDoc(collection(db, FIREBASE_DECALS_COLLECTION), docData);
+    await loadDecalsFromFirebase();
+    if (statusEl) {
+      statusEl.className = "fb-status ok";
+      statusEl.textContent = t("fb_saved");
+    }
+    return true;
+  } catch (err) {
+    if (statusEl) {
+      statusEl.className = "fb-status err";
+      statusEl.textContent = t("fb_err");
+    }
+    return false;
+  }
+}
+
+async function loadDecalsFromFirebase() {
+  if (!firebaseReady || !db) return;
+  try {
+    var q = query(collection(db, FIREBASE_DECALS_COLLECTION), orderBy("createdAt", "desc"));
+    var snap = await getDocs(q);
+    var loaded = [];
+    snap.forEach(function(docSnap) {
+      var data = docSnap.data() || {};
+      if (!data.name) return;
+      loaded.push({
+        id: loaded.length,
+        fbId: docSnap.id,
+        n: data.name,
+        short: data.short || data.name,
+        badgeKey: "",
+        badge: data.mode || "Firebase",
+        img: data.img || "",
+        needed: data.needed || "Marke, Modell, Baujahr, Startnummer, Finish",
+        price: Number(data.price) || PRICE_SEMI
+      });
+    });
+    if (loaded.length) {
+      D = loaded;
+      if (st.d >= D.length) st.d = 0;
+      render();
+    }
+  } catch (err) {
+    // Fallback to DEFAULT_DECALS if collection is not yet created or permission is restricted
+  }
+}
+
+function render() {
+  swatches($("sw"));
+  swatches($("sw2"));
+  $("color-label").textContent = C[st.c].n;
+  $("cfg-color-name").textContent = C[st.c].n;
+
+  var homeGrid = $("home-featured-grid");
+  homeGrid.innerHTML = "";
+  D.slice(0, 3).forEach(function(d) { homeGrid.appendChild(createProductCard(d)); });
+
+  var sorted = D.slice();
+  if (st.sort === "price-asc" || st.sort === "price-desc") sorted.sort(function(a, b) { return a.id - b.id; });
+
+  var g = $("grid");
+  g.innerHTML = "";
+  sorted.forEach(function(d) { g.appendChild(createProductCard(d)); });
+
+  var d = D[st.d] || DEFAULT_DECALS[0], total = calcSinglePrice();
+  var isFull = st.mode === "full";
+  var displayTitle = isFull ? t("full_kit_title") : d.n;
+  var activeImg = isFull ? (MEDIA.fullCustom || "") : kitImg(st.d, C[st.c].n);
+
+  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "1/1", C[st.c].h);
+  $("pdp-mode-label").textContent = isFull ? t("mode_lbl_full") : t("mode_lbl_semi");
+  $("kname").textContent = displayTitle;
+  $("crumb-kit").textContent = isFull ? t("nav_full") : d.short;
+
+  var swWrap = $("kit-switcher");
+  swWrap.innerHTML = "";
+  D.forEach(function(item) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "kit-chip" + (!isFull && item.id === st.d ? " active" : "");
+    chip.textContent = item.short;
+    chip.onclick = function() { st.d = item.id; st.mode = "semi"; syncFirebaseInputsFromCurrent(); setMode("semi"); };
+    swWrap.appendChild(chip);
+  });
+
+  $("price").textContent = fmtEur(total);
+  $("btn-price").textContent = fmtEur(total);
+}
+
+$("sort-select").onchange = function() { st.sort = this.value; render(); };
+
+document.querySelectorAll("#finish-pills .pill-btn").forEach(function(btn) {
+  btn.onclick = function() {
+    document.querySelectorAll("#finish-pills .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    st.finish = btn.dataset.val;
+    $("finish-label").textContent = st.finish;
+  };
+});
+
+function handleFiles(fileList) {
+  st.files = Array.from(fileList || []).map(function(f) { return f.name; });
+  $("file-status").textContent = st.files.length ? st.files.length + " · " + st.files.join(", ") : t("no_file");
+}
+$("choose-file-btn").onclick = function() { $("bike-files").click(); };
+$("bike-files").onchange = function() { handleFiles(this.files); };
+
+var dz = $("dropzone");
+["dragenter", "dragover"].forEach(function(ev) { dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.add("dragover"); }); });
+["dragleave", "drop"].forEach(function(ev) { dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.remove("dragover"); }); });
+dz.addEventListener("drop", function(e) { if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+
+function openDrawer() { $("drawer").classList.add("open"); $("backdrop").classList.add("open"); }
+function closeDrawer() { $("drawer").classList.remove("open"); $("backdrop").classList.remove("open"); }
+$("open-cart").onclick = openDrawer;
+$("close-cart").onclick = closeDrawer;
+$("backdrop").onclick = closeDrawer;
+
+function openThankYou(userName, summaryText) {
+  var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
+  if (st.lang === "en") {
+    $("ty-headline").textContent = "THANK YOU FOR YOUR TRUST, WE WON'T LET YOU DOWN, " + labelName + "!";
+    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first design proof arrives in max. 48h.";
+  } else {
+    $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
+    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen first design proof erhältst du in max. 48h.";
+  }
+  $("ty-summary").innerHTML = summaryText;
+  $("ty-backdrop").classList.add("open");
+}
+
+function closeThankYou() { $("ty-backdrop").classList.remove("open"); }
+$("ty-close-btn").onclick = closeThankYou;
+$("ty-backdrop").onclick = function(e) { if (e.target === $("ty-backdrop")) closeThankYou(); };
+
+$("s-hero").innerHTML = slot(MEDIA.hero, "HORIZON DESIGNS Hero", "4/5", "#2563eb");
+$("s-full-custom").innerHTML = slot(MEDIA.fullCustom, "Full Custom Preview", "4/3", "#2563eb");
+$("gal").innerHTML = MEDIA.bikes.map(function(s, i) { return slot(s, (i + 1), "4/3", "#2563eb"); }).join("");
+$("extra-parts").onchange = render;
+
+function buildInquiryFromItems(items, customerEmail) {
+  var first = items[0] || {};
+  var emailVal = (customerEmail || first.customerEmail || "").trim();
+  var nameVal = (first.customerName || emailVal || "Kunde").trim();
+  st.lastCustomerName = nameVal;
+
+  var totalNum = calcCartTotal();
+  var totalStr = fmtEur(totalNum);
+
+  var lines = [
+    "Brand: HORIZON DESIGNS",
+    "Contact Email: " + EMPFAENGER,
+    "Total Decals: " + items.length,
+    "Total: " + totalStr,
+    "Shipping: Free delivery in EU",
+    "Proof SLA: First design proof in max. 48h",
+    "",
+    "--- CONTACT ---",
+    "Name: " + nameVal,
+    "Email: " + emailVal
+  ];
+
+  items.forEach(function(it, idx) {
+    lines.push("");
+    lines.push("=== KIT #" + (idx + 1) + " ===");
+    lines.push("Tier: " + it.modeName);
+    lines.push("Kit: " + it.kitName);
+    lines.push("Image: " + (it.img || "–"));
+    lines.push("Needed Info: " + (it.needed || "Marke, Modell, Baujahr, Startnummer, Finish"));
+    lines.push("Color: " + it.colorName);
+    lines.push("Price: " + fmtEur(it.price));
+    lines.push("Bike Brand: " + it.brand + (it.isOther ? " (Other)" : ""));
+    lines.push("Model & Year: " + it.model);
+    lines.push("Plastics: " + it.plastics);
+    lines.push("Race Number: " + (it.raceNumber || "–"));
+    lines.push("Text / Logo Changes: " + (it.textLogo || "–"));
+    lines.push("Design / Color Changes: " + (it.changes || "–"));
+    lines.push("Print Base: " + it.base);
+    lines.push("Finish: " + it.finish);
+    lines.push("Extra Printed Parts: " + (it.extraName || "–"));
+    lines.push("Bike Pictures: " + (it.files && it.files.length ? it.files.join(", ") : "–"));
+  });
+
+  st.lastSubject = "HORIZON DESIGNS Inquiry (" + items.length + " Kit" + (items.length > 1 ? "s" : "") + "): " + nameVal;
+  st.lastText = lines.join("\n");
+
+  st.lastPayload = {
+    access_key: WEB3FORMS_KEY,
+    subject: st.lastSubject,
+    from_name: nameVal,
+    email: emailVal,
+    replyto: emailVal,
+    kit_count: String(items.length),
+    total: totalStr,
+    message: st.lastText
+  };
+
+  st.lastSummaryHtml =
+    "<strong>" + items.length + " " + (items.length === 1 ? "Dekor" : "Dekore") + "</strong> · " + totalStr + "<br>" +
+    items.map(function(it, idx) {
+      return (idx + 1) + ". <strong>" + it.kitName + "</strong> (" + it.colorName + ") – " + it.brand + " " + it.model + " (" + fmtEur(it.price) + ")";
+    }).join("<br>") +
+    (emailVal ? "<br>E-Mail: <strong>" + emailVal + "</strong>" : "");
+}
+
+function removeItem(id) {
+  st.items = st.items.filter(function(item) { return item.id !== id; });
+  saveCartToStorage();
+  renderDrawer();
+  renderSummaryPage();
+}
+
+function renderSummaryPage() {
+  var box = $("summary-items");
+  var fullBox = $("summary-full-details");
+  if (!box || !fullBox) return;
+
+  if (!st.items.length) {
+    box.innerHTML = '<p style="color:var(--muted);text-align:center;margin:20px 0">' + t("dr_empty") + '</p>';
+    fullBox.innerHTML = '<p style="color:var(--muted);margin:0">' + t("dr_empty") + '</p>';
+    $("summary-total").textContent = fmtEur(0);
+    return;
+  }
+
+  $("summary-total").textContent = fmtEur(calcCartTotal());
+
+  box.innerHTML = st.items.map(function(it, idx) {
+    var isEditing = st.editingId === it.id;
+    var colorOpts = C.map(function(col) {
+      return '<option value="' + col.n + '"' + (col.n === it.colorName ? ' selected' : '') + '>' + col.n + '</option>';
+    }).join("");
+
+    var editPanelHtml = isEditing
+      ? '<div class="inline-edit-panel">' +
+          '<div><label>Marke</label><input type="text" data-edit-field="brand" data-id="' + it.id + '" value="' + (it.brand || "").replace(/"/g, "&quot;") + '"></div>' +
+          '<div><label>Modell &amp; Baujahr</label><input type="text" data-edit-field="model" data-id="' + it.id + '" value="' + (it.model || "").replace(/"/g, "&quot;") + '"></div>' +
+          '<div><label>Farbe</label><select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select></div>' +
+          '<div><label>Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
+            '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
+            '<option value="Glossy"' + (it.finish === "Glossy" ? " selected" : "") + '>Glossy</option>' +
+          '</select></div>' +
+          '<div><label>Startnummer</label><input type="text" maxlength="4" data-edit-field="raceNumber" data-id="' + it.id + '" value="' + (it.raceNumber || "").replace(/"/g, "&quot;") + '"></div>' +
+          '<div><label>Extra-Teile</label><select data-edit-field="extraName" data-id="' + it.id + '">' +
+            '<option value=""' + (!it.extraName ? " selected" : "") + '>Kein Extra (€0)</option>' +
+            '<option value="Extra Front Fender Decal"' + (it.extraName === "Extra Front Fender Decal" ? " selected" : "") + '>Front Fender (+€19)</option>' +
+            '<option value="Extra Swingarm Decals"' + (it.extraName === "Extra Swingarm Decals" ? " selected" : "") + '>Swingarm (+€22)</option>' +
+            '<option value="Extra Shroud / Radiator Decals"' + (it.extraName === "Extra Shroud / Radiator Decals" ? " selected" : "") + '>Shroud / Radiator (+€35)</option>' +
+          '</select></div>' +
+          '<div class="full-span"><label>Text / Logos</label><input type="text" data-edit-field="textLogo" data-id="' + it.id + '" value="' + (it.textLogo || "").replace(/"/g, "&quot;") + '"></div>' +
+          '<div class="full-span"><label>Änderungswünsche</label><input type="text" data-edit-field="changes" data-id="' + it.id + '" value="' + (it.changes || "").replace(/"/g, "&quot;") + '"></div>' +
+        '</div>'
+      : '';
+
+    return (
+      '<div class="summary-item">' +
+        slot(it.img, it.short || it.kitName, "1/1", it.colorHex) +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15.5px">' +
+            '<span>' + (idx + 1) + '. ' + it.kitName + ' (' + it.colorName + ')</span>' +
+            '<span style="white-space:nowrap">' + fmtEur(it.price) + '</span>' +
+          '</div>' +
+          '<div class="cart-specs">' +
+            it.modeName + '<br>' +
+            'Bike: ' + it.brand + ' ' + it.model + '<br>' +
+            'Base: ' + it.base + ' · Finish: ' + it.finish +
+            (it.raceNumber ? ' · #' + it.raceNumber : '') +
+            (it.extraName ? '<br>Extra: ' + it.extraName : '') +
+          '</div>' +
+          '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
+          '<button type="button" class="edit-btn" data-edit-toggle="' + it.id + '">' +
+            (isEditing ? '✓ ' + t("dr_done") : '✎ ' + t("dr_edit")) +
+          '</button>' +
+          editPanelHtml +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  fullBox.innerHTML = st.items.map(function(it, idx) {
+    return (
+      '<div class="full-summary-block">' +
+        '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800">' +
+          '<span>Kit #' + (idx + 1) + ': ' + it.kitName + ' – ' + it.modeName + '</span>' +
+          '<span>' + fmtEur(it.price) + '</span>' +
+        '</div>' +
+        '<div class="full-summary-meta">' +
+          '<div>Farbe: <strong>' + it.colorName + '</strong></div>' +
+          '<div>Bike: <strong>' + it.brand + ' ' + it.model + '</strong></div>' +
+          '<div>Plastics: <strong>' + (it.plastics || "–") + '</strong></div>' +
+          '<div>Startnummer: <strong>' + (it.raceNumber || "–") + '</strong></div>' +
+          '<div>Print Base / Finish: <strong>' + it.base + ' / ' + it.finish + '</strong></div>' +
+          '<div>Extra-Teile: <strong>' + (it.extraName || "–") + '</strong></div>' +
+          '<div>Text / Logos: <strong>' + (it.textLogo || "–") + '</strong></div>' +
+          '<div>Was man braucht: <strong>' + (it.needed || "Marke, Modell, Baujahr, Startnummer, Finish") + '</strong></div>' +
+          '<div>Bild: <strong>' + (it.img || "–") + '</strong></div>' +
+          '<div>Fotos: <strong>' + (it.files && it.files.length ? it.files.join(", ") : "–") + '</strong></div>' +
+          '<div style="grid-column:1/-1">Änderungswünsche: <strong>' + (it.changes || "–") + '</strong></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  box.querySelectorAll("[data-remove-id]").forEach(function(btn) {
+    btn.onclick = function() {
+      if (st.editingId === +btn.dataset.removeId) st.editingId = null;
+      removeItem(+btn.dataset.removeId);
+    };
+  });
+
+  box.querySelectorAll("[data-edit-toggle]").forEach(function(btn) {
+    btn.onclick = function() {
+      var id = +btn.dataset.editToggle;
+      st.editingId = st.editingId === id ? null : id;
+      renderSummaryPage();
+    };
+  });
+
+  box.querySelectorAll("[data-edit-field]").forEach(function(ctrl) {
+    var handler = function() {
+      var id = +ctrl.dataset.id;
+      var field = ctrl.dataset.editField;
+      var target = st.items.find(function(x) { return x.id === id; });
+      if (!target) return;
+      target[field] = ctrl.value;
+      if (field === "colorName") {
+        var foundCol = C.find(function(c) { return c.n === ctrl.value; });
+        if (foundCol) target.colorHex = foundCol.h;
+      }
+      target.price = recalcItemPrice(target);
+      saveCartToStorage();
+      renderDrawer();
+      renderSummaryPage();
+    };
+    ctrl.addEventListener("input", handler);
+    ctrl.addEventListener("change", handler);
+  });
+
+  var currentMailInput = v("summary-email-input") || (st.items[0] && st.items[0].customerEmail) || v("mail");
+  if (currentMailInput && !$("summary-email-input").value) {
+    $("summary-email-input").value = currentMailInput;
+  }
+  buildInquiryFromItems(st.items, currentMailInput);
+}
+
+function renderDrawer() {
+  $("cart-count").textContent = String(st.items.length);
+
+  if (!st.items.length) {
+    $("drawer-body").innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:40px">' + t("dr_empty") + '</p>';
+    $("drawer-foot").style.display = "none";
+    st.lastPayload = null;
+    st.lastText = "";
+    return;
+  }
+
+  $("drawer-foot").style.display = "block";
+  $("drawer-total").textContent = fmtEur(calcCartTotal());
+
+  var html = st.items.map(function(it) {
+    return (
+      '<div class="cart-item">' +
+        slot(it.img, it.short || it.kitName, "1/1", it.colorHex) +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>' + it.title + '</span><span style="white-space:nowrap">' + fmtEur(it.price) + '</span></div>' +
+          '<div class="cart-specs">' +
+            it.modeName + '<br>' +
+            'Bike: ' + it.brand + ' ' + it.model + '<br>' +
+            'Base: ' + it.base + ' · Finish: ' + it.finish +
+            (it.raceNumber ? '<br>Race #: ' + it.raceNumber : '') +
+            (it.extraName ? '<br>Extra: ' + it.extraName : '') +
+            (it.needed ? '<br>Needs: ' + it.needed : '') +
+            (it.files && it.files.length ? '<br>Files: ' + it.files.join(", ") : '') +
+          '</div>' +
+          '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  html += '<div style="font-size:12.5px;color:var(--muted)">' + t("dr_attach_hint") + '</div>';
+  $("drawer-body").innerHTML = html;
+
+  $("drawer-body").querySelectorAll("[data-remove-id]").forEach(function(btn) {
+    btn.onclick = function() { removeItem(+btn.dataset.removeId); };
+  });
+
+  buildInquiryFromItems(st.items, v("summary-email-input") || v("mail"));
+}
+
+function openSummaryPage() {
+  if (!st.items.length) return;
+  closeDrawer();
+  renderSummaryPage();
+  $("summary-err").textContent = "";
+  $("summary-email-input").classList.remove("field-invalid");
+  go("summary");
+}
+
+function sendSummaryEmail(e) {
+  if (e) e.preventDefault();
+  if (!st.items.length) return;
+
+  var emailInput = $("summary-email-input");
+  var emailVal = emailInput.value.trim();
+  var mailOk = /^\S+@\S+\.\S+$/.test(emailVal);
+  var errEl = $("summary-err");
+
+  if (!mailOk) {
+    emailInput.classList.add("field-invalid");
+    errEl.textContent = t("sum_bad_mail");
+    emailInput.focus();
+    return;
+  }
+
+  emailInput.classList.remove("field-invalid");
+  errEl.textContent = "";
+  buildInquiryFromItems(st.items, emailVal);
+
+  var btn = $("summary-submit-btn");
+  var origText = t("sum_submit_btn");
+  btn.disabled = true;
+  btn.textContent = t("dr_sending");
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify(st.lastPayload)
+  })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      btn.disabled = false;
+      btn.textContent = origText;
+      if (!data || !data.success) {
+        throw new Error((data && data.message) || "Send failed");
+      }
+      openThankYou(st.lastCustomerName, st.lastSummaryHtml);
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = origText;
+      errEl.textContent = t("dr_send_err");
+    });
+}
+
+$("save-decal-firebase-btn").onclick = function() {
+  saveDecalToFirebase();
+};
+
+$("add-to-cart").onclick = function() {
+  var brandSelected = v("marke");
+  var isOther = brandSelected === "Other";
+  var customBrandVal = v("custom-brand");
+  var modelVal = v("modell");
+  var nameVal = v("name");
+  var mailVal = v("mail");
+  var mailOk = /^\S+@\S+\.\S+$/.test(mailVal);
+
+  var okBrand = !!brandSelected;
+  var okCustomBrand = !isOther || !!customBrandVal;
+  var okModel = !!modelVal;
+  var okName = !!nameVal;
+
+  markField("marke", "lbl-marke-el", okBrand);
+  markField("custom-brand", "lbl-custom-brand-el", okCustomBrand);
+  markField("modell", "lbl-modell-el", okModel);
+  markField("name", "lbl-name-el", okName);
+  markField("mail", "lbl-mail-el", mailOk);
+
+  if (!okBrand || !okCustomBrand || !okModel || !okName || !mailOk) {
+    $("err").textContent = t("err_req");
+    var firstBad = document.querySelector(".field-invalid");
+    if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  $("err").textContent = "";
+
+  var resolvedBrand = isOther ? customBrandVal : brandSelected;
+  var extraSel = $("extra-parts");
+  var extraOpt = extraSel.options[extraSel.selectedIndex];
+  var extraName = (+extraSel.value > 0 && extraOpt.dataset.n) ? extraOpt.dataset.n : "";
+
+  var d = D[st.d] || DEFAULT_DECALS[0];
+  var isFull = st.mode === "full";
+  var modeName = isFull ? "Full Custom (€350)" : "Semi Custom (€250)";
+  var kitName = v("fb-decal-name") || (isFull ? "Full Custom Design" : d.n);
+  var shortName = isFull ? "Full Custom" : d.short;
+  var colorName = C[st.c].n;
+  var title = kitName + " (" + colorName + ")";
+  var itemImg = v("fb-decal-img") || (isFull ? (MEDIA.fullCustom || "") : kitImg(st.d, colorName));
+  var neededInfo = v("fb-needed-info") || d.needed || "Marke, Modell, Baujahr, Startnummer, Finish";
+
+  st.items.push({
+    id: st.nextId++,
+    title: title,
+    kitName: kitName,
+    short: shortName,
+    modeName: modeName,
+    colorName: colorName,
+    colorHex: C[st.c].h,
+    img: itemImg,
+    needed: neededInfo,
+    price: calcSinglePrice(),
+    brand: resolvedBrand,
+    isOther: isOther,
+    model: modelVal,
+    plastics: $("aftermarket").value,
+    raceNumber: v("nummer"),
+    textLogo: v("schrift"),
+    changes: v("wunsch"),
+    base: st.base,
+    finish: st.finish,
+    extraName: extraName,
+    files: st.files.slice(),
+    customerName: nameVal,
+    customerEmail: mailVal
+  });
+
+  saveCartToStorage();
+  if (firebaseReady && db) {
+    saveDecalToFirebase({ name: kitName, img: itemImg, needed: neededInfo });
+  }
+
+  if (mailVal && !$("summary-email-input").value) {
+    $("summary-email-input").value = mailVal;
+  }
+
+  renderDrawer();
+  renderSummaryPage();
+  openDrawer();
+};
+
+$("send-mail-btn").onclick = function() { openSummaryPage(); };
+$("summary-email-form").onsubmit = sendSummaryEmail;
+$("summary-back-btn").onclick = function() { go("product"); };
+
+$("summary-email-input").addEventListener("input", function() {
+  this.classList.remove("field-invalid");
+  $("summary-err").textContent = "";
+  buildInquiryFromItems(st.items, this.value.trim());
+});
+
+$("copy-btn").onclick = function() {
+  var b = this;
+  navigator.clipboard.writeText(st.lastText).then(function() {
+    b.textContent = t("dr_copied");
+    setTimeout(function() { b.textContent = t("dr_copy"); }, 2500);
+  });
+};
+
+$("summary-copy-btn").onclick = function() {
+  var b = this;
+  buildInquiryFromItems(st.items, v("summary-email-input"));
+  navigator.clipboard.writeText(st.lastText).then(function() {
+    b.textContent = t("dr_copied");
+    setTimeout(function() { b.textContent = t("dr_copy"); }, 2500);
+  });
+};
+
+var initialHash = location.hash.replace("#", "") || "home";
+if (initialHash === "kits") initialHash = "semi-custom";
+applyTranslations();
+syncFirebaseInputsFromCurrent();
+render();
+renderDrawer();
+renderSummaryPage();
+go(initialHash, false);
+loadDecalsFromFirebase();
+</script>
+</body>
+</html>
