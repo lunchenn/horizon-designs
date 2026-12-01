@@ -458,6 +458,8 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
 .multi-hex { flex: 1; font-family: ui-monospace, monospace; text-transform: uppercase; }
 .multi-del { border: 0; background: var(--err-bg); color: var(--err); border-radius: 6px; width: 34px; height: 38px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
 #s-big { position: relative; }
+#s-big .img, .product-card .img, .gal-thumb { background: #fff; }
+#s-big .img img, .product-card .img img, .gal-thumb img { object-fit: contain; }
 .gal-nav {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
@@ -1810,7 +1812,7 @@ var C = [
 ];
 
 var DEFAULT_DECALS = [
-  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/raceline-semicustom/firstpicraceline.pdf","images/raceline-semicustom/raceline1.jpg","images/raceline-semicustom/raceline2.jpg","images/raceline-semicustom/raceline3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
+  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/raceline/firstpiceraceline.jpg","images/raceline/raceline1.jpg","images/raceline/raceline2.jpg","images/raceline/raceline3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
 ];
 
 var D = DEFAULT_DECALS.slice();
@@ -2549,7 +2551,7 @@ function render() {
       '<button type="button" class="gal-nav next" data-gnav="1" aria-label="Next">›</button>' +
       '<span class="gal-count">' + (st.imgIdx + 1) + ' / ' + imgs.length + '</span>'
     : "";
-  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "1/1", C[st.c].h) + nav;
+  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "4/3", C[st.c].h) + nav;
   $("pdp-thumbs").innerHTML = imgs.length > 1 ? imgs.map(function(src, i) {
     return '<button type="button" class="gal-thumb' + (i === st.imgIdx ? ' active' : '') + '" data-gthumb="' + i + '"><img src="' + src + '" alt=""></button>';
   }).join("") : "";
@@ -3115,6 +3117,16 @@ applyTranslations();
 render();
 renderDrawer();
 renderSummaryPage();
+D.forEach(function(dd) {
+  (dd.images || []).slice().forEach(function(src) {
+    var im = new Image();
+    im.onerror = function() {
+      dd.images = dd.images.filter(function(x) { return x !== src; });
+      render();
+    };
+    im.src = src;
+  });
+});
 go(initialHash, false);
 </script>
 </body>
