@@ -452,6 +452,26 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
 }
 .pdp-gallery { position: sticky; top: 88px; }
 [hidden] { display: none !important; }
+#s-big .img.f img, #gal .img.f img, #s-hero .img.f img, #s-full-custom .img.f img { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(10,14,22,0.94); }
+.lb-stage { position: absolute; inset: 60px 70px; display: flex; overflow: auto; }
+.lb-img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; border-radius: 6px; background: #fff; }
+.lb-img.zoomed { max-width: none; max-height: none; width: min(220vw, 2600px); cursor: zoom-out; }
+.lb-close, .lb-nav {
+  position: absolute; z-index: 2; border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; border-radius: 50%;
+  display: grid; place-items: center; line-height: 1;
+}
+.lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,0.28); }
+.lb-close { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; width: 42px; height: 42px; font-size: 18px; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 28px; }
+.lb-nav.prev { left: 12px; } .lb-nav.next { right: 12px; }
+.lb-count { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 2; color: #fff; font-size: 13px; font-weight: 700; background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 99px; }
+@media (max-width: 640px) {
+  .lb-stage { inset: 60px 6px 56px; }
+  .lb-nav { width: 38px; height: 38px; font-size: 22px; }
+  .lb-nav.prev { left: 6px; } .lb-nav.next { right: 6px; }
+}
 .multi-box { margin-top: 12px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 .multi-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .multi-pick { width: 42px; height: 38px; padding: 2px; border: 1px solid #b8c2d1; border-radius: 6px; background: var(--surface); cursor: pointer; flex-shrink: 0; }
@@ -1812,7 +1832,7 @@ var C = [
 ];
 
 var DEFAULT_DECALS = [
-  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/raceline/firstpiceraceline.jpg","images/raceline/raceline1.jpg","images/raceline/raceline2.jpg","images/raceline/raceline3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
+  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/raceline/firstpicraceline.jpg","images/raceline/raceline1.jpg","images/raceline/raceline2.jpg","images/raceline/raceline3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
 ];
 
 var D = DEFAULT_DECALS.slice();
@@ -2272,6 +2292,82 @@ document.addEventListener("keydown", function(e) {
   closeDrawer(); closeCookieModal(); closeThankYou();
 });
 
+/* Lightbox: Bilder groß ansehen, zoomen, blättern, schließen */
+var lb = { list: [], i: 0 };
+(function() {
+  var el = document.createElement("div");
+  el.className = "lb"; el.id = "lb"; el.hidden = true;
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML =
+    '<button type="button" class="lb-close" aria-label="Close">✕</button>' +
+    '<button type="button" class="lb-nav prev" aria-label="Previous">‹</button>' +
+    '<div class="lb-stage"><img class="lb-img" alt=""></div>' +
+    '<button type="button" class="lb-nav next" aria-label="Next">›</button>' +
+    '<span class="lb-count"></span>';
+  document.body.appendChild(el);
+  var x0 = null;
+  el.addEventListener("click", function(e) {
+    if (e.target.closest(".lb-close") || e.target === el || e.target.classList.contains("lb-stage")) { closeLightbox(); return; }
+    if (e.target.closest(".lb-nav.prev")) { lbStep(-1); return; }
+    if (e.target.closest(".lb-nav.next")) { lbStep(1); return; }
+    if (e.target.classList.contains("lb-img")) e.target.classList.toggle("zoomed");
+  });
+  el.addEventListener("touchstart", function(e) { x0 = e.touches[0].clientX; }, { passive: true });
+  el.addEventListener("touchend", function(e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60 && !el.querySelector(".lb-img.zoomed")) lbStep(dx < 0 ? 1 : -1);
+  });
+})();
+function lbShow() {
+  var img = document.querySelector("#lb .lb-img");
+  img.classList.remove("zoomed");
+  img.src = lb.list[lb.i];
+  document.querySelector("#lb .lb-count").textContent = lb.list.length > 1 ? (lb.i + 1) + " / " + lb.list.length : "";
+  var multi = lb.list.length > 1;
+  document.querySelector("#lb .lb-nav.prev").hidden = !multi;
+  document.querySelector("#lb .lb-nav.next").hidden = !multi;
+}
+function openLightbox(list, i) {
+  lb.list = list; lb.i = i || 0;
+  $("lb").hidden = false;
+  document.body.style.overflow = "hidden";
+  lbShow();
+}
+function closeLightbox() {
+  $("lb").hidden = true;
+  document.body.style.overflow = "";
+  document.querySelector("#lb .lb-img").removeAttribute("src");
+}
+function lbStep(d) {
+  if (lb.list.length < 2) return;
+  lb.i = (lb.i + d + lb.list.length) % lb.list.length;
+  lbShow();
+}
+document.addEventListener("keydown", function(e) {
+  if ($("lb").hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") lbStep(-1);
+  if (e.key === "ArrowRight") lbStep(1);
+});
+document.addEventListener("click", function(e) {
+  if (e.target.closest("#lb")) return;
+  var img = e.target.closest(".img.f img");
+  if (!img) return;
+  var box = img.closest("#s-big, #gal, #s-hero, #s-full-custom");
+  if (!box) return;
+  var src = img.getAttribute("src"), list, idx = 0;
+  if (box.id === "s-big") {
+    var dd = D[st.d];
+    list = (st.mode !== "full" && dd && dd.images && dd.images.length) ? dd.images.slice() : [src];
+    idx = list.length > 1 ? st.imgIdx : 0;
+  } else if (box.id === "gal") {
+    list = Array.from(img.closest(".gal-photos").querySelectorAll(".img.f img")).map(function(n) { return n.getAttribute("src"); });
+    idx = list.indexOf(src);
+  } else { list = [src]; }
+  openLightbox(list, Math.max(0, idx));
+});
+
 /* Produkt-Galerie: Pfeile, Thumbnails, Tastatur, Wischen */
 function galStep(delta) {
   var dd = D[st.d];
@@ -2287,7 +2383,7 @@ document.addEventListener("click", function(e) {
   if (th) { st.imgIdx = +th.dataset.gthumb; render(); }
 });
 document.addEventListener("keydown", function(e) {
-  if (st.route !== "product" || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
+  if (($("lb") && !$("lb").hidden) || st.route !== "product" || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
   if (e.key === "ArrowLeft") galStep(-1);
   if (e.key === "ArrowRight") galStep(1);
 });
