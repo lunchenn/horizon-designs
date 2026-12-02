@@ -124,7 +124,21 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   cursor: pointer;
   white-space: nowrap;
 }
-.logo i { color: var(--accent); font-style: inherit; }
+.logo { gap: 10px; font-size: inherit; }
+.logo-mark { display: inline-flex; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(37,99,235,0.28)); transition: transform .2s ease; }
+.logo:hover .logo-mark { transform: skewX(-6deg); }
+.logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+.logo-text .l1 {
+  font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800;
+  font-size: clamp(23px, 2.3vw, 28px); letter-spacing: 0.01em; text-transform: uppercase; line-height: .92;
+}
+.logo-text .l2 {
+  font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700;
+  font-size: clamp(10.5px, 1vw, 12px); letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--accent); margin-top: 3px; padding-left: 1px;
+}
+.site-footer .logo-text .l2 { color: #60a5fa; }
+@media (max-width: 380px) { .logo-text .l2 { letter-spacing: 0.28em; } }
 
 .header-right {
   display: flex;
@@ -709,6 +723,30 @@ textarea { min-height: 72px; resize: vertical; }
   font-size: 18px;
   font-weight: 800;
 }
+.coupon-box { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
+.coupon-row { display: flex; gap: 8px; }
+.coupon-row input {
+  flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px;
+  font: inherit; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--surface); color: var(--ink);
+}
+.coupon-row input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.coupon-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.coupon-msg { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+.coupon-msg.ok { color: #15803d; }
+.coupon-msg.bad { color: var(--err); }
+.coupon-applied { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-weight: 700; font-size: 14px; }
+.coupon-applied button { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; }
+.summary-sub-row { display: flex; justify-content: space-between; padding-top: 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.summary-sub-row.discount { color: #15803d; }
+.drawer-disc { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: #15803d; margin-bottom: 6px; }
+.track-card { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+.track-row { display: flex; gap: 8px; }
+.track-row input { flex: 1; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 700; letter-spacing: .04em; background: var(--surface); color: var(--ink); }
+.track-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.track-result { margin-top: 18px; font-size: 14.5px; }
+.track-result .track-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.track-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 560px) { .track-row, .coupon-row { flex-direction: column; } }
 .inline-edit-panel {
   margin-top: 12px;
   padding: 14px;
@@ -1062,9 +1100,7 @@ textarea { min-height: 72px; resize: vertical; }
           <path d="M3 6h18M3 12h18M3 18h18"/>
         </svg>
       </button>
-      <a class="logo disp" href="#home" data-route="home">
-        HORIZON<i>DESIGNS</i>
-      </a>
+      <a class="logo" href="#home" data-route="home" aria-label="HORIZON DESIGNS"><span class="logo-text"><span class="l1">HORIZON</span><span class="l2">DESIGNS</span></span></a>
     </div>
 
     <div class="header-right">
@@ -1098,6 +1134,7 @@ textarea { min-height: 72px; resize: vertical; }
     <a href="#product" data-route="product" data-i18n="nav_cfg">Konfigurator</a>
     <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a>
     <a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a>
+    <a href="#track" data-route="track" data-i18n="nav_track">Sendung verfolgen</a>
     <a href="#impressum" data-route="impressum" data-i18n="nav_legal">Impressum &amp; Rechtliches</a>
   </div>
 </header>
@@ -1434,6 +1471,16 @@ textarea { min-height: 72px; resize: vertical; }
     <div class="w summary-layout">
       <div class="summary-card">
         <div id="summary-items"></div>
+        <div class="coupon-box" id="coupon-box">
+          <form class="coupon-row" id="coupon-form" novalidate>
+            <input type="text" id="coupon-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" data-i18n-ph="cp_ph" placeholder="Rabattcode">
+            <button type="submit" class="btn outline" id="coupon-btn" data-i18n="cp_apply">Einlösen</button>
+          </form>
+          <div class="coupon-applied" id="coupon-applied" style="display:none"></div>
+          <div class="coupon-msg" id="coupon-msg" role="status"></div>
+        </div>
+        <div class="summary-sub-row" id="summary-sub-row" style="display:none"><span data-i18n="cp_sub">Zwischensumme</span><span id="summary-sub">€0,00</span></div>
+        <div class="summary-sub-row discount" id="summary-disc-row" style="display:none"><span data-i18n="cp_disc">Rabatt</span><span id="summary-disc">−€0,00</span></div>
         <div class="summary-total-row">
           <span data-i18n="dr_sub">Gesamt</span>
           <span id="summary-total">€0,00</span>
@@ -1464,6 +1511,26 @@ textarea { min-height: 72px; resize: vertical; }
   </div>
 
   <!-- VIEW 6: ABLAUF PAGE -->
+  <div class="view" id="view-track">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_track">Sendung verfolgen</span></div>
+        <h1 class="disp" data-i18n="tr_h1">Sendung verfolgen</h1>
+        <p data-i18n="tr_p">Gib deine Sendungsnummer ein – wir leiten dich direkt zum richtigen Paketdienst weiter.</p>
+      </div>
+    </div>
+    <div class="w" style="padding-bottom:72px">
+      <div class="track-card">
+        <form class="track-row" id="track-form" novalidate>
+          <input type="text" id="track-input" autocomplete="off" spellcheck="false" maxlength="40" data-i18n-ph="tr_ph" placeholder="Sendungsnummer">
+          <button type="submit" class="btn accent" data-i18n="tr_btn">Verfolgen</button>
+        </form>
+        <div class="track-result" id="track-result" role="status"></div>
+        <p class="track-note" data-i18n="tr_note">Die Sendungsnummer bekommst du per E-Mail, sobald dein Kit versendet wurde.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="view" id="view-ablauf">
     <div class="collection-header">
       <div class="w">
@@ -1655,7 +1722,7 @@ textarea { min-height: 72px; resize: vertical; }
   <div class="w">
     <div class="footer-grid">
       <div class="footer-col">
-        <a class="logo disp" href="#home" data-route="home" style="color:#fff">HORIZON<i>DESIGNS</i></a>
+        <a class="logo" href="#home" data-route="home" style="color:#fff" aria-label="HORIZON DESIGNS"><span class="logo-text"><span class="l1">HORIZON</span><span class="l2">DESIGNS</span></span></a>
         <p style="color:#9ca3af; font-size:13.5px; margin-top:12px; max-width:290px" data-i18n="ft_about">
           Individuelle Grafik-Kits für Supermoto und Enduro. First design proof in max. 48h und free delivery in EU.
         </p>
@@ -1667,6 +1734,7 @@ textarea { min-height: 72px; resize: vertical; }
           <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€350,00)</a></li>
           <li><a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a></li>
           <li><a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a></li>
+          <li><a href="#track" data-route="track" data-i18n="nav_track">Sendung verfolgen</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1762,6 +1830,7 @@ textarea { min-height: 72px; resize: vertical; }
   </div>
   <div class="drawer-body" id="drawer-body"></div>
   <div class="drawer-foot" id="drawer-foot" style="display:none">
+    <div class="drawer-disc" id="drawer-disc" style="display:none"></div>
     <div class="subtotal-row">
       <span data-i18n="dr_sub">Gesamt</span>
       <span id="drawer-total">€250,00</span>
@@ -1795,6 +1864,27 @@ var EMPFAENGER = "horizondecalsx@gmail.com";
 var WEB3FORMS_KEY = "b1c0d4f9-3fb4-480c-863f-29967af3c2fa";
 var PRICE_SEMI = 250;
 var PRICE_FULL = 350;
+
+/* ---- RABATTCODES ----
+   type: "percent" (value = %) oder "fixed" (value = € Betrag)
+   min:  optionaler Mindestwarenwert in €
+   until: optionales Ablaufdatum "YYYY-MM-DD" (gilt bis einschließlich)
+   Codes werden ohne Beachtung der Groß-/Kleinschreibung geprüft.
+   Hinweis: Läuft im Browser – jede Bestellung enthält den Code, du prüfst sie ohnehin. */
+var COUPONS = {
+  "WELCOME10": { type: "percent", value: 10 },
+  "WINTER15":  { type: "percent", value: 15, until: "2026-12-31" },
+  "SAVE20":    { type: "fixed",   value: 20, min: 250 }
+};
+
+/* ---- SENDUNGSVERFOLGUNG ---- */
+var CARRIERS = [
+  { id: "post", name: "Österreichische Post", re: /^[A-Z]{2}\d{9}AT$/i, url: "https://www.post.at/sv/sendungssuche?snr=" },
+  { id: "dhl",  name: "DHL",  re: /^(JJD\d{18,}|\d{10,12}|\d{20})$/i, url: "https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=" },
+  { id: "dpd",  name: "DPD",  re: /^\d{14}$|^0\d{13}$/, url: "https://tracking.dpd.de/status/de_DE/parcel/" },
+  { id: "gls",  name: "GLS",  re: /^\d{11,12}$/, url: "https://gls-group.com/AT/de/paketverfolgung?match=" },
+  { id: "ups",  name: "UPS",  re: /^1Z[0-9A-Z]{16}$/i, url: "https://www.ups.com/track?tracksum=" }
+];
 
 var STORAGE_KEYS = {
   cart: "horizon_designs_cart_v1",
@@ -1958,6 +2048,16 @@ var I18N = {
     sum_submit_btn: 'Anfrage absenden',
     sum_back_btn: '← Weiteres Dekor hinzufügen',
     sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    cp_ph: 'Rabattcode', cp_apply: 'Einlösen', cp_remove: 'Entfernen',
+    cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.',
+    cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.',
+    cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
+    nav_track: 'Sendung verfolgen', tr_h1: 'Sendung verfolgen',
+    tr_p: 'Gib deine Sendungsnummer ein – wir leiten dich direkt zum richtigen Paketdienst weiter.',
+    tr_ph: 'Sendungsnummer', tr_btn: 'Verfolgen', tr_empty: 'Bitte gib eine Sendungsnummer ein.',
+    tr_redirect: 'Erkannt: {carrier}. Du wirst weitergeleitet …', tr_open: 'Bei {carrier} öffnen',
+    tr_pick: 'Paketdienst nicht eindeutig erkannt – bitte wähle deinen Paketdienst:',
+    tr_note: 'Die Sendungsnummer bekommst du per E-Mail, sobald dein Kit versendet wurde.',
     steps_h1: 'In 4 Schritten zum fertigen Bike', steps_p: 'Erst den Entwurf prüfen, dann die Freigabe erteilen.',
     s1_n: 'SCHRITT 01', s1_t: 'Semi oder Full Custom wählen', s1_b: 'Semi Custom (€250,00) oder Full Custom (€350,00), Finish, Nummer und Bikedaten festlegen.',
     s2_n: 'SCHRITT 02', s2_t: 'Erster Entwurf in max. 48 h', s2_b: 'Du erhältst den Entwurf per E-Mail und stimmst Änderungen bis zur Freigabe ab.',
@@ -2121,6 +2221,16 @@ var I18N = {
     sum_submit_btn: 'Submit Inquiry',
     sum_back_btn: '← Add Another Decal',
     sum_bad_mail: 'Please enter a valid email address.',
+    cp_ph: 'Discount code', cp_apply: 'Apply', cp_remove: 'Remove',
+    cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.',
+    cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.',
+    cp_sub: 'Subtotal', cp_disc: 'Discount',
+    nav_track: 'Track Shipment', tr_h1: 'Track Shipment',
+    tr_p: 'Enter your tracking number and we will take you straight to the right carrier.',
+    tr_ph: 'Tracking number', tr_btn: 'Track', tr_empty: 'Please enter a tracking number.',
+    tr_redirect: 'Detected: {carrier}. Redirecting …', tr_open: 'Open at {carrier}',
+    tr_pick: 'Carrier not clearly detected – please choose your carrier:',
+    tr_note: 'You will receive your tracking number by email as soon as your kit has shipped.',
     steps_h1: '4 Steps To Your Bike', steps_p: 'Review your proof first, approve it afterwards.',
     s1_n: 'STEP 01', s1_t: 'Choose Semi or Full Custom', s1_b: 'Semi Custom (€250.00) or Full Custom (€350.00), finish, number and bike specs.',
     s2_n: 'STEP 02', s2_t: 'First proof in max. 48h', s2_b: 'Receive the proof by email and agree on changes until approval.',
@@ -2443,15 +2553,48 @@ if (!st.cookieConsent) {
 }
 
 function go(route, scrollTop) {
-  if (!document.getElementById("view-" + route)) route = "home";
+  var fullRoute = route, query = "";
+  if (route.indexOf("?") > -1) { query = route.slice(route.indexOf("?") + 1); route = route.slice(0, route.indexOf("?")); }
+  if (!document.getElementById("view-" + route)) { route = "home"; fullRoute = "home"; query = ""; }
   st.route = route;
   document.querySelectorAll(".view").forEach(function(el) { el.classList.remove("active"); });
   document.getElementById("view-" + route).classList.add("active");
   document.querySelectorAll("[data-route]").forEach(function(link) { link.classList.toggle("active", link.dataset.route === route); });
   $("mobile-nav").classList.remove("open");
-  if (location.hash !== "#" + route) history.pushState(null, "", "#" + route);
+  if (location.hash !== "#" + fullRoute) history.pushState(null, "", "#" + fullRoute);
   if (scrollTop !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (route === "track" && query) {
+    var nr = new URLSearchParams(query).get("nr");
+    if (nr) { $("track-input").value = nr; runTracking(nr, true); }
+  }
 }
+
+function detectCarriers(nr) {
+  var n = String(nr).replace(/[\s-]+/g, "");
+  return CARRIERS.filter(function(c) { return c.re.test(n); });
+}
+
+function runTracking(raw, autoRedirect) {
+  var nr = String(raw || "").replace(/[\s-]+/g, "").trim();
+  var out = $("track-result");
+  if (!nr) { out.innerHTML = '<span style="color:var(--err);font-weight:700">' + esc(t("tr_empty")) + '</span>'; return; }
+  var hits = detectCarriers(nr);
+  function link(c, primary) {
+    return '<a class="btn ' + (primary ? "accent" : "outline") + ' sm" target="_blank" rel="noopener" href="' + c.url + encodeURIComponent(nr) + '">' + esc(t("tr_open").replace("{carrier}", c.name)) + '</a>';
+  }
+  if (hits.length === 1) {
+    out.innerHTML = '<strong>' + esc(t("tr_redirect").replace("{carrier}", hits[0].name)) + '</strong><div class="track-opts">' + link(hits[0], true) + '</div>';
+    setTimeout(function() { window.location.href = hits[0].url + encodeURIComponent(nr); }, autoRedirect ? 900 : 500);
+  } else {
+    var list = hits.length ? hits : CARRIERS;
+    out.innerHTML = '<strong>' + esc(t("tr_pick")) + '</strong><div class="track-opts">' + list.map(function(c) { return link(c, false); }).join("") + '</div>';
+  }
+}
+
+$("track-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  runTracking($("track-input").value, false);
+});
 
 document.addEventListener("click", function(e) {
   var link = e.target.closest("[data-route]");
@@ -2614,8 +2757,82 @@ function recalcItemPrice(it) {
   return base + (extraMap[it.extraName || ""] || 0);
 }
 
-function calcCartTotal() {
+function calcSubtotal() {
   return st.items.reduce(function(sum, item) { return sum + item.price; }, 0);
+}
+
+/* Prüft den aktuell eingelösten Code gegen den Warenkorb. */
+function couponStatus(code, subtotal) {
+  var c = code ? COUPONS[String(code).toUpperCase()] : null;
+  if (!c) return { ok: false, reason: "bad", amount: 0 };
+  if (c.until && new Date() > new Date(c.until + "T23:59:59")) return { ok: false, reason: "expired", amount: 0 };
+  if (c.min && subtotal < c.min) return { ok: false, reason: "min", min: c.min, amount: 0 };
+  var amt = c.type === "percent" ? subtotal * c.value / 100 : c.value;
+  amt = Math.min(Math.round(amt * 100) / 100, subtotal);
+  return { ok: true, amount: amt, def: c };
+}
+
+function calcDiscount() {
+  if (!st.coupon || !st.items.length) return 0;
+  return couponStatus(st.coupon, calcSubtotal()).amount;
+}
+
+function calcCartTotal() {
+  return Math.max(0, calcSubtotal() - calcDiscount());
+}
+
+function renderTotals() {
+  var sub = calcSubtotal();
+  var stt = st.coupon ? couponStatus(st.coupon, sub) : null;
+  var disc = stt && stt.ok && st.items.length ? stt.amount : 0;
+
+  var subRow = $("summary-sub-row"), discRow = $("summary-disc-row");
+  if (subRow && discRow) {
+    subRow.style.display = disc > 0 ? "flex" : "none";
+    discRow.style.display = disc > 0 ? "flex" : "none";
+    $("summary-sub").textContent = fmtEur(sub);
+    $("summary-disc").textContent = "−" + fmtEur(disc);
+  }
+
+  var dd = $("drawer-disc");
+  if (dd) {
+    dd.style.display = disc > 0 ? "flex" : "none";
+    dd.innerHTML = disc > 0 ? '<span>' + esc(t("cp_disc")) + ' (' + esc(st.coupon) + ')</span><span>−' + fmtEur(disc) + '</span>' : "";
+  }
+
+  var form = $("coupon-form"), applied = $("coupon-applied"), msg = $("coupon-msg");
+  if (!form || !applied || !msg) return;
+  if (st.coupon && stt && stt.ok) {
+    form.style.display = "none";
+    applied.style.display = "flex";
+    applied.innerHTML = '<span>✓ ' + esc(st.coupon) + ' (−' + fmtEur(disc) + ')</span><button type="button" id="coupon-remove">' + esc(t("cp_remove")) + '</button>';
+    $("coupon-remove").onclick = function() { st.coupon = null; $("coupon-input").value = ""; st.couponMsg = null; renderDrawer(); renderSummaryPage(); };
+    if (st.couponMsg && st.couponMsg.kind === "ok") { msg.className = "coupon-msg ok"; msg.textContent = st.couponMsg.text; }
+    else { msg.className = "coupon-msg"; msg.textContent = ""; }
+  } else {
+    form.style.display = "flex";
+    applied.style.display = "none";
+    if (st.coupon && stt && !stt.ok && stt.reason === "min") {
+      msg.className = "coupon-msg bad";
+      msg.textContent = t("cp_min").replace("{min}", fmtEur(stt.min));
+    } else if (st.couponMsg && st.couponMsg.kind === "bad") {
+      msg.className = "coupon-msg bad"; msg.textContent = st.couponMsg.text;
+    } else {
+      msg.className = "coupon-msg"; msg.textContent = "";
+    }
+  }
+}
+
+function applyCoupon(raw) {
+  var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+  if (!code) { st.couponMsg = { kind: "bad", text: t("cp_empty") }; st.coupon = null; return renderTotals(); }
+  var r = couponStatus(code, calcSubtotal());
+  if (r.reason === "bad") { st.coupon = null; st.couponMsg = { kind: "bad", text: t("cp_bad") }; }
+  else if (r.reason === "expired") { st.coupon = null; st.couponMsg = { kind: "bad", text: t("cp_expired") }; }
+  else if (r.reason === "min") { st.coupon = code; st.couponMsg = null; }
+  else { st.coupon = code; st.couponMsg = { kind: "ok", text: t("cp_ok").replace("{code}", code) }; }
+  renderDrawer();
+  renderSummaryPage();
 }
 
 function setMode(mode) {
@@ -2788,6 +3005,7 @@ function buildInquiryFromItems(items, customerEmail) {
 
   var totalNum = calcCartTotal();
   var totalStr = fmtEur(totalNum);
+  var discNum = calcDiscount();
 
   var lines = [
     "Brand: HORIZON DESIGNS",
@@ -2801,6 +3019,10 @@ function buildInquiryFromItems(items, customerEmail) {
     "Name: " + nameVal,
     "Email: " + emailVal
   ];
+
+  if (discNum > 0) {
+    lines.splice(4, 0, "Subtotal: " + fmtEur(calcSubtotal()), "Discount Code: " + st.coupon + " (-" + fmtEur(discNum) + ")");
+  }
 
   items.forEach(function(it, idx) {
     lines.push("");
@@ -2832,6 +3054,7 @@ function buildInquiryFromItems(items, customerEmail) {
     replyto: emailVal,
     kit_count: String(items.length),
     total: totalStr,
+    discount_code: discNum > 0 ? st.coupon : "",
     message: st.lastText
   };
 
@@ -2859,10 +3082,12 @@ function renderSummaryPage() {
     box.innerHTML = '<p style="color:var(--muted);text-align:center;margin:20px 0">' + t("dr_empty") + '</p>';
     fullBox.innerHTML = '<p style="color:var(--muted);margin:0">' + t("dr_empty") + '</p>';
     $("summary-total").textContent = fmtEur(0);
+    renderTotals();
     return;
   }
 
   $("summary-total").textContent = fmtEur(calcCartTotal());
+  renderTotals();
 
   box.innerHTML = st.items.map(function(it, idx) {
     var isEditing = st.editingId === it.id;
@@ -2985,6 +3210,7 @@ function renderDrawer() {
   if (!st.items.length) {
     $("drawer-body").innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:40px">' + t("dr_empty") + '</p>';
     $("drawer-foot").style.display = "none";
+    renderTotals();
     st.lastPayload = null;
     st.lastText = "";
     return;
@@ -2992,6 +3218,7 @@ function renderDrawer() {
 
   $("drawer-foot").style.display = "block";
   $("drawer-total").textContent = fmtEur(calcCartTotal());
+  renderTotals();
 
   var html = st.items.map(function(it) {
     return (
@@ -3093,6 +3320,9 @@ function sendSummaryEmail(e) {
       st.items = [];
       st.fileStore = {};
       st.editingId = null;
+      st.coupon = null;
+      st.couponMsg = null;
+      if ($("coupon-input")) $("coupon-input").value = "";
       removeStorage(STORAGE_KEYS.cart);
       renderDrawer();
       renderSummaryPage();
@@ -3216,6 +3446,11 @@ $("summary-copy-btn").onclick = function() {
     setTimeout(function() { b.textContent = t("dr_copy"); }, 2500);
   });
 };
+
+$("coupon-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  applyCoupon($("coupon-input").value);
+});
 
 var initialHash = location.hash.replace("#", "") || "home";
 if (initialHash === "kits") initialHash = "semi-custom";
