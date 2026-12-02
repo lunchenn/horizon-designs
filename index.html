@@ -3,10 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HORIZON DESIGNS – individuelle Grafik-Kits für Supermoto &amp; Enduro. Semi Custom und Full Custom, Versand in die EU.">
+<meta name="theme-color" content="#f8f9fb">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HORIZON DESIGNS – Supermoto &amp; Enduro Grafik-Kits">
+<meta property="og:description" content="Individuelle Grafik-Kits für Supermoto &amp; Enduro. Semi Custom und Full Custom.">
+<meta property="og:image" content="images/pic1.jpg">
 <title>HORIZON DESIGNS – Supermoto & Enduro Grafik-Kits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="preload" as="image" href="images/pic1.jpg" fetchpriority="high">
 <style>
 :root {
   --bg: #eef1f5;
@@ -48,6 +57,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 main { flex: 1; min-width: 0; }
 
@@ -1082,6 +1092,40 @@ textarea { min-height: 72px; resize: vertical; }
   .newsletter-row { flex-direction: column; }
   .header-cta { display: none; }
 }
+
+/* ===== Mobile- & Performance-Optimierung ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img { max-width: 100%; height: auto; }
+a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.w { padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.cart-drawer { padding-bottom: env(safe-area-inset-bottom, 0px); max-width: min(440px, 100vw); height: 100%; height: 100dvh; }
+.cookie-banner { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+@supports (height: 1dvh) { #s-big .img.f img { max-height: 70dvh; } }
+.legal-box table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (hover: none) {
+  .product-card:hover .img img { transform: none; }
+}
+
+/* Touch-Geräte: iOS zoomt bei <16px Schrift in Eingabefeldern – das verhindern wir; Tap-Ziele mind. 44px */
+@media (pointer: coarse) {
+  input[type="text"], input[type="email"], input[type="number"], select, textarea,
+  .coupon-row input, .newsletter-row input[type="email"], .multi-hex { font-size: 16px; }
+  input[type="text"], input[type="email"], input[type="number"], select { min-height: 46px; }
+  .btn, .mode-btn { min-height: 44px; }
+  .icon-btn { min-width: 44px; min-height: 44px; }
+  .kit-chip { min-height: 40px; padding: 8px 15px; }
+  .mobile-nav a { padding: 13px 0; }
+  .gal-thumb { width: 68px; height: 68px; }
+}
+
+@media (max-width: 560px) {
+  .w { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
@@ -1866,16 +1910,9 @@ var PRICE_SEMI = 250;
 var PRICE_FULL = 350;
 
 /* ---- RABATTCODES ----
-   type: "percent" (value = %) oder "fixed" (value = € Betrag)
-   min:  optionaler Mindestwarenwert in €
-   until: optionales Ablaufdatum "YYYY-MM-DD" (gilt bis einschließlich)
-   Codes werden ohne Beachtung der Groß-/Kleinschreibung geprüft.
-   Hinweis: Läuft im Browser – jede Bestellung enthält den Code, du prüfst sie ohnehin. */
-var COUPONS = {
-  "WELCOME10": { type: "percent", value: 10 },
-  "WINTER15":  { type: "percent", value: 15, until: "2026-12-31" },
-  "SAVE20":    { type: "fixed",   value: 20, min: 250 }
-};
+   Die Codes liegen NICHT mehr im Quelltext, sondern in Cloudflare KV.
+   Geprüft wird serverseitig über /api/coupon (functions/api/coupon.js).
+   Der Server liefert nur die Regeln des eingegebenen, gültigen Codes zurück. */
 
 /* ---- SENDUNGSVERFOLGUNG ---- */
 var CARRIERS = [
@@ -2050,7 +2087,7 @@ var I18N = {
     sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
     cp_ph: 'Rabattcode', cp_apply: 'Einlösen', cp_remove: 'Entfernen',
     cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.',
-    cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.',
+    cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
     cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
     nav_track: 'Sendung verfolgen', tr_h1: 'Sendung verfolgen',
     tr_p: 'Gib deine Sendungsnummer ein – wir leiten dich direkt zum richtigen Paketdienst weiter.',
@@ -2223,7 +2260,7 @@ var I18N = {
     sum_bad_mail: 'Please enter a valid email address.',
     cp_ph: 'Discount code', cp_apply: 'Apply', cp_remove: 'Remove',
     cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.',
-    cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.',
+    cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.', cp_err: 'The code could not be checked right now. Please try again later.',
     cp_sub: 'Subtotal', cp_disc: 'Discount',
     nav_track: 'Track Shipment', tr_h1: 'Track Shipment',
     tr_p: 'Enter your tracking number and we will take you straight to the right carrier.',
@@ -2636,9 +2673,9 @@ function markField(inputId, labelId, isValid) {
   });
 });
 
-function slot(src, label, ratio, hex) {
+function slot(src, label, ratio, hex, eager) {
   return '<div class="img' + (src ? ' f' : '') + '" style="--r:' + ratio + ';--c:' + (hex || "#2563eb") + '">' +
-    (src ? '<img src="' + src + '" alt="' + label + '">' : '<span>' + t("img_lbl") + ': ' + label + '</span>') +
+    (src ? '<img src="' + src + '" alt="' + label + '" decoding="async"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : '<span>' + t("img_lbl") + ': ' + label + '</span>') +
     '</div>';
 }
 
@@ -2763,7 +2800,7 @@ function calcSubtotal() {
 
 /* Prüft den aktuell eingelösten Code gegen den Warenkorb. */
 function couponStatus(code, subtotal) {
-  var c = code ? COUPONS[String(code).toUpperCase()] : null;
+  var c = (code && st.couponDef && st.couponDef.code === String(code).toUpperCase()) ? st.couponDef : null;
   if (!c) return { ok: false, reason: "bad", amount: 0 };
   if (c.until && new Date() > new Date(c.until + "T23:59:59")) return { ok: false, reason: "expired", amount: 0 };
   if (c.min && subtotal < c.min) return { ok: false, reason: "min", min: c.min, amount: 0 };
@@ -2806,7 +2843,7 @@ function renderTotals() {
     form.style.display = "none";
     applied.style.display = "flex";
     applied.innerHTML = '<span>✓ ' + esc(st.coupon) + ' (−' + fmtEur(disc) + ')</span><button type="button" id="coupon-remove">' + esc(t("cp_remove")) + '</button>';
-    $("coupon-remove").onclick = function() { st.coupon = null; $("coupon-input").value = ""; st.couponMsg = null; renderDrawer(); renderSummaryPage(); };
+    $("coupon-remove").onclick = function() { st.coupon = null; st.couponDef = null; $("coupon-input").value = ""; st.couponMsg = null; renderDrawer(); renderSummaryPage(); };
     if (st.couponMsg && st.couponMsg.kind === "ok") { msg.className = "coupon-msg ok"; msg.textContent = st.couponMsg.text; }
     else { msg.className = "coupon-msg"; msg.textContent = ""; }
   } else {
@@ -2823,16 +2860,44 @@ function renderTotals() {
   }
 }
 
+var couponBusy = false;
+
 function applyCoupon(raw) {
   var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
-  if (!code) { st.couponMsg = { kind: "bad", text: t("cp_empty") }; st.coupon = null; return renderTotals(); }
-  var r = couponStatus(code, calcSubtotal());
-  if (r.reason === "bad") { st.coupon = null; st.couponMsg = { kind: "bad", text: t("cp_bad") }; }
-  else if (r.reason === "expired") { st.coupon = null; st.couponMsg = { kind: "bad", text: t("cp_expired") }; }
-  else if (r.reason === "min") { st.coupon = code; st.couponMsg = null; }
-  else { st.coupon = code; st.couponMsg = { kind: "ok", text: t("cp_ok").replace("{code}", code) }; }
-  renderDrawer();
-  renderSummaryPage();
+  if (!code) { st.couponMsg = { kind: "bad", text: t("cp_empty") }; st.coupon = null; st.couponDef = null; return renderTotals(); }
+  if (couponBusy) return;
+  couponBusy = true;
+  var btn = $("coupon-btn");
+  if (btn) btn.disabled = true;
+
+  fetch("/api/coupon", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: code })
+  })
+    .then(function(res) { return res.json(); })
+    .then(function(d) {
+      if (!d || !d.ok) {
+        st.coupon = null; st.couponDef = null;
+        st.couponMsg = { kind: "bad", text: t(d && d.reason === "expired" ? "cp_expired" : "cp_bad") };
+        return;
+      }
+      st.couponDef = { code: code, type: d.coupon.type, value: d.coupon.value, min: d.coupon.min, until: d.coupon.until };
+      var r = couponStatus(code, calcSubtotal());
+      if (r.reason === "expired") { st.coupon = null; st.couponDef = null; st.couponMsg = { kind: "bad", text: t("cp_expired") }; }
+      else if (r.reason === "min") { st.coupon = code; st.couponMsg = null; }
+      else { st.coupon = code; st.couponMsg = { kind: "ok", text: t("cp_ok").replace("{code}", code) }; }
+    })
+    .catch(function() {
+      st.coupon = null; st.couponDef = null;
+      st.couponMsg = { kind: "bad", text: t("cp_err") };
+    })
+    .then(function() {
+      couponBusy = false;
+      if (btn) btn.disabled = false;
+      renderDrawer();
+      renderSummaryPage();
+    });
 }
 
 function setMode(mode) {
@@ -2876,7 +2941,7 @@ function render() {
     : "";
   $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "4/3", C[st.c].h) + nav;
   $("pdp-thumbs").innerHTML = imgs.length > 1 ? imgs.map(function(src, i) {
-    return '<button type="button" class="gal-thumb' + (i === st.imgIdx ? ' active' : '') + '" data-gthumb="' + i + '"><img src="' + src + '" alt=""></button>';
+    return '<button type="button" class="gal-thumb' + (i === st.imgIdx ? ' active' : '') + '" data-gthumb="' + i + '"><img src="' + src + '" alt="" loading="lazy" decoding="async"></button>';
   }).join("") : "";
   $("pdp-mode-label").textContent = isFull ? t("mode_lbl_full") : t("mode_lbl_semi");
   $("kname").textContent = displayTitle;
@@ -2984,7 +3049,7 @@ function closeThankYou() { $("ty-backdrop").classList.remove("open"); if (st.rou
 $("ty-close-btn").onclick = closeThankYou;
 $("ty-backdrop").onclick = function(e) { if (e.target === $("ty-backdrop")) closeThankYou(); };
 
-$("s-hero").innerHTML = slot(MEDIA.hero, "HORIZON DESIGNS Hero", "4/5", "#2563eb");
+$("s-hero").innerHTML = slot(MEDIA.hero, "HORIZON DESIGNS Hero", "4/5", "#2563eb", true);
 $("s-full-custom").innerHTML = MEDIA.fullCustom ? slot(MEDIA.fullCustom, "Full Custom Preview", "4/3", "#2563eb") : "";
 $("gal").innerHTML = MEDIA.bikes.map(function(b) {
   return '<section class="gal-bike">' +
@@ -3321,6 +3386,7 @@ function sendSummaryEmail(e) {
       st.fileStore = {};
       st.editingId = null;
       st.coupon = null;
+      st.couponDef = null;
       st.couponMsg = null;
       if ($("coupon-input")) $("coupon-input").value = "";
       removeStorage(STORAGE_KEYS.cart);
