@@ -539,6 +539,9 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   object-fit: cover;
   cursor: zoom-in;
 }
+#s-big .full-custom-collage .img img {
+  max-height: none;
+}
 #s-big .img.f img { max-height: 70vh; }
 .gal-photos, .product-grid { align-items: start; }
 .gal-nav {
@@ -2546,8 +2549,13 @@ document.addEventListener("click", function(e) {
   var src = img.getAttribute("src"), list, idx = 0;
   if (box.id === "s-big") {
     var dd = D[st.d];
-    list = (st.mode !== "full" && dd && dd.images && dd.images.length) ? dd.images.slice() : [src];
-    idx = list.length > 1 ? st.imgIdx : 0;
+    if (st.mode === "full") {
+      list = Array.from(box.querySelectorAll(".full-custom-collage .img.f img")).map(function(n) { return n.getAttribute("src"); });
+      idx = list.indexOf(src);
+    } else {
+      list = (dd && dd.images && dd.images.length) ? dd.images.slice() : [src];
+      idx = list.length > 1 ? st.imgIdx : 0;
+    }
   } else if (box.id === "gal") {
     list = Array.from(img.closest(".gal-photos").querySelectorAll(".img.f img")).map(function(n) { return n.getAttribute("src"); });
     idx = list.indexOf(src);
@@ -2720,7 +2728,10 @@ function fullCustomImage() {
   return MEDIA.fullCustom || "";
 }
 
-function fullCustomCollage() {
+function ensureFullCustomCollageImages() {
+  if (typeof window !== "undefined" && window.fullCustomCollageImages && window.fullCustomCollageImages.length === 4) {
+    return window.fullCustomCollageImages;
+  }
   var pool = [];
   (MEDIA.bikes || []).forEach(function(bike) {
     (bike.images || []).forEach(function(src) {
@@ -2735,6 +2746,11 @@ function fullCustomCollage() {
   }
   var images = pool.slice(0, 4);
   if (typeof window !== "undefined") window.fullCustomCollageImages = images.slice();
+  return images;
+}
+
+function fullCustomCollage() {
+  var images = ensureFullCustomCollageImages();
   if (!images.length) return "";
   return '<div class="full-custom-collage">' +
     images.slice(0, 4).map(function(src, i) {
@@ -2998,12 +3014,12 @@ function render() {
   if (st.imgIdx >= imgs.length) st.imgIdx = 0;
   var activeImg = isFull ? fullCustomImage() : (imgs.length ? imgs[st.imgIdx] : kitImg(st.d, C[st.c].n));
 
-  var nav = imgs.length > 1
+  var nav = !isFull && imgs.length > 1
     ? '<button type="button" class="gal-nav prev" data-gnav="-1" aria-label="Previous">‹</button>' +
       '<button type="button" class="gal-nav next" data-gnav="1" aria-label="Next">›</button>' +
       '<span class="gal-count">' + (st.imgIdx + 1) + ' / ' + imgs.length + '</span>'
     : "";
-  $("s-big").innerHTML = slot(activeImg, displayTitle + " · " + C[st.c].n, "4/3", C[st.c].h) + nav;
+  $("s-big").innerHTML = (isFull ? fullCustomCollage() : slot(activeImg, displayTitle + " · " + C[st.c].n, "4/3", C[st.c].h)) + nav;
   $("pdp-thumbs").innerHTML = imgs.length > 1 ? imgs.map(function(src, i) {
     return '<button type="button" class="gal-thumb' + (i === st.imgIdx ? ' active' : '') + '" data-gthumb="' + i + '"><img src="' + src + '" alt="" loading="lazy" decoding="async"></button>';
   }).join("") : "";
