@@ -3336,6 +3336,7 @@ function renderSummaryPage() {
   });
 
   box.querySelectorAll("[data-edit-field]").forEach(function(ctrl) {
+    var isText = ctrl.tagName === "INPUT";
     var handler = function() {
       var id = +ctrl.dataset.id;
       var field = ctrl.dataset.editField;
@@ -3348,11 +3349,22 @@ function renderSummaryPage() {
       }
       target.price = recalcItemPrice(target);
       saveCartToStorage();
+
+      var pos = isText ? ctrl.selectionStart : null;
       renderDrawer();
       renderSummaryPage();
+
+      /* Fokus und Cursorposition nach dem Neuaufbau wiederherstellen */
+      if (isText) {
+        var again = document.querySelector('[data-edit-field="' + field + '"][data-id="' + id + '"]');
+        if (again) {
+          again.focus();
+          try { again.setSelectionRange(pos, pos); } catch (err) {}
+        }
+      }
     };
-    ctrl.addEventListener("input", handler);
-    ctrl.addEventListener("change", handler);
+    /* Textfelder: bei jedem Zeichen; Dropdowns: bei Auswahl */
+    ctrl.addEventListener(isText ? "input" : "change", handler);
   });
 
   var currentMailInput = v("summary-email-input") || (st.items[0] && st.items[0].customerEmail) || v("mail");
