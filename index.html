@@ -512,6 +512,32 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   width: 100%; height: auto;
   object-fit: contain;
 }
+.full-custom-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #eef2f7;
+}
+.full-custom-collage .img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+}
+.full-custom-collage .img img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
 #s-big .img.f img { max-height: 70vh; }
 .gal-photos, .product-grid { align-items: start; }
 .gal-nav {
@@ -1932,7 +1958,12 @@ var STORAGE_KEYS = {
 var MEDIA = {
   topBannerText: "FREE DELIVERY IN EU",
   hero: "images/pic1.jpg",
-  fullCustom: "",
+  fullCustom: [
+    "images/pic1.jpg",
+    "images/pic2.jpg",
+    "images/pic5.jpg",
+    "images/pic6.jpg"
+  ],
   semiCustom: {
     "SLICKRACING": { default: "", colors: {} },
     "Razor": { default: "", colors: {} },
@@ -2524,6 +2555,9 @@ document.addEventListener("click", function(e) {
   } else if (box.id === "gal") {
     list = Array.from(img.closest(".gal-photos").querySelectorAll(".img.f img")).map(function(n) { return n.getAttribute("src"); });
     idx = list.indexOf(src);
+  } else if (box.id === "s-full-custom") {
+    list = Array.from(box.querySelectorAll(".full-custom-collage .img.f img")).map(function(n) { return n.getAttribute("src"); });
+    idx = list.indexOf(src);
   } else { list = [src]; }
   openLightbox(list, Math.max(0, idx));
 });
@@ -2679,6 +2713,21 @@ function markField(inputId, labelId, isValid) {
 function slot(src, label, ratio, hex, eager) {
   return '<div class="img' + (src ? ' f' : '') + '" style="--r:' + ratio + ';--c:' + (hex || "#2563eb") + '">' +
     (src ? '<img src="' + src + '" alt="' + label + '" decoding="async"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : '<span>' + t("img_lbl") + ': ' + label + '</span>') +
+    '</div>';
+}
+
+function fullCustomImage() {
+  if (Array.isArray(MEDIA.fullCustom)) return MEDIA.fullCustom[0] || "";
+  return MEDIA.fullCustom || "";
+}
+
+function fullCustomCollage() {
+  var images = Array.isArray(MEDIA.fullCustom) ? MEDIA.fullCustom : (MEDIA.fullCustom ? [MEDIA.fullCustom] : []);
+  if (!images.length) return "";
+  return '<div class="full-custom-collage">' +
+    images.slice(0, 4).map(function(src, i) {
+      return '<div class="img f"><img src="' + src + '" alt="Full Custom Beispiel ' + (i + 1) + '" decoding="async" loading="lazy"></div>';
+    }).join("") +
     '</div>';
 }
 
@@ -2935,7 +2984,7 @@ function render() {
   var displayTitle = isFull ? t("full_kit_title") : d.n;
   var imgs = isFull ? [] : (d.images || []);
   if (st.imgIdx >= imgs.length) st.imgIdx = 0;
-  var activeImg = isFull ? (MEDIA.fullCustom || "") : (imgs.length ? imgs[st.imgIdx] : kitImg(st.d, C[st.c].n));
+  var activeImg = isFull ? fullCustomImage() : (imgs.length ? imgs[st.imgIdx] : kitImg(st.d, C[st.c].n));
 
   var nav = imgs.length > 1
     ? '<button type="button" class="gal-nav prev" data-gnav="-1" aria-label="Previous">‹</button>' +
@@ -3053,7 +3102,7 @@ $("ty-close-btn").onclick = closeThankYou;
 $("ty-backdrop").onclick = function(e) { if (e.target === $("ty-backdrop")) closeThankYou(); };
 
 $("s-hero").innerHTML = slot(MEDIA.hero, "HORIZON DESIGNS Hero", "4/5", "#2563eb", true);
-$("s-full-custom").innerHTML = MEDIA.fullCustom ? slot(MEDIA.fullCustom, "Full Custom Preview", "4/3", "#2563eb") : "";
+$("s-full-custom").innerHTML = fullCustomCollage();
 $("gal").innerHTML = MEDIA.bikes.map(function(b) {
   return '<section class="gal-bike">' +
     '<h3 class="gal-bike-title disp">' + b.name + '</h3>' +
@@ -3444,7 +3493,7 @@ $("add-to-cart").onclick = function() {
   var shortName = isFull ? "Full Custom" : d.short;
   var colorName = colorLabel();
   var title = kitName + " (" + colorName + ")";
-  var itemImg = (isFull ? (MEDIA.fullCustom || "") : kitImg(st.d, colorName));
+  var itemImg = (isFull ? fullCustomImage() : kitImg(st.d, colorName));
   var neededInfo = d.needed || "Marke, Modell, Baujahr, Startnummer, Finish";
 
   st.items.push({
