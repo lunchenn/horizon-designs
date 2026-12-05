@@ -541,6 +541,7 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   object-position: center;
   cursor: zoom-in;
 }
+/* Collage: Bilder füllen die Kacheln komplett aus (cover) */
 #s-big .full-custom-collage .img,
 #s-full-custom .full-custom-collage .img {
   background: transparent;
@@ -717,6 +718,24 @@ textarea { min-height: 72px; resize: vertical; }
 }
 .file-trigger:hover { border-color: var(--accent); color: var(--accent); }
 .file-status { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+/* Foto-Vorschau */
+.photo-thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dropzone .photo-thumbs { justify-content: center; }
+.photo-thumb-wrap { position: relative; display: inline-block; }
+.photo-thumb {
+  display: block; width: 56px; height: 56px; padding: 0;
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  background: #fff; cursor: zoom-in;
+}
+.photo-thumb:hover { border-color: var(--accent); }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-del {
+  position: absolute; top: -6px; right: -6px; width: 20px; height: 20px;
+  border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--err); color: #fff; font-size: 11px; line-height: 1;
+  display: grid; place-items: center; box-shadow: var(--shadow-sm);
+}
 
 /* Capacity Alert */
 .capacity-box {
@@ -1499,6 +1518,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span data-i18n="txt_drop_file">or drop file to upload</span>
               </div>
               <div class="file-status" id="file-status" data-i18n="no_file">Keine ausgewählt</div>
+              <div class="photo-thumbs" id="file-thumbs"></div>
               <div class="cfg-inline-note" data-i18n="upload_note"></div>
             </div>
           </div>
@@ -1765,7 +1785,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
       <h2 data-i18n="priv_h2_3">3. Anfrage-Übermittlung</h2>
       <p data-i18n="priv_p_3">
-        Wenn du deine Anfrage abschickst, werden die eingegebenen Daten an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.
+        Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über unseren Server (Cloudflare) und den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> übermittelt (ersatzweise über den Formulardienst Web3Forms) und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.
       </p>
 
       <h2 data-i18n="priv_h2_4">4. Hosting, Schriftarten &amp; Deine Rechte</h2>
@@ -1948,6 +1968,8 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 <script type="module">
 
 var EMPFAENGER = "horizondecalsx@gmail.com";
+/* Web3Forms dient nur noch als Fallback, falls /api/inquiry (Resend) ausfällt.
+   Wenn /api/inquiry sicher läuft, kann diese Zeile samt Fallback entfernt werden. */
 var WEB3FORMS_KEY = "b1c0d4f9-3fb4-480c-863f-29967af3c2fa";
 var PRICE_SEMI = 250;
 var PRICE_FULL = 350;
@@ -2168,7 +2190,7 @@ var I18N = {
     tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
     tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
     tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
-    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über den Formulardienst Web3Forms an <code>horizondecalsx@gmail.com</code> übermittelt und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
+    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über unseren Server (Cloudflare) und den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> übermittelt (ersatzweise über den Formulardienst Web3Forms) und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
     priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
     terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof, Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
     terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen ersten Entwurf in max. 48 h. Anpassungen sind bis zu deiner Freigabe inklusive.',
@@ -2197,7 +2219,7 @@ var I18N = {
     dr_note: 'Erster Entwurf in max. 48 h · Gratis Versand in der EU.',
     dr_send: 'Weiter zur Zusammenfassung',
     dr_sending: 'Wird gesendet...',
-    dr_send_err: 'Direkter Versand fehlgeschlagen (Web3Forms Key prüfen).',
+    dr_send_err: 'Senden fehlgeschlagen. Bitte versuche es später erneut oder schreib direkt an horizondecalsx@gmail.com.',
     dr_copy: 'Anfrage-Text kopieren',
     dr_copied: 'Text kopiert',
     dr_attach_hint: 'Hinweis: Eigene Logos kannst du bei Bedarf zusätzlich an <strong>horizondecalsx@gmail.com</strong> senden.',
@@ -2341,7 +2363,7 @@ var I18N = {
     tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
     tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
     tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
-    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details and any selected bike photos are sent via the form service Web3Forms to <code>horizondecalsx@gmail.com</code> solely to prepare your design proof, follow up, and deliver if applicable.',
+    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details and any selected bike photos are sent via our server (Cloudflare) and the email service Resend to <code>horizondecalsx@gmail.com</code> (with the form service Web3Forms as a fallback) solely to prepare your design proof, follow up, and deliver if applicable.',
     priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
     terms_h1: 'Terms & Notes', terms_p: 'Details on design proof, cart storage, EU shipping and custom fabrication.',
     terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Your decals are saved in the cart so you can review, edit or remove them before submitting. After your inquiry you receive your first proof in max. 48h. Revisions are included until approval.',
@@ -2370,7 +2392,7 @@ var I18N = {
     dr_note: 'First proof in max. 48h · Free delivery in the EU.',
     dr_send: 'Continue to Summary',
     dr_sending: 'Sending...',
-    dr_send_err: 'Direct sending failed (check Web3Forms key).',
+    dr_send_err: 'Sending failed. Please try again later or email horizondecalsx@gmail.com directly.',
     dr_copy: 'Copy Inquiry Text',
     dr_copied: 'Copied',
     dr_attach_hint: 'Note: Custom logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
@@ -2577,6 +2599,50 @@ document.addEventListener("click", function(e) {
     idx = list.indexOf(src);
   } else { list = [src]; }
   openLightbox(list, Math.max(0, idx));
+});
+
+/* Foto-Vorschau (Thumbnails aus den gewählten Dateien) */
+var urlCache = new WeakMap();
+function fileUrl(f) {
+  var u = urlCache.get(f);
+  if (!u) { u = URL.createObjectURL(f); urlCache.set(f, u); }
+  return u;
+}
+function thumbsHtml(files, removable) {
+  if (!files || !files.length) return "";
+  return '<div class="photo-thumbs">' + files.map(function(f, i) {
+    var u = fileUrl(f);
+    return '<span class="photo-thumb-wrap">' +
+      '<button type="button" class="photo-thumb" data-photo-src="' + u + '" aria-label="' + esc(f.name) + '"><img src="' + u + '" alt="" decoding="async"></button>' +
+      (removable ? '<button type="button" class="photo-del" data-photo-del="' + i + '" aria-label="Remove">✕</button>' : '') +
+    '</span>';
+  }).join("") + '</div>';
+}
+function itemPhotos(it) {
+  var fs = st.fileStore[it.id];
+  if (fs && fs.length) return thumbsHtml(fs, false);
+  /* Nach einem Neuladen sind die Dateien nicht mehr da – dann nur die Namen */
+  return '<strong>' + (it.files && it.files.length ? esc(it.files.join(", ")) : "–") + '</strong>';
+}
+function renderFileThumbs() {
+  var box = $("file-thumbs");
+  if (box) box.innerHTML = thumbsHtml(st.fileObjs, true);
+}
+document.addEventListener("click", function(e) {
+  var del = e.target.closest("[data-photo-del]");
+  if (del) {
+    e.preventDefault();
+    st.fileObjs.splice(+del.dataset.photoDel, 1);
+    st.files = st.fileObjs.map(function(f) { return f.name; });
+    $("file-status").textContent = st.files.length ? st.files.length + " · " + st.files.join(", ") : t("no_file");
+    if (!st.fileObjs.length) $("bike-files").value = "";
+    renderFileThumbs();
+    return;
+  }
+  var th = e.target.closest("[data-photo-src]");
+  if (!th) return;
+  var items = Array.from(th.closest(".photo-thumbs").querySelectorAll("[data-photo-src]"));
+  openLightbox(items.map(function(n) { return n.dataset.photoSrc; }), items.indexOf(th));
 });
 
 /* Produkt-Galerie: Pfeile, Thumbnails, Tastatur, Wischen */
@@ -3095,6 +3161,7 @@ function handleFiles(fileList) {
     st.fileObjs = res.filter(Boolean);
     st.files = st.fileObjs.map(function(f) { return f.name; });
     $("file-status").textContent = st.files.length ? st.files.length + " · " + st.files.join(", ") : t("no_file");
+    renderFileThumbs();
   });
 }
 function collectAttachments() {
@@ -3287,6 +3354,7 @@ function renderSummaryPage() {
           '<div class="cart-specs">' +
             it.modeName + '<br>' +
             'Bike: ' + esc(it.brand) + ' ' + esc(it.model) +
+            (it.files && it.files.length ? itemPhotos(it) : '') +
           '</div>' +
           '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
           '<button type="button" class="edit-btn" data-edit-toggle="' + it.id + '">' +
@@ -3313,7 +3381,7 @@ function renderSummaryPage() {
           '<div>Print Base / Finish: <strong>' + it.base + ' / ' + it.finish + '</strong></div>' +
           '<div>Extra-Teile: <strong>' + (it.extraName || "–") + '</strong></div>' +
           '<div>Text / Logos: <strong>' + (esc(it.textLogo) || "–") + '</strong></div>' +
-          '<div>Fotos: <strong>' + (it.files && it.files.length ? esc(it.files.join(", ")) : "–") + '</strong></div>' +
+          '<div style="grid-column:1/-1">Fotos: ' + itemPhotos(it) + '</div>' +
           '<div style="grid-column:1/-1">Änderungswünsche: <strong>' + (esc(it.changes) || "–") + '</strong></div>' +
         '</div>' +
       '</div>'
@@ -3402,7 +3470,7 @@ function renderDrawer() {
             'Base: ' + it.base + ' · Finish: ' + it.finish +
             (esc(it.raceNumber) ? '<br>Race #: ' + esc(it.raceNumber) : '') +
             (it.extraName ? '<br>Extra: ' + it.extraName : '') +
-            (it.files && it.files.length ? '<br>Files: ' + esc(it.files.join(", ")) : '') +
+            (it.files && it.files.length ? '<br>Files:' + itemPhotos(it) : '') +
           '</div>' +
           '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
         '</div>' +
@@ -3427,6 +3495,36 @@ function openSummaryPage() {
   $("summary-err").textContent = "";
   $("summary-email-input").classList.remove("field-invalid");
   go("summary");
+}
+
+/* Eigener Anfrage-Endpunkt (Cloudflare Function + Resend): Fotos werden in der Mail direkt angezeigt */
+function fileToBase64(f) {
+  return new Promise(function(resolve, reject) {
+    var r = new FileReader();
+    r.onload = function() { resolve(String(r.result).split(",")[1]); };
+    r.onerror = reject;
+    r.readAsDataURL(f);
+  });
+}
+function postInquiry(att) {
+  return Promise.all(att.files.map(function(f) {
+    return fileToBase64(f).then(function(b64) {
+      return { name: f.name, type: f.type || "image/jpeg", data: b64 };
+    });
+  })).then(function(photos) {
+    return fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        subject: st.lastSubject,
+        name: st.lastCustomerName,
+        email: st.lastPayload.email,
+        total: st.lastPayload.total,
+        text: st.lastText,
+        photos: photos
+      })
+    }).then(function(res) { return res.json(); });
+  });
 }
 
 function sendSummaryEmail(e) {
@@ -3472,7 +3570,9 @@ function sendSummaryEmail(e) {
     return fetch("https://api.web3forms.com/submit", opts).then(function(res) { return res.json(); });
   }
 
-  post(true)
+  postInquiry(att)
+    .catch(function() { return { success: false }; })
+    .then(function(d) { return d && d.success ? d : post(true); })
     .catch(function() { return { success: false }; })
     .then(function(data) {
       if (data && data.success) return { data: data, attached: att.files.length > 0 };
@@ -3579,6 +3679,7 @@ $("add-to-cart").onclick = function() {
   st.files = [];
   $("bike-files").value = "";
   $("file-status").textContent = t("no_file");
+  renderFileThumbs();
 
   saveCartToStorage();
 
