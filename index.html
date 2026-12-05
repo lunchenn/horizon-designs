@@ -517,7 +517,8 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: #eef2f7;
@@ -1958,12 +1959,7 @@ var STORAGE_KEYS = {
 var MEDIA = {
   topBannerText: "FREE DELIVERY IN EU",
   hero: "images/pic1.jpg",
-  fullCustom: [
-    "images/pic1.jpg",
-    "images/pic2.jpg",
-    "images/pic5.jpg",
-    "images/pic6.jpg"
-  ],
+  fullCustom: "",
   semiCustom: {
     "SLICKRACING": { default: "", colors: {} },
     "Razor": { default: "", colors: {} },
@@ -2717,12 +2713,28 @@ function slot(src, label, ratio, hex, eager) {
 }
 
 function fullCustomImage() {
+  if (typeof window !== "undefined" && window.fullCustomCollageImages && window.fullCustomCollageImages.length) {
+    return window.fullCustomCollageImages[0];
+  }
   if (Array.isArray(MEDIA.fullCustom)) return MEDIA.fullCustom[0] || "";
   return MEDIA.fullCustom || "";
 }
 
 function fullCustomCollage() {
-  var images = Array.isArray(MEDIA.fullCustom) ? MEDIA.fullCustom : (MEDIA.fullCustom ? [MEDIA.fullCustom] : []);
+  var pool = [];
+  (MEDIA.bikes || []).forEach(function(bike) {
+    (bike.images || []).forEach(function(src) {
+      if (pool.indexOf(src) === -1) pool.push(src);
+    });
+  });
+  for (var i = pool.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+  }
+  var images = pool.slice(0, 4);
+  if (typeof window !== "undefined") window.fullCustomCollageImages = images.slice();
   if (!images.length) return "";
   return '<div class="full-custom-collage">' +
     images.slice(0, 4).map(function(src, i) {
