@@ -14,6 +14,15 @@ export async function onRequestPost({ request, env }) {
   const email = String(body.email || "").trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) return json({ success: false, message: "Bad email" }, 400);
 
+  const couponCode = String(body.discount_code || "").trim().toUpperCase().replace(/\s+/g, "");
+  const usesOneTimeCoupon = couponCode === "ONETIMEUSE";
+  if (usesOneTimeCoupon) {
+    if (!env.COUPONS_KV) return json({ success: false, reason: "coupon_state" }, 500);
+    if (await env.COUPONS_KV.get("__USED__:ONETIMEUSE")) {
+      return json({ success: false, reason: "coupon_used" }, 409);
+    }
+  }
+
   const photos = (Array.isArray(body.photos) ? body.photos : []).slice(0, 5)
     .filter((p) => p && typeof p.data === "string" && /^[A-Za-z0-9+/=]+$/.test(p.data));
 
@@ -54,5 +63,12 @@ export async function onRequestPost({ request, env }) {
   });
 
   if (!res.ok) return json({ success: false, message: await res.text() }, 502);
+  if (usesOneTimeCoupon) {
+    try {
+      await env.COUPONS_KV.put("__USED__:ONETIMEUSE", new Date().toISOString());
+    } catch {
+      return json({ success: false, reason: "coupon_state" }, 503);
+    }
+  }
   return json({ success: true });
 }

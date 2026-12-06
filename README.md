@@ -48,3 +48,4 @@ python3 -m http.server 8000
 - Der Web3Forms-Key ist öffentlich sichtbar (so vorgesehen). In deren Dashboard die erlaubte Domain einschränken.
 - Hochgeladene Bike-Fotos werden nicht automatisch übertragen. Kunden senden sie per E-Mail.
 - Warenkorb und Sprache liegen im `localStorage` des Browsers.
+- Die Rabattcodes `TONI10` (10 %) und `ONETIMEUSE` (67 %) sind in `/api/coupon` hinterlegt. `ONETIMEUSE` wird nach einer erfolgreich übermittelten Anfrage in `COUPONS_KV` als verwendet markiert; dafür muss das KV-Binding in Cloudflare Pages gesetzt sein. Cloudflare KV ist eventual-consistent; bei zeitgleichen Einlösungen kann es daher zu einem Rennen kommen. Für eine streng atomare Einmalverwendung wäre ein Durable Object oder eine Datenbank mit atomarer Transaktion nötig.

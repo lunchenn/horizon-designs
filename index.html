@@ -2252,7 +2252,7 @@ var I18N = {
     sum_back_btn: '← Weiteres Dekor hinzufügen',
     sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
     cp_ph: 'Rabattcode', cp_apply: 'Einlösen', cp_remove: 'Entfernen',
-    cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.',
+    cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.',
     cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
     cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
     nav_track: 'Sendung verfolgen', tr_h1: 'Sendung verfolgen',
@@ -2425,7 +2425,7 @@ var I18N = {
     sum_back_btn: '← Add Another Decal',
     sum_bad_mail: 'Please enter a valid email address.',
     cp_ph: 'Discount code', cp_apply: 'Apply', cp_remove: 'Remove',
-    cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.',
+    cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.', cp_used: 'This code has already been used.', cp_state_err: 'The one-time use could not be confirmed. Please contact us before submitting the inquiry again.',
     cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.', cp_err: 'The code could not be checked right now. Please try again later.',
     cp_sub: 'Subtotal', cp_disc: 'Discount',
     nav_track: 'Track Shipment', tr_h1: 'Track Shipment',
@@ -3136,7 +3136,8 @@ function applyCoupon(raw) {
     .then(function(d) {
       if (!d || !d.ok) {
         st.coupon = null; st.couponDef = null;
-        st.couponMsg = { kind: "bad", text: t(d && d.reason === "expired" ? "cp_expired" : "cp_bad") };
+        var errorKey = d && d.reason === "expired" ? "cp_expired" : d && d.reason === "used" ? "cp_used" : "cp_bad";
+        st.couponMsg = { kind: "bad", text: t(errorKey) };
         return;
       }
       st.couponDef = { code: code, type: d.coupon.type, value: d.coupon.value, min: d.coupon.min, until: d.coupon.until };
@@ -3618,6 +3619,7 @@ function postInquiry(att) {
         name: st.lastCustomerName,
         email: st.lastPayload.email,
         total: st.lastPayload.total,
+        discount_code: st.lastPayload.discount_code,
         text: st.lastText,
         photos: photos
       })
@@ -3670,9 +3672,17 @@ function sendSummaryEmail(e) {
 
   postInquiry(att)
     .catch(function() { return { success: false }; })
-    .then(function(d) { return d && d.success ? d : post(true); })
+    .then(function(d) {
+      if (d && (d.reason === "coupon_used" || d.reason === "coupon_state")) return d;
+      if (d && d.success) return d;
+      if (st.coupon === "ONETIMEUSE") return { success: false, reason: "coupon_state" };
+      return post(true);
+    })
     .catch(function() { return { success: false }; })
     .then(function(data) {
+      if (data && (data.reason === "coupon_used" || data.reason === "coupon_state")) {
+        return { data: data, attached: false };
+      }
       if (data && data.success) return { data: data, attached: att.files.length > 0 };
       if (!att.files.length) return { data: data, attached: false };
       return post(false).then(function(d) { return { data: d, attached: false }; });
@@ -3680,27 +3690,43 @@ function sendSummaryEmail(e) {
     .then(function(r) {
       btn.disabled = false;
       btn.textContent = origText;
+      if (r.data && r.data.reason === "coupon_used") {
+        st.coupon = null;
+        st.couponDef = null;
+        st.couponMsg = { kind: "bad", text: t("cp_used") };
+        renderDrawer();
+        renderSummaryPage();
+        return;
+      }
+      if (r.data && r.data.reason === "coupon_state") {
+        errEl.textContent = t("cp_state_err");
+        return;
+      }
       if (!r.data || !r.data.success) {
         throw new Error((r.data && r.data.message) || "Send failed");
       }
-      st.photosHint = att.missing || (att.files.length > 0 && !r.attached);
-      openThankYou(st.lastCustomerName, st.lastSummaryHtml);
-      st.items = [];
-      st.fileStore = {};
-      st.editingId = null;
-      st.coupon = null;
-      st.couponDef = null;
-      st.couponMsg = null;
-      if ($("coupon-input")) $("coupon-input").value = "";
-      removeStorage(STORAGE_KEYS.cart);
-      renderDrawer();
-      renderSummaryPage();
+      completeInquiry(r);
     })
     .catch(function() {
       btn.disabled = false;
       btn.textContent = origText;
       errEl.textContent = t("dr_send_err");
     });
+
+  function completeInquiry(r) {
+    st.photosHint = att.missing || (att.files.length > 0 && !r.attached);
+    openThankYou(st.lastCustomerName, st.lastSummaryHtml);
+    st.items = [];
+    st.fileStore = {};
+    st.editingId = null;
+    st.coupon = null;
+    st.couponDef = null;
+    st.couponMsg = null;
+    if ($("coupon-input")) $("coupon-input").value = "";
+    removeStorage(STORAGE_KEYS.cart);
+    renderDrawer();
+    renderSummaryPage();
+  }
 }
 
 $("add-to-cart").onclick = function() {
