@@ -20,7 +20,7 @@ index.html                              # Shop und Anfrageformular
 admin.html, admin.js                    # passwortgeschützte Anfragenverwaltung
 admin-login.html, admin-login.js        # Admin-Login für pages.dev
 functions/api/inquiry.js                # speichert Anfragen und versendet E-Mails
-functions/api/admin/inquiries.js        # geschützte Admin-API und Statusbenachrichtigungen
+functions/api/admin/inquiries.js        # geschützte Admin-API und Kundenänderungs-E-Mails
 functions/api/order-status.js           # Kundenabfrage (Auftragsnummer + E-Mail)
 functions/api/admin/coupons.js          # geschützte Gutschein-API
 functions/api/admin/login.js            # Passwortprüfung und Sitzung
@@ -97,7 +97,7 @@ Das ist nur eine Vorschau der statischen Seiten. Anfrageversand, D1-Speicherung 
 
 ## Hinweise
 
-- Für Kunden-Bestätigungs- und Status-E-Mails müssen `BREVO_API_KEY` und `BREVO_SENDER` gesetzt sein; die Absenderadresse muss in Brevo verifiziert sein. Statusänderungen werden gespeichert, auch wenn der Mailversand fehlschlägt; der Admin-Bereich zeigt den Versandfehler an.
+- Für Kunden-Bestätigungs- und Änderungs-E-Mails müssen `BREVO_API_KEY` und `BREVO_SENDER` gesetzt sein; die Absenderadresse muss in Brevo verifiziert sein. Änderungen an kundenrelevanten Auftragsdaten (Status, Kontaktdaten, Betrag, Bestelldetails oder Kundennotiz) lösen eine E-Mail aus. Änderungen ausschließlich an internen Notizen bleiben intern. Auftragsänderungen werden auch bei fehlgeschlagenem Mailversand gespeichert; der Admin-Bereich zeigt den Versandfehler an.
 - Kunden sehen den Status, die Bestelldetails und ausschließlich die separat gepflegte **Notiz für den Kunden**. **Interne Notizen** bleiben privat. Die Auftragsabfrage erfordert sowohl Auftragsnummer als auch die beim Bestellen verwendete E-Mail-Adresse.
 - Anfrageangaben und verwaltete Gutscheine werden in D1 gespeichert; Bike-Fotos werden an die Admin-E-Mail angehängt, aber nicht in D1 abgelegt.
 - Schlägt der E-Mail-Versand nach dem Speichern fehl, bleibt die Anfrage in der Verwaltung sichtbar und die Website zeigt die Anfragenummer an.

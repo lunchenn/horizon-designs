@@ -5,6 +5,7 @@ const empty = document.querySelector("#empty");
 const emptyDetail = document.querySelector("#empty-detail");
 const search = document.querySelector("#search");
 const statusFilter = document.querySelector("#filter-status");
+const editMessage = document.querySelector("#edit-message");
 const saveButton = document.querySelector("#save");
 const deleteButton = document.querySelector("#delete-inquiry");
 const couponForm = document.querySelector("#coupon-form");
@@ -30,6 +31,28 @@ const statusNames = {
 function showMessage(text, kind) {
   message.textContent = text;
   message.className = kind || "";
+}
+
+function showEditMessage(text, kind) {
+  editMessage.textContent = text;
+  editMessage.className = "edit-message" + (kind ? " " + kind : "");
+  editMessage.hidden = !text;
+}
+
+function getChangedFields(original, payload) {
+  if (!original) return [];
+  const changed = [];
+  if (original.status !== payload.status) {
+    changed.push("Status: " + (statusNames[original.status] || original.status) + " → " +
+      (statusNames[payload.status] || payload.status));
+  }
+  if (original.name !== payload.name) changed.push("Name");
+  if (original.email !== payload.email) changed.push("E-Mail");
+  if (original.total !== payload.total) changed.push("Gesamtbetrag");
+  if (original.details !== payload.details) changed.push("Anfragedetails");
+  if ((original.admin_notes || "") !== payload.admin_notes) changed.push("Interne Notizen");
+  if ((original.customer_notes || "") !== payload.customer_notes) changed.push("Kundennotiz");
+  return changed;
 }
 
 function formatDate(value) {
@@ -113,6 +136,7 @@ function selectInquiry(requestNumber) {
   document.querySelector("#details").value = inquiry.details;
   document.querySelector("#admin-notes").value = inquiry.admin_notes;
   document.querySelector("#customer-notes").value = inquiry.customer_notes || "";
+  showEditMessage("");
   form.hidden = false;
   emptyDetail.hidden = true;
   renderList();
@@ -232,6 +256,7 @@ form.addEventListener("submit", async (event) => {
 
   saveButton.disabled = true;
   showMessage("Änderungen werden gespeichert …");
+  showEditMessage("Änderungen werden gespeichert …");
   const payload = {
     request_number: document.querySelector("#request-number").value,
     status: document.querySelector("#status").value,
@@ -242,6 +267,8 @@ form.addEventListener("submit", async (event) => {
     admin_notes: document.querySelector("#admin-notes").value,
     customer_notes: document.querySelector("#customer-notes").value
   };
+  const original = inquiries.find((item) => item.request_number === payload.request_number);
+  const changed = getChangedFields(original, payload);
 
   try {
     const response = await fetchAdmin("/api/admin/inquiries", {
@@ -254,16 +281,25 @@ form.addEventListener("submit", async (event) => {
       throw new Error(data.message || "Änderungen konnten nicht gespeichert werden.");
     }
     const refreshed = await loadInquiries();
-    if (!refreshed) return;
-    if (data.customer_notified === true) {
-      showMessage("Änderungen gespeichert und Kunde per E-Mail benachrichtigt.", "ok");
-    } else if (data.customer_notified === false) {
-      showMessage("Änderungen gespeichert, aber die Kunden-E-Mail wurde nicht versendet. Bitte prüfe die Brevo-Konfiguration.", "error");
-    } else {
-      showMessage("Änderungen gespeichert.", "ok");
+    if (!refreshed) {
+      showEditMessage("Änderungen wurden gespeichert, aber die Auftragsliste konnte nicht aktualisiert werden.", "error");
+      return;
     }
+    let resultMessage = changed.length
+      ? "Gespeichert. Geändert: " + changed.join(", ") + "."
+      : "Auftrag gespeichert; es wurden keine Feldänderungen erkannt.";
+    let resultKind = "ok";
+    if (data.customer_notified === true) {
+      resultMessage += " Brevo hat die Kunden-E-Mail zum Versand angenommen.";
+    } else if (data.customer_notified === false) {
+      resultMessage += " Kunden-E-Mail konnte nicht versendet werden; bitte Brevo prüfen.";
+      resultKind = "error";
+    }
+    showMessage(resultMessage, resultKind);
+    showEditMessage(resultMessage, resultKind);
   } catch (error) {
     showMessage(error.message, "error");
+    showEditMessage(error.message, "error");
   } finally {
     saveButton.disabled = false;
   }

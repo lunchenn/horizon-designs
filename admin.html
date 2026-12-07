@@ -100,6 +100,9 @@
     #edit-form { margin-top: 16px; }
     .edit-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
     .edit-heading p { margin: 5px 0 0; color: #667085; font-size: 13px; }
+    .edit-message { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 650; }
+    .edit-message.ok { background: #ecfdf3; color: #027a48; }
+    .edit-message.error { background: #fef3f2; color: #b42318; }
     .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
     label { display: grid; gap: 6px; margin-bottom: 14px; color: #344054; font-size: 12px; font-weight: 750; }
     label.wide { grid-column: 1 / -1; }
@@ -209,6 +212,7 @@
             <button id="save" type="submit">Änderungen speichern</button>
           </div>
         </div>
+        <p id="edit-message" class="edit-message" role="status" aria-live="polite" hidden></p>
         <div class="fields">
           <label>Anfragenummer<input id="request-number" readonly></label>
           <label>Status
@@ -227,7 +231,7 @@
           <label class="wide">Anfragedetails<textarea id="details" maxlength="50000" required></textarea></label>
           <label class="wide">Interne Notizen<textarea id="admin-notes" maxlength="5000" placeholder="Nur für dich sichtbar"></textarea></label>
           <label class="wide">Notiz für den Kunden<textarea id="customer-notes" maxlength="5000" placeholder="Wird dem Kunden im Auftragsfortschritt angezeigt"></textarea></label>
-          <p class="field-hint wide">Änderungen an Status oder Kundennotiz lösen eine E-Mail an den Kunden aus. Interne Notizen bleiben privat.</p>
+          <p class="field-hint wide">Änderungen an Status, Kontaktdaten, Betrag, Bestelldetails oder Kundennotiz lösen eine E-Mail aus. Interne Notizen bleiben privat.</p>
         </div>
       </form>
       <p id="empty-detail" class="panel detail-empty" hidden>Wähle einen Auftrag aus, um Details zu sehen und zu bearbeiten.</p>
