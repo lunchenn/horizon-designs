@@ -1165,6 +1165,13 @@ textarea { min-height: 72px; resize: vertical; }
   margin: 0 0 22px;
   line-height: 1.6;
 }
+.ty-spam-note {
+  margin: -10px 0 20px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
 .ty-summary {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -2123,6 +2130,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <p class="ty-thanks" id="ty-thanks">
       Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Bike-Fotos oder Logos kannst du an horizondecalsx@gmail.com schicken.
     </p>
+    <p class="ty-spam-note" id="ty-spam-note"></p>
     <div class="ty-summary" id="ty-summary"></div>
     <button type="button" class="btn accent full" id="ty-close-btn" data-i18n="ty_btn">Zurück zur Seite</button>
   </div>
@@ -2393,6 +2401,7 @@ var I18N = {
     dr_copy: 'Anfrage-Text kopieren',
     dr_copied: 'Text kopiert',
     dr_attach_hint: 'Hinweis: Eigene Logos kannst du bei Bedarf zusätzlich an <strong>horizondecalsx@gmail.com</strong> senden.',
+    ty_spam_note: 'Wichtig: Bitte prüfe auch deinen Spam-Ordner, falls du die Bestätigungs-E-Mail nicht im Posteingang findest.',
     ty_btn: 'Zurück zur Seite',
     img_lbl: 'Bild'
   },
@@ -2585,6 +2594,7 @@ var I18N = {
     dr_copy: 'Copy Inquiry Text',
     dr_copied: 'Copied',
     dr_attach_hint: 'Note: Custom logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
+    ty_spam_note: 'Important: Please also check your spam folder if you cannot find the confirmation email in your inbox.',
     ty_btn: 'Back to Site',
     img_lbl: 'Image'
   }
@@ -3548,6 +3558,7 @@ function openThankYou(userName, summaryText, requestNumber, customerEmailSent) {
     $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
     $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Deine Anfragenummer lautet " + requestNumber + "." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.") + (customerEmailSent === false ? " " + t("sum_customer_email_fail") : "");
   }
+  $("ty-spam-note").textContent = t("ty_spam_note");
   $("ty-summary").innerHTML = summaryText;
   $("ty-backdrop").classList.add("open");
 }
