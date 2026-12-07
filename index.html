@@ -3173,7 +3173,6 @@ function renderTotals() {
 }
 
 var couponBusy = false;
-
 function applyCoupon(raw) {
   var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
   if (!code) { st.couponMsg = { kind: "bad", text: t("cp_empty") }; st.coupon = null; st.couponDef = null; return renderTotals(); }
