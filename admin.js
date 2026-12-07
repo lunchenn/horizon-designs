@@ -1,0 +1,321 @@
+const list = document.querySelector("#list");
+const form = document.querySelector("#edit-form");
+const message = document.querySelector("#message");
+const empty = document.querySelector("#empty");
+const emptyDetail = document.querySelector("#empty-detail");
+const search = document.querySelector("#search");
+const statusFilter = document.querySelector("#filter-status");
+const saveButton = document.querySelector("#save");
+const couponForm = document.querySelector("#coupon-form");
+const couponMessage = document.querySelector("#coupon-message");
+const couponList = document.querySelector("#coupon-list");
+const couponEmpty = document.querySelector("#coupon-empty");
+const couponSaveButton = document.querySelector("#coupon-save");
+const couponPanel = document.querySelector("#coupons-panel");
+const couponAdvanced = document.querySelector(".coupon-advanced");
+let inquiries = [];
+let coupons = [];
+let selectedNumber = "";
+
+const statusNames = {
+  new: "Neu",
+  in_progress: "In Bearbeitung",
+  waiting_customer: "Warte auf Kunde",
+  design_sent: "Entwurf gesendet",
+  completed: "Abgeschlossen",
+  cancelled: "Abgebrochen"
+};
+
+function showMessage(text, kind) {
+  message.textContent = text;
+  message.className = kind || "";
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("de-AT");
+}
+
+async function fetchAdmin(url, options) {
+  const response = await fetch(url, { ...options, credentials: "same-origin" });
+  if (response.status === 401) {
+    location.replace("/admin-login.html?next=%2Fadmin.html");
+    throw new Error("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.");
+  }
+  return response;
+}
+
+function renderList() {
+  list.replaceChildren();
+  inquiries.forEach((inquiry) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "item";
+    button.setAttribute("aria-current", String(inquiry.request_number === selectedNumber));
+    button.setAttribute("aria-label", inquiry.request_number + ", " + inquiry.name + ", " + statusNames[inquiry.status]);
+    button.addEventListener("click", () => selectInquiry(inquiry.request_number));
+
+    const main = document.createElement("div");
+    main.className = "item-main";
+    const title = document.createElement("strong");
+    title.textContent = inquiry.name || "Unbekannter Kunde";
+    const number = document.createElement("span");
+    number.textContent = inquiry.request_number;
+    main.append(title, number);
+
+    const meta = document.createElement("div");
+    meta.className = "item-meta";
+    const email = document.createElement("span");
+    email.textContent = inquiry.email;
+    const date = document.createElement("span");
+    date.textContent = formatDate(inquiry.created_at);
+    meta.append(email, date);
+
+    const badge = document.createElement("span");
+    badge.className = "status-badge";
+    badge.dataset.status = inquiry.status;
+    badge.textContent = statusNames[inquiry.status] || inquiry.status;
+
+    const total = document.createElement("span");
+    total.className = "item-total";
+    total.textContent = inquiry.total;
+
+    const open = document.createElement("span");
+    open.className = "open-label";
+    open.textContent = "Details öffnen →";
+    button.append(main, meta, total, badge, open);
+    list.append(button);
+  });
+  document.querySelector("#stat-total").textContent = String(inquiries.length);
+  document.querySelector("#stat-new").textContent = String(inquiries.filter((item) => item.status === "new").length);
+  document.querySelector("#stat-active").textContent = String(
+    inquiries.filter((item) => ["in_progress", "waiting_customer", "design_sent"].includes(item.status)).length
+  );
+  empty.textContent = search.value.trim() || statusFilter.value
+    ? "Keine Aufträge für diese Suche gefunden. Ändere den Suchbegriff oder setze den Filter zurück."
+    : "Noch keine Aufträge vorhanden. Neue Kundenanfragen erscheinen automatisch hier.";
+  empty.hidden = inquiries.length !== 0;
+}
+
+function selectInquiry(requestNumber) {
+  const inquiry = inquiries.find((item) => item.request_number === requestNumber);
+  if (!inquiry) return;
+
+  selectedNumber = requestNumber;
+  document.querySelector("#edit-title").textContent = inquiry.name + " · " + inquiry.request_number;
+  document.querySelector("#request-number").value = inquiry.request_number;
+  document.querySelector("#received-at").textContent = "Eingegangen: " + formatDate(inquiry.created_at);
+  document.querySelector("#status").value = inquiry.status;
+  document.querySelector("#name").value = inquiry.name;
+  document.querySelector("#email").value = inquiry.email;
+  document.querySelector("#total").value = inquiry.total;
+  document.querySelector("#details").value = inquiry.details;
+  document.querySelector("#admin-notes").value = inquiry.admin_notes;
+  form.hidden = false;
+  emptyDetail.hidden = true;
+  renderList();
+}
+
+async function loadInquiries() {
+  showMessage("Anfragen werden geladen …");
+  const params = new URLSearchParams();
+  if (search.value.trim()) params.set("q", search.value.trim());
+  if (statusFilter.value) params.set("status", statusFilter.value);
+
+  try {
+    const response = await fetchAdmin("/api/admin/inquiries?" + params.toString(), {
+      headers: { "Accept": "application/json" }
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Anfragen konnten nicht geladen werden.");
+    }
+    inquiries = data.inquiries;
+    renderList();
+    if (selectedNumber && inquiries.some((item) => item.request_number === selectedNumber)) {
+      selectInquiry(selectedNumber);
+    } else {
+      selectedNumber = "";
+      form.hidden = true;
+      emptyDetail.hidden = inquiries.length === 0;
+    }
+    showMessage(inquiries.length === 100 ? "Die neuesten 100 Treffer werden angezeigt." : "");
+  } catch (error) {
+    showMessage(error.message + " Prüfe die Admin-Anmeldung und die D1-Konfiguration.", "error");
+  }
+}
+
+function showCouponMessage(text, kind) {
+  couponMessage.textContent = text;
+  couponMessage.className = kind || "";
+}
+
+function resetCouponForm() {
+  couponForm.reset();
+  document.querySelector("#coupon-original-code").value = "";
+  document.querySelector("#coupon-used-count").value = "0";
+  document.querySelector("#coupon-enabled").checked = true;
+  couponAdvanced.open = false;
+  showCouponMessage("Neuen Gutschein anlegen.");
+}
+
+function editCoupon(code) {
+  const coupon = coupons.find((item) => item.code === code);
+  if (!coupon) return;
+  document.querySelector("#coupon-original-code").value = coupon.code;
+  document.querySelector("#coupon-code").value = coupon.code;
+  document.querySelector("#coupon-percent").value = coupon.discount_percent;
+  document.querySelector("#coupon-max-uses").value = coupon.max_uses == null ? "" : coupon.max_uses;
+  document.querySelector("#coupon-used-count").value = coupon.used_count;
+  document.querySelector("#coupon-enabled").checked = coupon.enabled === 1;
+  couponAdvanced.open = true;
+  showCouponMessage("Gutschein " + coupon.code + " bearbeiten.");
+  couponForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderCoupons() {
+  couponList.replaceChildren();
+  coupons.forEach((coupon) => {
+    const row = document.createElement("tr");
+    const limit = coupon.max_uses == null ? "unbegrenzt" : coupon.used_count + " / " + coupon.max_uses;
+    const values = [
+      coupon.code,
+      coupon.discount_percent + "%",
+      limit,
+      coupon.enabled === 1 ? "Aktiv" : "Inaktiv"
+    ];
+    values.forEach((value, index) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (index === 3) {
+        cell.className = "coupon-status" + (coupon.enabled === 1 ? "" : " off");
+      }
+      row.append(cell);
+    });
+
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "secondary";
+    button.textContent = "Bearbeiten";
+    button.addEventListener("click", () => editCoupon(coupon.code));
+    action.append(button);
+    row.append(action);
+    couponList.append(row);
+  });
+  couponEmpty.hidden = coupons.length !== 0;
+}
+
+async function loadCoupons() {
+  try {
+    const response = await fetchAdmin("/api/admin/coupons", {
+      headers: { "Accept": "application/json" }
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Gutscheine konnten nicht geladen werden.");
+    }
+    coupons = data.coupons;
+    renderCoupons();
+  } catch (error) {
+    showCouponMessage(error.message + " Prüfe die Admin-Anmeldung und die D1-Konfiguration.", "error");
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+
+  saveButton.disabled = true;
+  showMessage("Änderungen werden gespeichert …");
+  const payload = {
+    request_number: document.querySelector("#request-number").value,
+    status: document.querySelector("#status").value,
+    name: document.querySelector("#name").value.trim(),
+    email: document.querySelector("#email").value.trim(),
+    total: document.querySelector("#total").value.trim(),
+    details: document.querySelector("#details").value,
+    admin_notes: document.querySelector("#admin-notes").value
+  };
+
+  try {
+    const response = await fetchAdmin("/api/admin/inquiries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Änderungen konnten nicht gespeichert werden.");
+    }
+    showMessage("Änderungen gespeichert.", "ok");
+    await loadInquiries();
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+couponForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!couponForm.reportValidity()) return;
+
+  couponSaveButton.disabled = true;
+  showCouponMessage("Gutschein wird gespeichert …");
+  const payload = {
+    original_code: document.querySelector("#coupon-original-code").value,
+    code: document.querySelector("#coupon-code").value.trim().toUpperCase(),
+    discount_percent: Number(document.querySelector("#coupon-percent").value),
+    max_uses: document.querySelector("#coupon-max-uses").value,
+    used_count: Number(document.querySelector("#coupon-used-count").value),
+    enabled: document.querySelector("#coupon-enabled").checked
+  };
+
+  try {
+    const response = await fetchAdmin("/api/admin/coupons", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Gutschein konnte nicht gespeichert werden.");
+    }
+    resetCouponForm();
+    await loadCoupons();
+    if (!couponMessage.classList.contains("error")) showCouponMessage("Gutschein gespeichert.", "ok");
+  } catch (error) {
+    showCouponMessage(error.message, "error");
+  } finally {
+    couponSaveButton.disabled = false;
+  }
+});
+
+document.querySelector("#refresh").addEventListener("click", loadInquiries);
+document.querySelector("#logout").addEventListener("click", async () => {
+  try {
+    const response = await fetch("/api/admin/logout", {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      credentials: "same-origin"
+    });
+    if (!response.ok) throw new Error("Abmelden fehlgeschlagen.");
+    location.replace("/admin-login.html");
+  } catch (error) {
+    showMessage(error.message + " Bitte erneut versuchen.", "error");
+  }
+});
+document.querySelector("#coupon-new").addEventListener("click", () => {
+  resetCouponForm();
+  couponPanel.open = true;
+});
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    loadInquiries();
+  }
+});
+statusFilter.addEventListener("change", loadInquiries);
+loadInquiries();
+loadCoupons();

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Anfragenverwaltung | HORIZON DESIGNS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f5f8;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px max(20px, calc((100% - 1160px) / 2));
+      background: #111827;
+      color: white;
+    }
+    header h1 { margin: 0; font-size: 17px; letter-spacing: .02em; }
+    header a { color: #fff; font-size: 13px; font-weight: 650; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    main { max-width: 1160px; margin: 34px auto 60px; padding: 0 20px; }
+    h2 { margin: 0; font-size: 22px; letter-spacing: -.025em; }
+    .page-intro { margin: 0 0 24px; color: #5c6677; font-size: 14px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 16px; }
+    .eyebrow { margin: 0 0 6px; color: #2563eb; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .section-heading p:last-child { margin: 6px 0 0; color: #667085; font-size: 13px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat { min-width: 94px; padding: 9px 12px; border: 1px solid #e0e5ec; border-radius: 9px; background: #fff; }
+    .stat span, .stat strong { display: block; }
+    .stat span { color: #667085; font-size: 11px; }
+    .stat strong { margin-top: 3px; font-size: 17px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd2dc;
+      border-radius: 8px;
+      background: #fff;
+      color: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: 3px solid #2563eb2e; border-color: #2563eb; }
+    button { border: 0; border-radius: 8px; padding: 10px 15px; background: #2563eb; color: white; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button.secondary { border: 1px solid #d5dbe5; background: white; color: #263248; }
+    button.secondary:hover { border-color: #2563eb; color: #1d4ed8; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .toolbar input { flex: 1 1 300px; }
+    .toolbar select { flex: 0 1 200px; }
+    .panel { padding: 20px; border: 1px solid #e0e5ec; border-radius: 12px; background: white; box-shadow: 0 6px 20px #17203308; }
+    .list { display: grid; gap: 10px; }
+    .item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(190px, 1.3fr) minmax(155px, .8fr) minmax(190px, 1fr) minmax(120px, .7fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border: 1px solid #e2e7ef;
+      border-radius: 10px;
+      background: #fff;
+      color: inherit;
+      text-align: left;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+    }
+    .item:hover { border-color: #9ab8fb; box-shadow: 0 4px 14px #2563eb12; transform: translateY(-1px); }
+    .item[aria-current="true"] { border-color: #2563eb; background: #f8faff; box-shadow: inset 3px 0 #2563eb; }
+    .item-main strong, .item-main span, .item-meta span { display: block; }
+    .item-main strong { font-size: 14px; }
+    .item-main span, .item-meta span { margin-top: 4px; color: #667085; font-size: 12px; }
+    .item-total { font-size: 14px; font-weight: 800; }
+    .status-badge { justify-self: start; padding: 5px 9px; border-radius: 99px; background: #edf2f7; color: #475467; font-size: 11px; font-weight: 750; white-space: nowrap; }
+    .status-badge[data-status="new"] { background: #eff6ff; color: #1d4ed8; }
+    .status-badge[data-status="in_progress"] { background: #fff7e6; color: #9a5b00; }
+    .status-badge[data-status="waiting_customer"] { background: #f4f0ff; color: #6941c6; }
+    .status-badge[data-status="design_sent"] { background: #ecfdf3; color: #027a48; }
+    .status-badge[data-status="completed"] { background: #e8f8ee; color: #067647; }
+    .status-badge[data-status="cancelled"] { background: #fef3f2; color: #b42318; }
+    .open-label { color: #2563eb; font-size: 12px; font-weight: 750; white-space: nowrap; }
+    #empty { margin: 0; padding: 38px 20px; border: 1px dashed #cbd2dc; border-radius: 10px; color: #667085; text-align: center; }
+    #message { min-height: 22px; margin: 0 0 8px; color: #667085; font-size: 13px; }
+    #message.error, #coupon-message.error { color: #b42318; }
+    #message.ok, #coupon-message.ok { color: #15803d; }
+    #edit-form { margin-top: 16px; }
+    .edit-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+    .edit-heading p { margin: 5px 0 0; color: #667085; font-size: 13px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    label { display: grid; gap: 6px; margin-bottom: 14px; color: #344054; font-size: 12px; font-weight: 750; }
+    label.wide { grid-column: 1 / -1; }
+    textarea { min-height: 180px; resize: vertical; font: 13px/1.55 ui-monospace, Consolas, monospace; }
+    #admin-notes { min-height: 82px; font-family: inherit; }
+    .muted { color: #667085; }
+    .detail-empty { margin: 16px 0 0; padding: 18px 20px; color: #667085; }
+    details.coupons-panel { margin-top: 22px; border: 1px solid #e0e5ec; border-radius: 11px; background: #fff; }
+    details.coupons-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 17px; color: #344054; cursor: pointer; font-size: 14px; font-weight: 750; list-style: none; }
+    details.coupons-panel > summary::-webkit-details-marker { display: none; }
+    details.coupons-panel > summary::after { content: "+"; color: #2563eb; font-size: 20px; font-weight: 400; }
+    details.coupons-panel[open] > summary::after { content: "−"; }
+    .coupon-summary-note { margin-left: auto; color: #667085; font-size: 12px; font-weight: 500; }
+    .coupon-content { padding: 0 17px 17px; border-top: 1px solid #edf0f4; }
+    .coupon-admin-layout { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr); gap: 22px; padding-top: 16px; }
+    #coupon-form { display: grid; grid-template-columns: 1.2fr .8fr .9fr; gap: 0 10px; align-content: start; }
+    #coupon-form > label { margin-bottom: 10px; }
+    #coupon-original-code { display: none; }
+    .coupon-advanced { grid-column: 1 / -1; margin: 0 0 10px; }
+    .coupon-advanced > summary { color: #667085; cursor: pointer; font-size: 12px; }
+    .coupon-advanced label { margin-top: 9px; }
+    .coupon-form-actions { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+    .coupon-form-actions button { padding: 8px 12px; font-size: 12px; }
+    #coupon-message { grid-column: 1 / -1; min-height: 18px; margin: 0 0 7px; color: #667085; font-size: 12px; }
+    .coupon-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 7px; border-bottom: 1px solid #edf0f4; text-align: left; white-space: nowrap; }
+    th { color: #667085; font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+    td button { padding: 6px 9px; font-size: 11px; }
+    .coupon-status { color: #027a48; font-weight: 700; }
+    .coupon-status.off { color: #667085; }
+    #coupon-empty { margin: 10px 0; font-size: 12px; }
+    @media (max-width: 850px) {
+      .item { grid-template-columns: minmax(150px, 1fr) minmax(130px, .8fr) auto; }
+      .item-meta { display: none; }
+      .coupon-admin-layout { grid-template-columns: 1fr; gap: 14px; }
+    }
+    @media (max-width: 560px) {
+      header { align-items: flex-start; }
+      main { margin-top: 24px; padding: 0 14px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .stats { width: 100%; }
+      .stat { flex: 1; }
+      .item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 13px; }
+      .item-total { grid-column: 1; }
+      .status-badge { grid-column: 2; grid-row: 1; }
+      .open-label { display: none; }
+      .fields { grid-template-columns: 1fr; }
+      label.wide { grid-column: auto; }
+      #coupon-form { grid-template-columns: 1fr 1fr; }
+      #coupon-form > label:first-of-type { grid-column: 1 / -1; }
+      .coupon-summary-note { display: none; }
+      .edit-heading { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HORIZON DESIGNS <span style="font-weight:500;color:#cbd5e1">/ Verwaltung</span></h1>
+    <nav style="display:flex;align-items:center;gap:16px">
+      <button class="secondary" id="logout" type="button" style="padding:8px 12px;font-size:12px">Abmelden</button>
+      <a href="/">Shop öffnen ↗</a>
+    </nav>
+  </header>
+  <main>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section aria-labelledby="orders-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Übersicht</p>
+          <h2 id="orders-title">Aufträge</h2>
+          <p>Alle Kundenanfragen auf einen Blick. Wähle einen Auftrag, um Details zu bearbeiten.</p>
+        </div>
+        <div class="stats" aria-label="Anfragenstatistik">
+          <div class="stat"><span>Angezeigt</span><strong id="stat-total">0</strong></div>
+          <div class="stat"><span>Neu</span><strong id="stat-new">0</strong></div>
+          <div class="stat"><span>In Arbeit</span><strong id="stat-active">0</strong></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Anfragenummer, Name oder E-Mail suchen" aria-label="Anfragen suchen">
+        <select id="filter-status" aria-label="Nach Status filtern">
+          <option value="">Alle Status</option>
+          <option value="new">Neu</option>
+          <option value="in_progress">In Bearbeitung</option>
+          <option value="waiting_customer">Warte auf Kunde</option>
+          <option value="design_sent">Entwurf gesendet</option>
+          <option value="completed">Abgeschlossen</option>
+          <option value="cancelled">Abgebrochen</option>
+        </select>
+        <button id="refresh" type="button">Aktualisieren</button>
+      </div>
+      <section class="panel" aria-label="Auftragsliste">
+        <div id="list" class="list"></div>
+        <p id="empty" hidden></p>
+      </section>
+      <form id="edit-form" class="panel" hidden>
+        <div class="edit-heading">
+          <div>
+            <p class="eyebrow">Auftragsdetails</p>
+            <h2 id="edit-title">Anfrage bearbeiten</h2>
+            <p id="received-at"></p>
+          </div>
+          <button id="save" type="submit">Änderungen speichern</button>
+        </div>
+        <div class="fields">
+          <label>Anfragenummer<input id="request-number" readonly></label>
+          <label>Status
+            <select id="status">
+              <option value="new">Neu</option>
+              <option value="in_progress">In Bearbeitung</option>
+              <option value="waiting_customer">Warte auf Kunde</option>
+              <option value="design_sent">Entwurf gesendet</option>
+              <option value="completed">Abgeschlossen</option>
+              <option value="cancelled">Abgebrochen</option>
+            </select>
+          </label>
+          <label>Name<input id="name" maxlength="200" required></label>
+          <label>E-Mail<input id="email" type="email" maxlength="254" required></label>
+          <label>Gesamtbetrag<input id="total" maxlength="50" required></label>
+          <label class="wide">Anfragedetails<textarea id="details" maxlength="50000" required></textarea></label>
+          <label class="wide">Interne Notizen<textarea id="admin-notes" maxlength="5000" placeholder="Nur für dich sichtbar"></textarea></label>
+        </div>
+      </form>
+      <p id="empty-detail" class="panel detail-empty" hidden>Wähle einen Auftrag aus, um Details zu sehen und zu bearbeiten.</p>
+    </section>
+    <details id="coupons-panel" class="coupons-panel">
+      <summary>
+        <span>Gutscheine</span>
+        <span class="coupon-summary-note">Rabatte und Einlösungen verwalten</span>
+      </summary>
+      <div class="coupon-content">
+        <p id="coupon-message" role="status" aria-live="polite"></p>
+        <div class="coupon-admin-layout">
+          <form id="coupon-form">
+            <input id="coupon-original-code" type="hidden">
+            <label>Code<input id="coupon-code" maxlength="24" autocomplete="off" placeholder="z. B. SOMMER15" required></label>
+            <label>Rabatt %<input id="coupon-percent" type="number" min="1" max="100" step="1" placeholder="15" required></label>
+            <label>Max. Einlösungen<input id="coupon-max-uses" type="number" min="1" step="1" placeholder="Unbegrenzt"></label>
+            <details class="coupon-advanced">
+              <summary>Weitere Einstellungen</summary>
+              <label>Bereits eingelöst<input id="coupon-used-count" type="number" min="0" step="1" required></label>
+              <label><input id="coupon-enabled" type="checkbox" checked> Gutschein aktiv</label>
+            </details>
+            <div class="coupon-form-actions">
+              <button id="coupon-save" type="submit">Speichern</button>
+              <button id="coupon-new" class="secondary" type="button">Neuer Code</button>
+            </div>
+          </form>
+          <div class="coupon-table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>Rabatt</th><th>Einlösungen</th><th>Status</th><th></th></tr></thead>
+              <tbody id="coupon-list"></tbody>
+            </table>
+            <p id="coupon-empty" class="muted" hidden>Noch keine Gutscheine.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

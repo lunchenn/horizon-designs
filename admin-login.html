@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin-Anmeldung | HORIZON DESIGNS</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: #172033; background: #f3f5f8; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 20px; }
+    main { width: min(100%, 410px); padding: 28px; border: 1px solid #e0e5ec; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px #17203312; }
+    .eyebrow { margin: 0 0 8px; color: #2563eb; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -.03em; }
+    p { color: #667085; font-size: 14px; line-height: 1.5; }
+    label { display: grid; gap: 7px; margin: 20px 0 14px; font-size: 13px; font-weight: 700; }
+    input { width: 100%; padding: 12px; border: 1px solid #cbd2dc; border-radius: 8px; font: inherit; }
+    input:focus { outline: 3px solid #2563eb2e; border-color: #2563eb; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #2563eb; color: white; font: inherit; font-weight: 750; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    #error { min-height: 20px; margin: 10px 0 0; color: #b42318; font-size: 13px; }
+    .back { display: block; margin-top: 16px; color: #475467; font-size: 13px; text-align: center; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">HORIZON DESIGNS · INTERN</p>
+    <h1>Admin-Anmeldung</h1>
+    <p>Gib dein Admin-Passwort ein, um Anfragen und Gutscheine zu verwalten.</p>
+    <form id="login-form">
+      <label for="password">Admin-Passwort
+        <input id="password" type="password" autocomplete="current-password" maxlength="256" required autofocus>
+      </label>
+      <button id="submit" type="submit">Sicher anmelden</button>
+      <p id="error" role="alert" aria-live="polite"></p>
+    </form>
+    <a class="back" href="/">Zurück zum Shop</a>
+  </main>
+  <script type="module" src="/admin-login.js"></script>
+</body>
+</html>

@@ -625,6 +625,23 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   margin-bottom: 20px;
 }
 
+.config-wizard {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  background: var(--bg);
+}
+.config-progress { margin-bottom: 18px; }
+.config-progress-label { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; font-size: 13px; }
+.config-progress-label span { color: var(--muted); }
+.config-progress-track { height: 7px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.config-progress-track span { display: block; width: 25%; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
+.config-step-panel[hidden] { display: none !important; }
+.config-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.config-nav button[hidden] { display: none; }
+.config-step-panel .cfg-section-title { margin-top: 12px; }
+#add-to-cart[hidden] { display: none !important; }
+
 .cfg-section-title {
   font-size: 12px;
   font-weight: 800;
@@ -1500,6 +1517,18 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
             Design Fits On All Bikes, Brands &amp; Years!
           </div>
 
+          <div class="config-wizard">
+            <div class="config-progress">
+              <div class="config-progress-label">
+                <strong id="config-step-title" data-i18n="cfg_step_1">Schritt 1 von 4 · Dein Bike</strong>
+                <span id="config-step-hint" data-i18n="cfg_hint_1">Wähle die Farbe, Marke und das Modell. Angaben mit * sind nötig.</span>
+              </div>
+              <div class="config-progress-track" role="progressbar" aria-label="Konfigurationsfortschritt" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+                <span id="config-progress-fill"></span>
+              </div>
+            </div>
+
+            <div class="config-step-panel" data-config-step="0">
           <div class="form-group">
             <div class="form-label"><span data-i18n="lbl_color">Color:</span> <span id="cfg-color-name">Schwarz / Black</span></div>
             <div class="swatches" id="sw2" role="group" aria-label="Kit Color"></div>
@@ -1547,7 +1576,9 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
               </select>
             </div>
           </div>
+            </div>
 
+            <div class="config-step-panel" data-config-step="1" hidden>
           <div class="cfg-section-title" data-i18n="sec_changes">DESIGN CHANGES</div>
           <p class="cfg-subnote" data-i18n="sub_changes">
             Fully customizable at no extra cost. We keep designing until you are 100% satisfied with your kit. First design proof in max. 48h.
@@ -1594,7 +1625,9 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
               <button type="button" class="pill-btn" data-val="Glossy" data-i18n="fin_glossy">Glossy</button>
             </div>
           </div>
+            </div>
 
+            <div class="config-step-panel" data-config-step="2" hidden>
           <div class="cfg-section-title" data-i18n="sec_extras">EXTRA'S &amp; BIKE PHOTOS</div>
 
           <div class="form-group">
@@ -1620,8 +1653,11 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
               <div class="cfg-inline-note" data-i18n="upload_note"></div>
             </div>
           </div>
+            </div>
 
+            <div class="config-step-panel" data-config-step="3" hidden>
           <div class="cfg-section-title" data-i18n="sec_contact">KONTAKT FÜR DEN DESIGN-PROOF</div>
+          <p class="cfg-subnote" data-i18n="cfg_contact_hint">Fast geschafft! Damit wir dir den Entwurf schicken können, brauchen wir deinen Namen und deine E-Mail-Adresse.</p>
           <div class="form-stack">
             <div>
               <label class="form-label" id="lbl-name-el" for="name"><span data-i18n="lbl_name">Dein Name *</span></label>
@@ -1639,11 +1675,17 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           </div>
 
           <button class="btn accent full" id="add-to-cart" type="button">
-            <span data-i18n="btn_req_proof">Dekor zur Konfiguration hinzufügen</span> · <span id="btn-price">€250,00</span>
+            <span data-i18n="btn_req_proof">Weiter zur Anfrage</span> · <span id="btn-price">€250,00</span>
           </button>
           <div class="err-msg" id="err" role="alert"></div>
+            </div>
 
-          
+            <div class="config-nav">
+              <button type="button" class="btn outline" id="config-prev" data-i18n="cfg_prev">Zurück</button>
+              <button type="button" class="btn accent" id="config-next" data-i18n="cfg_next">Weiter</button>
+            </div>
+            <div class="err-msg" id="config-step-error" role="alert"></div>
+          </div>
 
           <div class="accordion">
             <details open>
@@ -1883,7 +1925,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
       <h2 data-i18n="priv_h2_3">3. Anfrage-Übermittlung</h2>
       <p data-i18n="priv_p_3">
-        Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über unseren Server (Cloudflare) und den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> übermittelt (ersatzweise über den Formulardienst Web3Forms) und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.
+        Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> gesendet; du erhältst außerdem eine Bestätigung mit Anfragenummer per E-Mail. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.
       </p>
 
       <h2 data-i18n="priv_h2_4">4. Hosting, Schriftarten &amp; Deine Rechte</h2>
@@ -2041,7 +2083,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
       <span id="drawer-total">€250,00</span>
     </div>
     <p style="font-size:12px; color:var(--muted); margin:0 0 14px" data-i18n="dr_note">First design proof in max. 48h · Free delivery in EU.</p>
-    <button class="btn accent full" id="send-mail-btn" type="button" data-i18n="dr_send">Anfrage direkt absenden</button>
+    <button class="btn accent full" id="send-mail-btn" type="button" data-i18n="dr_send">Konfiguration prüfen</button>
     <button class="btn outline full" id="copy-btn" type="button" style="margin-top:8px" data-i18n="dr_copy">Anfrage-Text kopieren</button>
   </div>
 </aside>
@@ -2066,9 +2108,6 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 <script type="module">
 
 var EMPFAENGER = "horizondecalsx@gmail.com";
-/* Web3Forms dient nur noch als Fallback, falls /api/inquiry (Resend) ausfällt.
-   Wenn /api/inquiry sicher läuft, kann diese Zeile samt Fallback entfernt werden. */
-var WEB3FORMS_KEY = "b1c0d4f9-3fb4-480c-863f-29967af3c2fa";
 var PRICE_SEMI = 250;
 var PRICE_FULL = 350;
 
@@ -2213,6 +2252,12 @@ var I18N = {
     perk7: 'Gratis Versand in der EU', perk8: 'Erster Entwurf in max. 48 h',
     fitment_banner: 'Passt auf alle Marken, Modelle & Baujahre – Passform garantiert.',
     lbl_color: 'Farbe:',
+    cfg_step_1: 'Schritt 1 von 4 · Dein Bike', cfg_hint_1: 'Wähle die Farbe, Marke und das Modell. Angaben mit * sind nötig.',
+    cfg_step_2: 'Schritt 2 von 4 · Design', cfg_hint_2: 'Sonderwünsche sind optional – du kannst diesen Schritt einfach überspringen.',
+    cfg_step_3: 'Schritt 3 von 4 · Extras', cfg_hint_3: 'Zusatzteile und Fotos sind optional.',
+    cfg_step_4: 'Schritt 4 von 4 · Kontakt', cfg_hint_4: 'Fast fertig! Mit deiner E-Mail-Adresse senden wir dir den Entwurf und die Bestätigung.',
+    cfg_contact_hint: 'Damit wir dir den Entwurf und die Bestätigung schicken können, brauchen wir deinen Namen und deine E-Mail-Adresse.',
+    cfg_prev: 'Zurück', cfg_next: 'Weiter',
     sec_bike: 'DEIN BIKE',
     lbl_brand: 'Marke *', opt_choose_brand: 'Marke wählen', opt_other: 'Andere',
     lbl_custom_brand: 'Name der anderen Motorradmarke *', ph_custom_brand: 'z. B. TM Racing, Rieju, SWM ...',
@@ -2238,7 +2283,7 @@ var I18N = {
     lbl_name: 'Dein Name *', ph_name: 'Dein Name', lbl_email: 'Deine E-Mail *', ph_email: 'deine@email.com',
     cap_title: 'ERSTER ENTWURF IN MAX. 48 H',
     cap_body: 'Gedruckt wird erst nach deiner ausdrücklichen Freigabe.',
-    btn_req_proof: 'In den Warenkorb',
+    btn_req_proof: 'Weiter zur Anfrage',
     err_req: 'Bitte fülle alle rot markierten Pflichtfelder (*) korrekt aus.',
     acc1_t: 'Lieferumfang & Material', acc1_b: 'Enthält Aufkleber für Lichtmaske, Kotflügel vorne & hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge in Standard-Print-Base mit Matt- oder Glossy-Finish.',
     acc2_t: 'Wie läuft die Freigabe ab?', acc2_b: 'Wir schicken dir den Entwurf per E-Mail. Du kannst beliebig oft Änderungen wünschen – gedruckt wird erst, wenn du zufrieden bist.',
@@ -2251,8 +2296,9 @@ var I18N = {
     sum_submit_btn: 'Anfrage absenden',
     sum_back_btn: '← Weiteres Dekor hinzufügen',
     sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+    sum_email_fail: 'Deine Anfrage wurde mit der Nummer {number} gespeichert, aber die Bestätigungs-E-Mail konnte nicht versendet werden. Bitte kontaktiere uns direkt.',
     cp_ph: 'Rabattcode', cp_apply: 'Einlösen', cp_remove: 'Entfernen',
-    cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.',
+    cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.', cp_state_saved: 'Deine Anfrage {number} wurde gespeichert. Der Einmal-Rabatt konnte nicht bestätigt werden. Bitte kontaktiere uns und sende die Anfrage nicht erneut.',
     cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
     cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
     nav_track: 'Sendung verfolgen', tr_h1: 'Sendung verfolgen',
@@ -2288,7 +2334,7 @@ var I18N = {
     tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
     tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
     tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
-    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden die eingegebenen Daten und gegebenenfalls ausgewählte Bike-Fotos über unseren Server (Cloudflare) und den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> übermittelt (ersatzweise über den Formulardienst Web3Forms) und ausschließlich zur Erstellung deines Design-Proofs, zur Rücksprache und gegebenenfalls zur Lieferung verwendet.',
+    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> gesendet; du erhältst außerdem eine Bestätigung mit Anfragenummer per E-Mail. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.',
     priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
     terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof, Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
     terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen ersten Entwurf in max. 48 h. Anpassungen sind bis zu deiner Freigabe inklusive.',
@@ -2315,7 +2361,7 @@ var I18N = {
     dr_done: 'Fertig',
     dr_sub: 'Gesamt',
     dr_note: 'Erster Entwurf in max. 48 h · Gratis Versand in der EU.',
-    dr_send: 'Weiter zur Zusammenfassung',
+    dr_send: 'Konfiguration prüfen',
     dr_sending: 'Wird gesendet...',
     dr_send_err: 'Senden fehlgeschlagen. Bitte versuche es später erneut oder schreib direkt an horizondecalsx@gmail.com.',
     dr_copy: 'Anfrage-Text kopieren',
@@ -2386,6 +2432,12 @@ var I18N = {
     perk7: 'Free delivery in the EU', perk8: 'First proof in max. 48h',
     fitment_banner: 'Fits all brands, models & years – fitment guaranteed.',
     lbl_color: 'Color:',
+    cfg_step_1: 'Step 1 of 4 · Your bike', cfg_hint_1: 'Choose the color, make and model. Fields marked * are required.',
+    cfg_step_2: 'Step 2 of 4 · Design', cfg_hint_2: 'Design requests are optional – you can skip this step.',
+    cfg_step_3: 'Step 3 of 4 · Extras', cfg_hint_3: 'Extra parts and photos are optional.',
+    cfg_step_4: 'Step 4 of 4 · Contact', cfg_hint_4: 'Almost done! We need your name and email to send the proof and confirmation.',
+    cfg_contact_hint: 'We need your name and email address to send you the design proof and confirmation.',
+    cfg_prev: 'Back', cfg_next: 'Continue',
     sec_bike: 'BIKE DETAILS',
     lbl_brand: 'Bike Brand *', opt_choose_brand: 'Choose Bike Brand', opt_other: 'Other',
     lbl_custom_brand: 'Name of the Other Bike Brand *', ph_custom_brand: 'e.g. TM Racing, Rieju, SWM ...',
@@ -2411,7 +2463,7 @@ var I18N = {
     lbl_name: 'Your Name *', ph_name: 'Your Name', lbl_email: 'Your Email *', ph_email: 'you@example.com',
     cap_title: 'FIRST PROOF IN MAX. 48H',
     cap_body: 'Nothing is printed until you explicitly approve it.',
-    btn_req_proof: 'Add to Cart',
+    btn_req_proof: 'Continue to inquiry',
     err_req: 'Please complete all required fields (*) marked in red.',
     acc1_t: 'What’s Included & Materials', acc1_b: 'Includes graphics for front plate, front & rear fenders, radiator shrouds, airbox, side panels and swingarm on Standard print base with Matt or Glossy finish.',
     acc2_t: 'How does approval work?', acc2_b: 'We email you the proof. You can request as many changes as you like – printing only starts once you are happy.',
@@ -2425,7 +2477,7 @@ var I18N = {
     sum_back_btn: '← Add Another Decal',
     sum_bad_mail: 'Please enter a valid email address.',
     cp_ph: 'Discount code', cp_apply: 'Apply', cp_remove: 'Remove',
-    cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.', cp_used: 'This code has already been used.', cp_state_err: 'The one-time use could not be confirmed. Please contact us before submitting the inquiry again.',
+    cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.', cp_used: 'This code has already been used.', cp_state_err: 'The one-time use could not be confirmed. Please contact us before submitting the inquiry again.', cp_state_saved: 'Your inquiry {number} was saved. The one-time discount could not be confirmed. Please contact us and do not submit the inquiry again.',
     cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.', cp_err: 'The code could not be checked right now. Please try again later.',
     cp_sub: 'Subtotal', cp_disc: 'Discount',
     nav_track: 'Track Shipment', tr_h1: 'Track Shipment',
@@ -2461,7 +2513,7 @@ var I18N = {
     tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
     tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
     tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
-    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details and any selected bike photos are sent via our server (Cloudflare) and the email service Resend to <code>horizondecalsx@gmail.com</code> (with the form service Web3Forms as a fallback) solely to prepare your design proof, follow up, and deliver if applicable.',
+    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are stored in a Cloudflare D1 database to process and follow up on it. The inquiry and any selected bike photos are sent via Resend to <code>horizondecalsx@gmail.com</code>; you also receive an email confirmation with an inquiry number. Bike photos are sent by email and are not stored in the database.',
     priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
     terms_h1: 'Terms & Notes', terms_p: 'Details on design proof, cart storage, EU shipping and custom fabrication.',
     terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Your decals are saved in the cart so you can review, edit or remove them before submitting. After your inquiry you receive your first proof in max. 48h. Revisions are included until approval.',
@@ -2488,9 +2540,10 @@ var I18N = {
     dr_done: 'Done',
     dr_sub: 'Total',
     dr_note: 'First proof in max. 48h · Free delivery in the EU.',
-    dr_send: 'Continue to Summary',
+    dr_send: 'Review configuration',
     dr_sending: 'Sending...',
     dr_send_err: 'Sending failed. Please try again later or email horizondecalsx@gmail.com directly.',
+    sum_email_fail: 'Your inquiry was saved as {number}, but the confirmation email could not be sent. Please contact us directly.',
     dr_copy: 'Copy Inquiry Text',
     dr_copied: 'Copied',
     dr_attach_hint: 'Note: Custom logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
@@ -2556,6 +2609,7 @@ var st = {
   lang: (savedLang === "en" || savedLang === "de") ? savedLang : "de",
   route: "home",
   mode: "semi",
+  configStep: 0,
   c: 0,
   d: 0,
   sort: "featured",
@@ -2569,7 +2623,7 @@ var st = {
   cookieConsent: loadCookieConsent(),
   lastText: "",
   lastSubject: "",
-  lastPayload: null,
+  lastEmail: "",
   lastSummaryHtml: "",
   lastCustomerName: "",
   fileObjs: [],
@@ -2597,6 +2651,7 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n]").forEach(function(el) { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el) { el.placeholder = t(el.dataset.i18nPh); });
   if (!st.files.length) $("file-status").textContent = t("no_file");
+  setConfigStep(st.configStep, false);
 }
 
 document.querySelectorAll(".lang-btn").forEach(function(btn) {
@@ -3029,7 +3084,7 @@ function createProductCard(d) {
     '</div>' +
     '<h3 class="product-title">' + d.n + '</h3>' +
     '<div class="product-meta"><span>' + (t("card_sub") + ': ' + C[st.c].n) + '</span><span class="product-price">' + fmtEur(d.price || PRICE_SEMI) + '</span></div>';
-  card.onclick = function() { st.d = d.id; st.mode = "semi"; st.imgIdx = 0; render(); go("product"); };
+  card.onclick = function() { st.d = d.id; st.mode = "semi"; st.imgIdx = 0; setConfigStep(0, false); render(); go("product"); };
   return card;
 }
 
@@ -3136,7 +3191,9 @@ function applyCoupon(raw) {
     .then(function(d) {
       if (!d || !d.ok) {
         st.coupon = null; st.couponDef = null;
-        var errorKey = d && d.reason === "expired" ? "cp_expired" : d && d.reason === "used" ? "cp_used" : "cp_bad";
+        var errorKey = d && d.reason === "expired" ? "cp_expired" :
+          d && d.reason === "used" ? "cp_used" :
+          d && d.reason === "config" ? "cp_err" : "cp_bad";
         st.couponMsg = { kind: "bad", text: t(errorKey) };
         return;
       }
@@ -3160,9 +3217,55 @@ function applyCoupon(raw) {
 
 function setMode(mode) {
   st.mode = mode;
+  setConfigStep(0, false);
   document.querySelectorAll(".mode-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.mode === mode); });
   render();
 }
+
+function setConfigStep(step, scroll) {
+  st.configStep = Math.max(0, Math.min(3, step));
+  document.querySelectorAll("[data-config-step]").forEach(function(panel) {
+    panel.hidden = Number(panel.dataset.configStep) !== st.configStep;
+  });
+  var number = st.configStep + 1;
+  $("config-step-title").textContent = t("cfg_step_" + number);
+  $("config-step-hint").textContent = t("cfg_hint_" + number);
+  $("config-progress-fill").style.width = (number * 25) + "%";
+  document.querySelector(".config-progress-track").setAttribute("aria-valuenow", String(number));
+  $("config-prev").hidden = st.configStep === 0;
+  $("config-next").hidden = st.configStep === 3;
+  $("add-to-cart").hidden = st.configStep !== 3;
+  $("config-step-error").textContent = "";
+  if (scroll) $("config-step-title").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function validateConfigStep() {
+  if (st.configStep !== 0) return true;
+  var brandSelected = $("marke").value;
+  var okBrand = !!brandSelected;
+  var okCustomBrand = brandSelected !== "Other" || !!v("custom-brand");
+  var okModel = !!v("modell");
+  var okColor = !C[st.c].multi || validMultiHexes().length > 0;
+  markField("marke", "lbl-marke-el", okBrand);
+  markField("custom-brand", "lbl-custom-brand-el", okCustomBrand);
+  markField("modell", "lbl-modell-el", okModel);
+
+  if (okBrand && okCustomBrand && okModel && okColor) return true;
+  $("config-step-error").textContent = !okColor && okBrand && okCustomBrand && okModel
+    ? t("multi_err")
+    : t("err_req");
+  var firstBad = document.querySelector(".field-invalid") || (!okColor ? $("multi-box") : null);
+  if (firstBad) {
+    firstBad.focus();
+    firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  return false;
+}
+
+$("config-prev").onclick = function() { setConfigStep(st.configStep - 1, true); };
+$("config-next").onclick = function() {
+  if (validateConfigStep()) setConfigStep(st.configStep + 1, true);
+};
 
 document.querySelectorAll(".mode-btn").forEach(function(btn) { btn.onclick = function() { setMode(btn.dataset.mode); }; });
 $("start-full-custom-btn").onclick = function() { setMode("full"); go("product"); };
@@ -3291,14 +3394,14 @@ $("open-cart").onclick = openDrawer;
 $("close-cart").onclick = closeDrawer;
 $("backdrop").onclick = closeDrawer;
 
-function openThankYou(userName, summaryText) {
+function openThankYou(userName, summaryText, requestNumber) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
     $("ty-headline").textContent = "THANK YOU FOR YOUR TRUST, WE WON'T LET YOU DOWN, " + labelName + "!";
-    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.");
+    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h. Your inquiry number is " + requestNumber + "." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.");
   } else {
     $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
-    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.");
+    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Deine Anfragenummer lautet " + requestNumber + "." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.");
   }
   $("ty-summary").innerHTML = summaryText;
   $("ty-backdrop").classList.add("open");
@@ -3370,17 +3473,7 @@ function buildInquiryFromItems(items, customerEmail) {
   st.lastSubject = "HORIZON DESIGNS Inquiry (" + items.length + " Kit" + (items.length > 1 ? "s" : "") + "): " + nameVal;
   st.lastText = lines.join("\n");
 
-  st.lastPayload = {
-    access_key: WEB3FORMS_KEY,
-    subject: st.lastSubject,
-    from_name: nameVal,
-    email: emailVal,
-    replyto: emailVal,
-    kit_count: String(items.length),
-    total: totalStr,
-    discount_code: discNum > 0 ? st.coupon : "",
-    message: st.lastText
-  };
+  st.lastEmail = emailVal;
 
   st.lastSummaryHtml =
     "<strong>" + items.length + " " + (items.length === 1 ? "Dekor" : "Dekore") + "</strong> · " + totalStr + "<br>" +
@@ -3548,7 +3641,7 @@ function renderDrawer() {
     $("drawer-body").innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:40px">' + t("dr_empty") + '</p>';
     $("drawer-foot").style.display = "none";
     renderTotals();
-    st.lastPayload = null;
+    st.lastEmail = "";
     st.lastText = "";
     return;
   }
@@ -3617,13 +3710,16 @@ function postInquiry(att) {
       body: JSON.stringify({
         subject: st.lastSubject,
         name: st.lastCustomerName,
-        email: st.lastPayload.email,
-        total: st.lastPayload.total,
-        discount_code: st.lastPayload.discount_code,
+        email: st.lastEmail,
+        total: fmtEur(calcCartTotal()),
+        discount_code: calcDiscount() > 0 ? st.coupon : "",
         text: st.lastText,
+        language: st.lang,
         photos: photos
       })
-    }).then(function(res) { return res.json(); });
+    }).then(function(res) {
+      return res.json().catch(function() { throw new Error("Inquiry request failed"); });
+    });
   });
 }
 
@@ -3653,44 +3749,11 @@ function sendSummaryEmail(e) {
   btn.textContent = t("dr_sending");
 
   var att = collectAttachments();
-  function post(withFiles) {
-    var opts;
-    if (withFiles && att.files.length) {
-      var fd = new FormData();
-      Object.keys(st.lastPayload).forEach(function(k) { fd.append(k, st.lastPayload[k]); });
-      att.files.forEach(function(f) { fd.append("attachment", f, f.name); });
-      opts = { method: "POST", body: fd };
-    } else {
-      opts = {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(st.lastPayload)
-      };
-    }
-    return fetch("https://api.web3forms.com/submit", opts).then(function(res) { return res.json(); });
-  }
-
   postInquiry(att)
-    .catch(function() { return { success: false }; })
     .then(function(d) {
-      if (d && (d.reason === "coupon_used" || d.reason === "coupon_state")) return d;
-      if (d && d.success) return d;
-      if (st.coupon === "ONETIMEUSE") return { success: false, reason: "coupon_state" };
-      return post(true);
-    })
-    .catch(function() { return { success: false }; })
-    .then(function(data) {
-      if (data && (data.reason === "coupon_used" || data.reason === "coupon_state")) {
-        return { data: data, attached: false };
-      }
-      if (data && data.success) return { data: data, attached: att.files.length > 0 };
-      if (!att.files.length) return { data: data, attached: false };
-      return post(false).then(function(d) { return { data: d, attached: false }; });
-    })
-    .then(function(r) {
       btn.disabled = false;
       btn.textContent = origText;
-      if (r.data && r.data.reason === "coupon_used") {
+      if (d && d.reason === "coupon_used") {
         st.coupon = null;
         st.couponDef = null;
         st.couponMsg = { kind: "bad", text: t("cp_used") };
@@ -3698,24 +3761,39 @@ function sendSummaryEmail(e) {
         renderSummaryPage();
         return;
       }
-      if (r.data && r.data.reason === "coupon_state") {
-        errEl.textContent = t("cp_state_err");
+      if (d && d.reason === "coupon_invalid") {
+        st.coupon = null;
+        st.couponDef = null;
+        st.couponMsg = { kind: "bad", text: t("cp_bad") };
+        renderDrawer();
+        renderSummaryPage();
         return;
       }
-      if (!r.data || !r.data.success) {
-        throw new Error((r.data && r.data.message) || "Send failed");
+      if (d && d.reason === "coupon_state") {
+        errEl.textContent = d.request_number
+          ? t("cp_state_saved").replace("{number}", d.request_number)
+          : t("cp_state_err");
+        return;
       }
-      completeInquiry(r);
+      if (!d || !d.success) {
+        if (d && d.reason === "email_failed" && d.request_number) {
+          errEl.textContent = t("sum_email_fail").replace("{number}", d.request_number);
+          return;
+        }
+        throw new Error((d && d.message) || "Send failed");
+      }
+      completeInquiry({ data: d, attached: att.files.length > 0 });
     })
-    .catch(function() {
+    .catch(function(error) {
       btn.disabled = false;
       btn.textContent = origText;
+      console.error("Inquiry submission failed", error);
       errEl.textContent = t("dr_send_err");
     });
 
   function completeInquiry(r) {
     st.photosHint = att.missing || (att.files.length > 0 && !r.attached);
-    openThankYou(st.lastCustomerName, st.lastSummaryHtml);
+    openThankYou(st.lastCustomerName, st.lastSummaryHtml, r.data.request_number);
     st.items = [];
     st.fileStore = {};
     st.editingId = null;
@@ -3812,13 +3890,12 @@ $("add-to-cart").onclick = function() {
   }
 
   renderDrawer();
-  renderSummaryPage();
-  openDrawer();
+  openSummaryPage();
 };
 
 $("send-mail-btn").onclick = function() { openSummaryPage(); };
 $("summary-email-form").onsubmit = sendSummaryEmail;
-$("summary-back-btn").onclick = function() { go("product"); };
+$("summary-back-btn").onclick = function() { setConfigStep(0, false); go("product"); };
 
 $("summary-email-input").addEventListener("input", function() {
   this.classList.remove("field-invalid");
