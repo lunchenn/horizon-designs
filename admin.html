@@ -75,7 +75,12 @@
       transition: border-color .15s, box-shadow .15s, transform .15s;
     }
     .item:hover { border-color: #9ab8fb; box-shadow: 0 4px 14px #2563eb12; transform: translateY(-1px); }
-    .item[aria-current="true"] { border-color: #2563eb; background: #f8faff; box-shadow: inset 3px 0 #2563eb; }
+    .item[aria-current="true"] { border-color: #1d4ed8; background: #244fce; color: #fff; box-shadow: inset 3px 0 #153da8, 0 4px 14px #1d4ed833; }
+    .item[aria-current="true"] .item-main span,
+    .item[aria-current="true"] .item-meta span { color: #dce7ff; }
+    .item[aria-current="true"] .item-total,
+    .item[aria-current="true"] .open-label { color: #fff; }
+    .item[aria-current="true"] .status-badge { background: #fff; color: #1d4ed8; }
     .item-main strong, .item-main span, .item-meta span { display: block; }
     .item-main strong { font-size: 14px; }
     .item-main span, .item-meta span { margin-top: 4px; color: #667085; font-size: 12px; }
@@ -99,7 +104,8 @@
     label { display: grid; gap: 6px; margin-bottom: 14px; color: #344054; font-size: 12px; font-weight: 750; }
     label.wide { grid-column: 1 / -1; }
     textarea { min-height: 180px; resize: vertical; font: 13px/1.55 ui-monospace, Consolas, monospace; }
-    #admin-notes { min-height: 82px; font-family: inherit; }
+    #admin-notes, #customer-notes { min-height: 82px; font-family: inherit; }
+    .field-hint { margin: -8px 0 14px; color: #667085; font-size: 12px; font-weight: 400; }
     .muted { color: #667085; }
     .detail-empty { margin: 16px 0 0; padding: 18px 20px; color: #667085; }
     details.coupons-panel { margin-top: 22px; border: 1px solid #e0e5ec; border-radius: 11px; background: #fff; }
@@ -220,6 +226,8 @@
           <label>Gesamtbetrag<input id="total" maxlength="50" required></label>
           <label class="wide">Anfragedetails<textarea id="details" maxlength="50000" required></textarea></label>
           <label class="wide">Interne Notizen<textarea id="admin-notes" maxlength="5000" placeholder="Nur für dich sichtbar"></textarea></label>
+          <label class="wide">Notiz für den Kunden<textarea id="customer-notes" maxlength="5000" placeholder="Wird dem Kunden im Auftragsfortschritt angezeigt"></textarea></label>
+          <p class="field-hint wide">Änderungen an Status oder Kundennotiz lösen eine E-Mail an den Kunden aus. Interne Notizen bleiben privat.</p>
         </div>
       </form>
       <p id="empty-detail" class="panel detail-empty" hidden>Wähle einen Auftrag aus, um Details zu sehen und zu bearbeiten.</p>

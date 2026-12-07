@@ -112,6 +112,7 @@ function selectInquiry(requestNumber) {
   document.querySelector("#total").value = inquiry.total;
   document.querySelector("#details").value = inquiry.details;
   document.querySelector("#admin-notes").value = inquiry.admin_notes;
+  document.querySelector("#customer-notes").value = inquiry.customer_notes || "";
   form.hidden = false;
   emptyDetail.hidden = true;
   renderList();
@@ -141,8 +142,10 @@ async function loadInquiries() {
       emptyDetail.hidden = inquiries.length === 0;
     }
     showMessage(inquiries.length === 100 ? "Die neuesten 100 Treffer werden angezeigt." : "");
+    return true;
   } catch (error) {
     showMessage(error.message + " Prüfe die Admin-Anmeldung und die D1-Konfiguration.", "error");
+    return false;
   }
 }
 
@@ -236,7 +239,8 @@ form.addEventListener("submit", async (event) => {
     email: document.querySelector("#email").value.trim(),
     total: document.querySelector("#total").value.trim(),
     details: document.querySelector("#details").value,
-    admin_notes: document.querySelector("#admin-notes").value
+    admin_notes: document.querySelector("#admin-notes").value,
+    customer_notes: document.querySelector("#customer-notes").value
   };
 
   try {
@@ -249,8 +253,15 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok || !data.success) {
       throw new Error(data.message || "Änderungen konnten nicht gespeichert werden.");
     }
-    showMessage("Änderungen gespeichert.", "ok");
-    await loadInquiries();
+    const refreshed = await loadInquiries();
+    if (!refreshed) return;
+    if (data.customer_notified === true) {
+      showMessage("Änderungen gespeichert und Kunde per E-Mail benachrichtigt.", "ok");
+    } else if (data.customer_notified === false) {
+      showMessage("Änderungen gespeichert, aber die Kunden-E-Mail wurde nicht versendet. Bitte prüfe die Brevo-Konfiguration.", "error");
+    } else {
+      showMessage("Änderungen gespeichert.", "ok");
+    }
   } catch (error) {
     showMessage(error.message, "error");
   } finally {

@@ -828,14 +828,29 @@ textarea { min-height: 72px; resize: vertical; }
 .summary-sub-row { display: flex; justify-content: space-between; padding-top: 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
 .summary-sub-row.discount { color: #15803d; }
 .drawer-disc { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; color: #15803d; margin-bottom: 6px; }
-.track-card { max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-.track-row { display: flex; gap: 8px; }
-.track-row input { flex: 1; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-weight: 700; letter-spacing: .04em; background: var(--surface); color: var(--ink); }
+.track-card { max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+.track-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.track-row label { display: grid; gap: 6px; color: var(--ink); font-size: 13px; font-weight: 700; }
+.track-row input { width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--surface); color: var(--ink); }
 .track-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.track-row button { grid-column: 1 / -1; justify-self: start; }
 .track-result { margin-top: 18px; font-size: 14.5px; }
-.track-result .track-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.track-result:empty { display: none; }
+.order-status-card { padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.order-status-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.order-status-heading h2 { margin: 0; font-size: 18px; }
+.order-status-badge { padding: 6px 11px; border-radius: 99px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 750; }
+.order-status-badge[data-status="in_progress"] { background: #fff7e6; color: #9a5b00; }
+.order-status-badge[data-status="waiting_customer"] { background: #f4f0ff; color: #6941c6; }
+.order-status-badge[data-status="design_sent"] { background: #ecfdf3; color: #027a48; }
+.order-status-badge[data-status="completed"] { background: #e8f8ee; color: #067647; }
+.order-status-badge[data-status="cancelled"] { background: #fef3f2; color: #b42318; }
+.order-status-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0; color: var(--muted); font-size: 13px; }
+.order-status-card h3 { margin: 18px 0 7px; font-size: 14px; }
+.order-details, .order-customer-note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.order-customer-note { padding: 12px; border-left: 3px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .track-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-@media (max-width: 560px) { .track-row, .coupon-row { flex-direction: column; } }
+@media (max-width: 560px) { .track-row { grid-template-columns: 1fr; } .track-row button { grid-column: auto; width: 100%; } .track-card { padding: 18px; } }
 .inline-edit-panel {
   margin-top: 12px;
   padding: 14px;
@@ -1355,7 +1370,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <a href="#product" data-route="product" data-i18n="nav_cfg">Konfigurator</a>
     <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a>
     <a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a>
-    <a href="#track" data-route="track" data-i18n="nav_track">Sendung verfolgen</a>
+    <a href="#track" data-route="track" data-i18n="nav_track">Auftragsfortschritt</a>
     <a href="#impressum" data-route="impressum" data-i18n="nav_legal">Impressum &amp; Rechtliches</a>
   </div>
 </header>
@@ -1761,19 +1776,20 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
   <div class="view" id="view-track">
     <div class="collection-header">
       <div class="w">
-        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_track">Sendung verfolgen</span></div>
-        <h1 class="disp" data-i18n="tr_h1">Sendung verfolgen</h1>
-        <p data-i18n="tr_p">Gib deine Sendungsnummer ein – wir leiten dich direkt zum richtigen Paketdienst weiter.</p>
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_track">Auftragsfortschritt</span></div>
+        <h1 class="disp" data-i18n="tr_h1">Auftragsfortschritt</h1>
+        <p data-i18n="tr_p">Gib deine Auftragsnummer und die bei der Bestellung verwendete E-Mail-Adresse ein.</p>
       </div>
     </div>
     <div class="w" style="padding-bottom:72px">
       <div class="track-card">
         <form class="track-row" id="track-form" novalidate>
-          <input type="text" id="track-input" autocomplete="off" spellcheck="false" maxlength="40" data-i18n-ph="tr_ph" placeholder="Sendungsnummer">
-          <button type="submit" class="btn accent" data-i18n="tr_btn">Verfolgen</button>
+          <label><span data-i18n="tr_order_label">Auftragsnummer</span><input type="text" id="track-order-number" autocomplete="off" spellcheck="false" maxlength="15" required data-i18n-ph="tr_order_ph" placeholder="HD-0123456789AB"></label>
+          <label><span data-i18n="tr_email_label">E-Mail-Adresse</span><input type="email" id="track-email" autocomplete="email" maxlength="254" required data-i18n-ph="tr_email_ph" placeholder="deine@email.com"></label>
+          <button type="submit" class="btn accent" id="track-submit" data-i18n="tr_btn">Auftrag anzeigen</button>
         </form>
         <div class="track-result" id="track-result" role="status"></div>
-        <p class="track-note" data-i18n="tr_note">Die Sendungsnummer bekommst du per E-Mail, sobald dein Kit versendet wurde.</p>
+        <p class="track-note" data-i18n="tr_note">Deine Auftragsnummer steht in der Bestätigungs-E-Mail. Zum Schutz deiner Daten benötigst du zusätzlich deine Bestell-E-Mail-Adresse.</p>
       </div>
     </div>
   </div>
@@ -1925,7 +1941,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
       <h2 data-i18n="priv_h2_3">3. Anfrage-Übermittlung</h2>
       <p data-i18n="priv_p_3">
-        Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> gesendet; du erhältst außerdem eine Bestätigung mit Anfragenummer per E-Mail. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.
+        Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über Resend an <code>horizondecalsx@gmail.com</code> gesendet. Du erhältst eine Bestätigung mit Anfragenummer sowie E-Mail-Benachrichtigungen zu Statusänderungen. Mit Anfragenummer und Bestell-E-Mail-Adresse kannst du den Auftragsfortschritt einschließlich Bestelldetails und ausdrücklich für Kunden verfasster Notizen abrufen. Interne Admin-Notizen bleiben privat. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.
       </p>
 
       <h2 data-i18n="priv_h2_4">4. Hosting, Schriftarten &amp; Deine Rechte</h2>
@@ -1981,7 +1997,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€350,00)</a></li>
           <li><a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a></li>
           <li><a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a></li>
-          <li><a href="#track" data-route="track" data-i18n="nav_track">Sendung verfolgen</a></li>
+          <li><a href="#track" data-route="track" data-i18n="nav_track">Auftragsfortschritt</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -2115,15 +2131,6 @@ var PRICE_FULL = 350;
    Die Codes liegen NICHT mehr im Quelltext, sondern in Cloudflare KV.
    Geprüft wird serverseitig über /api/coupon (functions/api/coupon.js).
    Der Server liefert nur die Regeln des eingegebenen, gültigen Codes zurück. */
-
-/* ---- SENDUNGSVERFOLGUNG ---- */
-var CARRIERS = [
-  { id: "post", name: "Österreichische Post", re: /^[A-Z]{2}\d{9}AT$/i, url: "https://www.post.at/sv/sendungssuche?snr=" },
-  { id: "dhl",  name: "DHL",  re: /^(JJD\d{18,}|\d{10,12}|\d{20})$/i, url: "https://www.dhl.de/de/privatkunden/pakete-empfangen/verfolgen.html?piececode=" },
-  { id: "dpd",  name: "DPD",  re: /^\d{14}$|^0\d{13}$/, url: "https://tracking.dpd.de/status/de_DE/parcel/" },
-  { id: "gls",  name: "GLS",  re: /^\d{11,12}$/, url: "https://gls-group.com/AT/de/paketverfolgung?match=" },
-  { id: "ups",  name: "UPS",  re: /^1Z[0-9A-Z]{16}$/i, url: "https://www.ups.com/track?tracksum=" }
-];
 
 var STORAGE_KEYS = {
   cart: "horizon_designs_cart_v1",
@@ -2302,12 +2309,21 @@ var I18N = {
     cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.', cp_state_saved: 'Deine Anfrage {number} wurde gespeichert. Der Einmal-Rabatt konnte nicht bestätigt werden. Bitte kontaktiere uns und sende die Anfrage nicht erneut.',
     cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
     cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
-    nav_track: 'Sendung verfolgen', tr_h1: 'Sendung verfolgen',
-    tr_p: 'Gib deine Sendungsnummer ein – wir leiten dich direkt zum richtigen Paketdienst weiter.',
-    tr_ph: 'Sendungsnummer', tr_btn: 'Verfolgen', tr_empty: 'Bitte gib eine Sendungsnummer ein.',
-    tr_redirect: 'Erkannt: {carrier}. Du wirst weitergeleitet …', tr_open: 'Bei {carrier} öffnen',
-    tr_pick: 'Paketdienst nicht eindeutig erkannt – bitte wähle deinen Paketdienst:',
-    tr_note: 'Die Sendungsnummer bekommst du per E-Mail, sobald dein Kit versendet wurde.',
+    nav_track: 'Auftragsfortschritt', tr_h1: 'Auftragsfortschritt',
+    tr_p: 'Gib deine Auftragsnummer und die bei der Bestellung verwendete E-Mail-Adresse ein.',
+    tr_order_label: 'Auftragsnummer', tr_order_ph: 'HD-0123456789AB',
+    tr_email_label: 'E-Mail-Adresse', tr_email_ph: 'deine@email.com',
+    tr_btn: 'Auftrag anzeigen', tr_empty: 'Bitte gib Auftragsnummer und E-Mail-Adresse ein.',
+    tr_invalid: 'Bitte prüfe deine Auftragsnummer und E-Mail-Adresse.',
+    tr_not_found: 'Kein Auftrag mit diesen Angaben gefunden. Bitte prüfe die Auftragsnummer und die bei der Bestellung verwendete E-Mail-Adresse.',
+    tr_error: 'Der Auftragsfortschritt konnte gerade nicht geladen werden. Bitte versuche es später erneut.',
+    tr_loading: 'Auftragsfortschritt wird geladen …', tr_status: 'Status', tr_total: 'Gesamt',
+    tr_received: 'Eingegangen', tr_updated: 'Zuletzt aktualisiert', tr_details: 'Deine Bestellung',
+    tr_customer_note: 'Nachricht von HORIZON DESIGNS',
+    tr_status_new: 'Neu', tr_status_in_progress: 'In Bearbeitung',
+    tr_status_waiting_customer: 'Warte auf dich', tr_status_design_sent: 'Entwurf gesendet',
+    tr_status_completed: 'Abgeschlossen', tr_status_cancelled: 'Abgebrochen',
+    tr_note: 'Deine Auftragsnummer steht in der Bestätigungs-E-Mail. Zum Schutz deiner Daten benötigst du zusätzlich deine Bestell-E-Mail-Adresse.',
     steps_h1: 'In 4 Schritten zum fertigen Bike', steps_p: 'Erst den Entwurf prüfen, dann die Freigabe erteilen.',
     s1_n: 'SCHRITT 01', s1_t: 'Semi oder Full Custom wählen', s1_b: 'Semi Custom (€250,00) oder Full Custom (€350,00), Finish, Nummer und Bikedaten festlegen.',
     s2_n: 'SCHRITT 02', s2_t: 'Erster Entwurf in max. 48 h', s2_b: 'Du erhältst den Entwurf per E-Mail und stimmst Änderungen bis zur Freigabe ab.',
@@ -2335,7 +2351,7 @@ var I18N = {
     tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
     tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
     tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
-    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über den E-Mail-Dienst Resend an <code>horizondecalsx@gmail.com</code> gesendet; du erhältst außerdem eine Bestätigung mit Anfragenummer per E-Mail. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.',
+    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Die Anfrage und gegebenenfalls ausgewählte Bike-Fotos werden über Resend an <code>horizondecalsx@gmail.com</code> gesendet. Du erhältst eine Bestätigung mit Anfragenummer sowie E-Mail-Benachrichtigungen zu Statusänderungen. Mit Anfragenummer und Bestell-E-Mail-Adresse kannst du den Auftragsfortschritt einschließlich Bestelldetails und ausdrücklich für Kunden verfasster Notizen abrufen. Interne Admin-Notizen bleiben privat. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.',
     priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
     terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof, Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
     terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen ersten Entwurf in max. 48 h. Anpassungen sind bis zu deiner Freigabe inklusive.',
@@ -2481,12 +2497,21 @@ var I18N = {
     cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.', cp_used: 'This code has already been used.', cp_state_err: 'The one-time use could not be confirmed. Please contact us before submitting the inquiry again.', cp_state_saved: 'Your inquiry {number} was saved. The one-time discount could not be confirmed. Please contact us and do not submit the inquiry again.',
     cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.', cp_err: 'The code could not be checked right now. Please try again later.',
     cp_sub: 'Subtotal', cp_disc: 'Discount',
-    nav_track: 'Track Shipment', tr_h1: 'Track Shipment',
-    tr_p: 'Enter your tracking number and we will take you straight to the right carrier.',
-    tr_ph: 'Tracking number', tr_btn: 'Track', tr_empty: 'Please enter a tracking number.',
-    tr_redirect: 'Detected: {carrier}. Redirecting …', tr_open: 'Open at {carrier}',
-    tr_pick: 'Carrier not clearly detected – please choose your carrier:',
-    tr_note: 'You will receive your tracking number by email as soon as your kit has shipped.',
+    nav_track: 'Order progress', tr_h1: 'Order progress',
+    tr_p: 'Enter your order number and the email address used when placing the order.',
+    tr_order_label: 'Order number', tr_order_ph: 'HD-0123456789AB',
+    tr_email_label: 'Email address', tr_email_ph: 'you@example.com',
+    tr_btn: 'View order', tr_empty: 'Please enter your order number and email address.',
+    tr_invalid: 'Please check your order number and email address.',
+    tr_not_found: 'No order was found with those details. Check the order number and the email address used at checkout.',
+    tr_error: 'Order progress could not be loaded. Please try again later.',
+    tr_loading: 'Loading order progress …', tr_status: 'Status', tr_total: 'Total',
+    tr_received: 'Received', tr_updated: 'Last updated', tr_details: 'Your order',
+    tr_customer_note: 'Message from HORIZON DESIGNS',
+    tr_status_new: 'New', tr_status_in_progress: 'In progress',
+    tr_status_waiting_customer: 'Waiting for you', tr_status_design_sent: 'Design sent',
+    tr_status_completed: 'Completed', tr_status_cancelled: 'Cancelled',
+    tr_note: 'Your order number is in the confirmation email. For privacy, you also need the email address used at checkout.',
     steps_h1: '4 Steps To Your Bike', steps_p: 'Review your proof first, approve it afterwards.',
     s1_n: 'STEP 01', s1_t: 'Choose Semi or Full Custom', s1_b: 'Semi Custom (€250.00) or Full Custom (€350.00), finish, number and bike specs.',
     s2_n: 'STEP 02', s2_t: 'First proof in max. 48h', s2_b: 'Receive the proof by email and agree on changes until approval.',
@@ -2514,7 +2539,7 @@ var I18N = {
     tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
     tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
     tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
-    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are stored in a Cloudflare D1 database to process and follow up on it. The inquiry and any selected bike photos are sent via Resend to <code>horizondecalsx@gmail.com</code>; you also receive an email confirmation with an inquiry number. Bike photos are sent by email and are not stored in the database.',
+    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are stored in a Cloudflare D1 database so we can process and follow up on it. The inquiry and any selected bike photos are sent via Resend to <code>horizondecalsx@gmail.com</code>. You receive a confirmation with an inquiry number and email notifications about status changes. You can look up order progress, order details, and notes explicitly written for customers using the inquiry number and checkout email address. Internal admin notes remain private. Bike photos are sent by email and are not stored in the database.',
     priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
     terms_h1: 'Terms & Notes', terms_p: 'Details on design proof, cart storage, EU shipping and custom fabrication.',
     terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Your decals are saved in the cart so you can review, edit or remove them before submitting. After your inquiry you receive your first proof in max. 48h. Revisions are included until approval.',
@@ -2876,37 +2901,101 @@ function go(route, scrollTop) {
   if (location.hash !== "#" + fullRoute) history.pushState(null, "", "#" + fullRoute);
   if (scrollTop !== false) window.scrollTo({ top: 0, behavior: "smooth" });
   if (route === "track" && query) {
-    var nr = new URLSearchParams(query).get("nr");
-    if (nr) { $("track-input").value = nr; runTracking(nr, true); }
-  }
-}
-
-function detectCarriers(nr) {
-  var n = String(nr).replace(/[\s-]+/g, "");
-  return CARRIERS.filter(function(c) { return c.re.test(n); });
-}
-
-function runTracking(raw, autoRedirect) {
-  var nr = String(raw || "").replace(/[\s-]+/g, "").trim();
-  var out = $("track-result");
-  if (!nr) { out.innerHTML = '<span style="color:var(--err);font-weight:700">' + esc(t("tr_empty")) + '</span>'; return; }
-  var hits = detectCarriers(nr);
-  function link(c, primary) {
-    return '<a class="btn ' + (primary ? "accent" : "outline") + ' sm" target="_blank" rel="noopener" href="' + c.url + encodeURIComponent(nr) + '">' + esc(t("tr_open").replace("{carrier}", c.name)) + '</a>';
-  }
-  if (hits.length === 1) {
-    out.innerHTML = '<strong>' + esc(t("tr_redirect").replace("{carrier}", hits[0].name)) + '</strong><div class="track-opts">' + link(hits[0], true) + '</div>';
-    setTimeout(function() { window.location.href = hits[0].url + encodeURIComponent(nr); }, autoRedirect ? 900 : 500);
-  } else {
-    var list = hits.length ? hits : CARRIERS;
-    out.innerHTML = '<strong>' + esc(t("tr_pick")) + '</strong><div class="track-opts">' + list.map(function(c) { return link(c, false); }).join("") + '</div>';
+    var requestNumber = new URLSearchParams(query).get("nr");
+    if (requestNumber) $("track-order-number").value = requestNumber.toUpperCase();
   }
 }
 
 $("track-form").addEventListener("submit", function(e) {
   e.preventDefault();
-  runTracking($("track-input").value, false);
+  var requestNumber = $("track-order-number").value.trim().toUpperCase();
+  var email = $("track-email").value.trim();
+  var out = $("track-result");
+  var button = $("track-submit");
+  if (!/^HD-[A-F0-9]{11,12}$/.test(requestNumber) || !/^\S+@\S+\.\S+$/.test(email)) {
+    out.textContent = t("tr_invalid");
+    return;
+  }
+
+  button.disabled = true;
+  out.setAttribute("aria-busy", "true");
+  out.textContent = t("tr_loading");
+  fetch("/api/order-status", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ request_number: requestNumber, email: email })
+  }).then(function(response) {
+    return response.json().catch(function() {
+      throw new Error(t("tr_error"));
+    }).then(function(data) {
+      if (response.status === 404) throw new Error(t("tr_not_found"));
+      if (!response.ok || !data.success) throw new Error(data.message || t("tr_error"));
+      renderOrderStatus(data.inquiry);
+    });
+  }).catch(function(error) {
+    out.textContent = error.message === t("tr_not_found") ? t("tr_not_found") : t("tr_error");
+  }).finally(function() {
+    button.disabled = false;
+    out.removeAttribute("aria-busy");
+  });
 });
+
+function renderOrderStatus(inquiry) {
+  var out = $("track-result");
+  var card = document.createElement("section");
+  card.className = "order-status-card";
+
+  var heading = document.createElement("div");
+  heading.className = "order-status-heading";
+  var title = document.createElement("h2");
+  title.textContent = inquiry.request_number;
+  var badge = document.createElement("span");
+  badge.className = "order-status-badge";
+  badge.dataset.status = inquiry.status;
+  badge.textContent = t("tr_status_" + inquiry.status);
+  heading.append(title, badge);
+  card.append(heading);
+
+  var meta = document.createElement("div");
+  meta.className = "order-status-meta";
+  [
+    [t("tr_total"), inquiry.total],
+    [t("tr_received"), formatOrderDate(inquiry.created_at)],
+    [t("tr_updated"), formatOrderDate(inquiry.updated_at)]
+  ].forEach(function(pair) {
+    var entry = document.createElement("span");
+    var strong = document.createElement("strong");
+    strong.textContent = pair[0] + ": ";
+    entry.append(strong, document.createTextNode(pair[1] || "–"));
+    meta.append(entry);
+  });
+  card.append(meta);
+
+  var detailsTitle = document.createElement("h3");
+  detailsTitle.textContent = t("tr_details");
+  var details = document.createElement("p");
+  details.className = "order-details";
+  details.textContent = inquiry.details;
+  card.append(detailsTitle, details);
+
+  if (inquiry.customer_notes) {
+    var noteTitle = document.createElement("h3");
+    noteTitle.textContent = t("tr_customer_note");
+    var note = document.createElement("p");
+    note.className = "order-customer-note";
+    note.textContent = inquiry.customer_notes;
+    card.append(noteTitle, note);
+  }
+
+  out.replaceChildren(card);
+}
+
+function formatOrderDate(value) {
+  var date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value || "–"
+    : date.toLocaleString(st.lang === "en" ? "en-GB" : "de-AT");
+}
 
 document.addEventListener("click", function(e) {
   var link = e.target.closest("[data-route]");
