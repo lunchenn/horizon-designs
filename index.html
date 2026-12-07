@@ -847,7 +847,14 @@ textarea { min-height: 72px; resize: vertical; }
 .order-status-badge[data-status="cancelled"] { background: #fef3f2; color: #b42318; }
 .order-status-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0; color: var(--muted); font-size: 13px; }
 .order-status-card h3 { margin: 18px 0 7px; font-size: 14px; }
+.order-items-summary { display: grid; gap: 8px; }
+.order-item-summary { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.order-item-summary strong, .order-item-summary span { display: block; }
+.order-item-summary span { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.order-more-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 11px; }
+.order-more-details summary { color: var(--accent); cursor: pointer; font-size: 13px; font-weight: 700; }
 .order-details, .order-customer-note { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.order-details { max-height: 320px; margin-top: 10px; overflow: auto; padding: 12px; border-radius: 8px; background: var(--surface); font: inherit; font-size: 12px; line-height: 1.6; }
 .order-customer-note { padding: 12px; border-left: 3px solid var(--accent); border-radius: 4px; background: var(--surface); }
 .track-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 560px) { .track-row { grid-template-columns: 1fr; } .track-row button { grid-column: auto; width: 100%; } .track-card { padding: 18px; } }
@@ -2317,8 +2324,10 @@ var I18N = {
     tr_invalid: 'Bitte prüfe deine Auftragsnummer und E-Mail-Adresse.',
     tr_not_found: 'Kein Auftrag mit diesen Angaben gefunden. Bitte prüfe die Auftragsnummer und die bei der Bestellung verwendete E-Mail-Adresse.',
     tr_error: 'Der Auftragsfortschritt konnte gerade nicht geladen werden. Bitte versuche es später erneut.',
-    tr_loading: 'Auftragsfortschritt wird geladen …', tr_status: 'Status', tr_total: 'Gesamt',
-    tr_received: 'Eingegangen', tr_updated: 'Zuletzt aktualisiert', tr_details: 'Deine Bestellung',
+    tr_loading: 'Auftragsfortschritt wird geladen …', tr_total: 'Gesamt',
+    tr_received: 'Bestellt am', tr_order_summary: 'Deine Bestellung',
+    tr_summary_fallback: 'Die Konfigurationsdetails findest du unter „Weitere Details anzeigen“.',
+    tr_kit: 'Kit', tr_details: 'Weitere Details anzeigen',
     tr_customer_note: 'Nachricht von HORIZON DESIGNS',
     tr_status_new: 'Neu', tr_status_in_progress: 'In Bearbeitung',
     tr_status_waiting_customer: 'Warte auf dich', tr_status_design_sent: 'Entwurf gesendet',
@@ -2505,8 +2514,10 @@ var I18N = {
     tr_invalid: 'Please check your order number and email address.',
     tr_not_found: 'No order was found with those details. Check the order number and the email address used at checkout.',
     tr_error: 'Order progress could not be loaded. Please try again later.',
-    tr_loading: 'Loading order progress …', tr_status: 'Status', tr_total: 'Total',
-    tr_received: 'Received', tr_updated: 'Last updated', tr_details: 'Your order',
+    tr_loading: 'Loading order progress …', tr_total: 'Total',
+    tr_received: 'Ordered', tr_order_summary: 'Your order',
+    tr_summary_fallback: 'View more details below to see your configuration.',
+    tr_kit: 'Kit', tr_details: 'Show more details',
     tr_customer_note: 'Message from HORIZON DESIGNS',
     tr_status_new: 'New', tr_status_in_progress: 'In progress',
     tr_status_waiting_customer: 'Waiting for you', tr_status_design_sent: 'Design sent',
@@ -2960,8 +2971,7 @@ function renderOrderStatus(inquiry) {
   meta.className = "order-status-meta";
   [
     [t("tr_total"), inquiry.total],
-    [t("tr_received"), formatOrderDate(inquiry.created_at)],
-    [t("tr_updated"), formatOrderDate(inquiry.updated_at)]
+    [t("tr_received"), formatOrderDate(inquiry.created_at)]
   ].forEach(function(pair) {
     var entry = document.createElement("span");
     var strong = document.createElement("strong");
@@ -2971,12 +2981,32 @@ function renderOrderStatus(inquiry) {
   });
   card.append(meta);
 
-  var detailsTitle = document.createElement("h3");
-  detailsTitle.textContent = t("tr_details");
-  var details = document.createElement("p");
-  details.className = "order-details";
-  details.textContent = inquiry.details;
-  card.append(detailsTitle, details);
+  var summaryTitle = document.createElement("h3");
+  summaryTitle.textContent = t("tr_order_summary");
+  card.append(summaryTitle);
+
+  var orderSummary = document.createElement("div");
+  orderSummary.className = "order-items-summary";
+  var kits = parseOrderKits(inquiry.details);
+  kits.forEach(function(kit, index) {
+    var item = document.createElement("div");
+    item.className = "order-item-summary";
+    var itemTitle = document.createElement("strong");
+    itemTitle.textContent = (kits.length > 1 ? t("tr_kit") + " " + (index + 1) + ": " : "") + kit.name;
+    item.append(itemTitle);
+    if (kit.subtitle) {
+      var subtitle = document.createElement("span");
+      subtitle.textContent = kit.subtitle;
+      item.append(subtitle);
+    }
+    orderSummary.append(item);
+  });
+  if (!kits.length) {
+    var fallback = document.createElement("span");
+    fallback.textContent = t("tr_summary_fallback");
+    orderSummary.append(fallback);
+  }
+  card.append(orderSummary);
 
   if (inquiry.customer_notes) {
     var noteTitle = document.createElement("h3");
@@ -2987,14 +3017,39 @@ function renderOrderStatus(inquiry) {
     card.append(noteTitle, note);
   }
 
+  var detailsDisclosure = document.createElement("details");
+  detailsDisclosure.className = "order-more-details";
+  var detailsSummary = document.createElement("summary");
+  detailsSummary.textContent = t("tr_details");
+  var details = document.createElement("pre");
+  details.className = "order-details";
+  details.textContent = inquiry.details;
+  detailsDisclosure.append(detailsSummary, details);
+  card.append(detailsDisclosure);
+
   out.replaceChildren(card);
+}
+
+function parseOrderKits(details) {
+  return String(details || "").split(/^=== KIT #\d+ ===\s*$/m).slice(1).map(function(block, index) {
+    var fields = {};
+    block.split(/\r?\n/).forEach(function(line) {
+      var separator = line.indexOf(":");
+      if (separator > -1) fields[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
+    });
+    var bike = [fields["Bike Brand"], fields["Model & Year"]].filter(Boolean).join(" ");
+    return {
+      name: fields.Kit || t("tr_kit") + " " + (index + 1),
+      subtitle: [bike, fields.Color].filter(Boolean).join(" · ")
+    };
+  });
 }
 
 function formatOrderDate(value) {
   var date = new Date(value);
   return Number.isNaN(date.getTime())
     ? value || "–"
-    : date.toLocaleString(st.lang === "en" ? "en-GB" : "de-AT");
+    : date.toLocaleDateString(st.lang === "en" ? "en-GB" : "de-AT");
 }
 
 document.addEventListener("click", function(e) {

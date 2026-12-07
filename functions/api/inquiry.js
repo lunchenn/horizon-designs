@@ -266,15 +266,17 @@ async function handleInquiry({ request, env }) {
   const customerHtml = isEnglish
     ? '<div style="' + box + '"><h2>We received your inquiry</h2><p>Thank you, ' + escapeHtml(name) +
       '. Your inquiry number is <strong>' + escapeHtml(requestNumber) + '</strong>. Please include it in any follow-up messages.</p>' +
+      '<p><strong>Important: Please also check your spam folder if you cannot find this email in your inbox.</strong></p>' +
       '<p>We will email your first design proof within 48 hours.</p><p><strong>Your inquiry</strong></p><pre style="' + pre + '">' +
       escapeHtml(details) + '</pre><p>HORIZON DESIGNS</p></div>'
     : '<div style="' + box + '"><h2>Wir haben deine Anfrage erhalten</h2><p>Vielen Dank, ' + escapeHtml(name) +
       '. Deine Anfragenummer lautet <strong>' + escapeHtml(requestNumber) + '</strong>. Bitte gib sie bei Rückfragen an.</p>' +
+      '<p><strong>Wichtig: Bitte schau auch im Spam-Ordner nach, falls du diese E-Mail nicht im Posteingang findest.</strong></p>' +
       '<p>Deinen ersten Design-Entwurf erhältst du innerhalb von 48 Stunden per E-Mail.</p><p><strong>Deine Anfrage</strong></p><pre style="' + pre + '">' +
       escapeHtml(details) + '</pre><p>HORIZON DESIGNS</p></div>';
   const customerText = isEnglish
-    ? "We received your inquiry. Your inquiry number is " + requestNumber + ". Please include it in any follow-up messages.\n\nYour first design proof will arrive within 48 hours.\n\n" + details
-    : "Wir haben deine Anfrage erhalten. Deine Anfragenummer lautet " + requestNumber + ". Bitte gib sie bei Rückfragen an.\n\nDeinen ersten Design-Entwurf erhältst du innerhalb von 48 Stunden per E-Mail.\n\n" + details;
+    ? "We received your inquiry. Your inquiry number is " + requestNumber + ". Please include it in any follow-up messages.\n\nIMPORTANT: Please also check your spam folder if you cannot find this email in your inbox.\n\nYour first design proof will arrive within 48 hours.\n\n" + details
+    : "Wir haben deine Anfrage erhalten. Deine Anfragenummer lautet " + requestNumber + ". Bitte gib sie bei Rückfragen an.\n\nWICHTIG: Bitte schau auch im Spam-Ordner nach, falls du diese E-Mail nicht im Posteingang findest.\n\nDeinen ersten Design-Entwurf erhältst du innerhalb von 48 Stunden per E-Mail.\n\n" + details;
 
   const customerSent = await sendCustomerEmail(env, {
     to: email,
