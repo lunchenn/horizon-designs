@@ -66,3 +66,24 @@ export async function onRequestPost({ request, env }) {
 
   return json({ success: true });
 }
+
+export async function onRequestDelete({ request, env }) {
+  const denied = await requireAdmin(request, env);
+  if (denied) return denied;
+  if (!env.INQUIRIES_DB) return json({ success: false, message: "Inquiry database is not configured" }, 500);
+
+  const requestNumber = (new URL(request.url).searchParams.get("request_number") || "").trim();
+  if (!/^HD-[A-F0-9]{12}$/.test(requestNumber)) {
+    return json({ success: false, message: "Invalid inquiry number" }, 400);
+  }
+
+  const result = await env.INQUIRIES_DB.prepare(
+    "DELETE FROM inquiries WHERE request_number = ?"
+  ).bind(requestNumber).run();
+
+  if (!result.meta || result.meta.changes === 0) {
+    return json({ success: false, message: "Inquiry not found" }, 404);
+  }
+
+  return json({ success: true });
+}

@@ -6,6 +6,7 @@ const emptyDetail = document.querySelector("#empty-detail");
 const search = document.querySelector("#search");
 const statusFilter = document.querySelector("#filter-status");
 const saveButton = document.querySelector("#save");
+const deleteButton = document.querySelector("#delete-inquiry");
 const couponForm = document.querySelector("#coupon-form");
 const couponMessage = document.querySelector("#coupon-message");
 const couponList = document.querySelector("#coupon-list");
@@ -254,6 +255,33 @@ form.addEventListener("submit", async (event) => {
     showMessage(error.message, "error");
   } finally {
     saveButton.disabled = false;
+  }
+});
+
+deleteButton.addEventListener("click", async () => {
+  const requestNumber = document.querySelector("#request-number").value;
+  if (!requestNumber || !window.confirm("Auftrag " + requestNumber + " wirklich dauerhaft löschen?")) return;
+
+  deleteButton.disabled = true;
+  showMessage("Auftrag wird gelöscht …");
+  try {
+    const response = await fetchAdmin(
+      "/api/admin/inquiries?request_number=" + encodeURIComponent(requestNumber),
+      { method: "DELETE", headers: { "Accept": "application/json" } }
+    );
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Auftrag konnte nicht gelöscht werden.");
+    }
+
+    selectedNumber = "";
+    form.hidden = true;
+    await loadInquiries();
+    if (!message.classList.contains("error")) showMessage("Auftrag gelöscht.", "ok");
+  } catch (error) {
+    showMessage(error.message, "error");
+  } finally {
+    deleteButton.disabled = false;
   }
 });
 

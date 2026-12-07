@@ -2296,7 +2296,8 @@ var I18N = {
     sum_submit_btn: 'Anfrage absenden',
     sum_back_btn: '← Weiteres Dekor hinzufügen',
     sum_bad_mail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
-    sum_email_fail: 'Deine Anfrage wurde mit der Nummer {number} gespeichert, aber die Bestätigungs-E-Mail konnte nicht versendet werden. Bitte kontaktiere uns direkt.',
+    sum_email_fail: 'Deine Anfrage wurde unter der Nummer {number} gespeichert, konnte aber nicht an unser Team zugestellt werden. Bitte kontaktiere uns direkt und gib die Nummer an.',
+    sum_customer_email_fail: 'Die Anfrage ist angekommen, aber die Bestätigungs-E-Mail konnte nicht versendet werden. Deine Anfragenummer steht oben.',
     cp_ph: 'Rabattcode', cp_apply: 'Einlösen', cp_remove: 'Entfernen',
     cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.', cp_state_saved: 'Deine Anfrage {number} wurde gespeichert. Der Einmal-Rabatt konnte nicht bestätigt werden. Bitte kontaktiere uns und sende die Anfrage nicht erneut.',
     cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
@@ -2543,7 +2544,8 @@ var I18N = {
     dr_send: 'Review configuration',
     dr_sending: 'Sending...',
     dr_send_err: 'Sending failed. Please try again later or email horizondecalsx@gmail.com directly.',
-    sum_email_fail: 'Your inquiry was saved as {number}, but the confirmation email could not be sent. Please contact us directly.',
+    sum_email_fail: 'Your inquiry was saved as {number}, but it could not be delivered to our team. Please contact us directly and include the inquiry number.',
+    sum_customer_email_fail: 'Your inquiry was received, but we could not send the confirmation email. Your inquiry number is shown above.',
     dr_copy: 'Copy Inquiry Text',
     dr_copied: 'Copied',
     dr_attach_hint: 'Note: Custom logos can also be sent to <strong>horizondecalsx@gmail.com</strong>.',
@@ -3393,14 +3395,14 @@ $("open-cart").onclick = openDrawer;
 $("close-cart").onclick = closeDrawer;
 $("backdrop").onclick = closeDrawer;
 
-function openThankYou(userName, summaryText, requestNumber) {
+function openThankYou(userName, summaryText, requestNumber, customerEmailSent) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
     $("ty-headline").textContent = "THANK YOU FOR YOUR TRUST, WE WON'T LET YOU DOWN, " + labelName + "!";
-    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h. Your inquiry number is " + requestNumber + "." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.");
+    $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h. Your inquiry number is " + requestNumber + "." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.") + (customerEmailSent === false ? " " + t("sum_customer_email_fail") : "");
   } else {
     $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
-    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Deine Anfragenummer lautet " + requestNumber + "." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.");
+    $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Deine Anfragenummer lautet " + requestNumber + "." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.") + (customerEmailSent === false ? " " + t("sum_customer_email_fail") : "");
   }
   $("ty-summary").innerHTML = summaryText;
   $("ty-backdrop").classList.add("open");
@@ -3792,7 +3794,7 @@ function sendSummaryEmail(e) {
 
   function completeInquiry(r) {
     st.photosHint = att.missing || (att.files.length > 0 && !r.attached);
-    openThankYou(st.lastCustomerName, st.lastSummaryHtml, r.data.request_number);
+    openThankYou(st.lastCustomerName, st.lastSummaryHtml, r.data.request_number, r.data.customer_email_sent);
     st.items = [];
     st.fileStore = {};
     st.editingId = null;

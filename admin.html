@@ -53,6 +53,8 @@
     button:disabled { opacity: .6; cursor: wait; }
     button.secondary { border: 1px solid #d5dbe5; background: white; color: #263248; }
     button.secondary:hover { border-color: #2563eb; color: #1d4ed8; }
+    button.danger { background: #b42318; }
+    button.danger:hover { background: #912018; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .toolbar input { flex: 1 1 300px; }
     .toolbar select { flex: 0 1 200px; }
@@ -196,7 +198,10 @@
             <h2 id="edit-title">Anfrage bearbeiten</h2>
             <p id="received-at"></p>
           </div>
-          <button id="save" type="submit">Änderungen speichern</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="delete-inquiry" class="danger" type="button">Auftrag löschen</button>
+            <button id="save" type="submit">Änderungen speichern</button>
+          </div>
         </div>
         <div class="fields">
           <label>Anfragenummer<input id="request-number" readonly></label>
