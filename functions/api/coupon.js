@@ -8,8 +8,14 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch { return reply({ ok: false, reason: "bad" }, 400); }
 
   const code = String(body && body.code || "").trim().toUpperCase().replace(/\s+/g, "");
+  const items = Array.isArray(body && body.items) ? body.items : null;
   if (!/^[A-Z0-9_-]{1,24}$/.test(code)) return reply({ ok: false, reason: "bad" });
   if (!env.INQUIRIES_DB) return reply({ ok: false, reason: "config" }, 500);
+  if (items && items.length && !items.some((item) => {
+    return typeof item.modeName === "string" && item.modeName.indexOf("Full Custom") === 0;
+  })) {
+    return reply({ ok: false, reason: "semi" });
+  }
 
   const managedCoupon = await env.INQUIRIES_DB.prepare(
     "SELECT discount_percent, max_uses, used_count, enabled FROM coupons WHERE code = ?"

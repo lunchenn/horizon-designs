@@ -1,6 +1,6 @@
 # HORIZON DESIGNS
 
-Website für individuelle Grafik-Kits (Dekor) für Supermoto & Enduro. Kunden konfigurieren ein Kit (Semi Custom €250 / Full Custom €350), legen es in den Warenkorb und senden eine Anfrage. Den ersten Design-Entwurf gibt es per E-Mail innerhalb von 48 Stunden.
+Website für individuelle Grafik-Kits (Dekor) für Supermoto & Enduro. Kunden konfigurieren ein Kit (Semi Custom €220 Aktion / Full Custom €350), legen es in den Warenkorb und senden eine Anfrage. Den ersten Design-Entwurf gibt es per E-Mail innerhalb von 48 Stunden.
 
 ## Features
 
