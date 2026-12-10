@@ -711,18 +711,21 @@ textarea { min-height: 72px; resize: vertical; }
 .material-options.base-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .material-options.finish-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .material-option {
-  position: relative; display: grid; gap: 6px; padding: 7px; border: 1px solid #b8c2d1;
+  position: relative; display: grid; align-content: start; gap: 5px; min-height: 148px;
+  padding: 8px; border: 1px solid #b8c2d1;
   border-radius: var(--radius); background: var(--surface); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
 }
 .material-option:hover { border-color: #dc2626; }
-.material-option.active { border: 2px solid #dc2626; padding: 6px; box-shadow: 0 0 0 2px rgba(220, 38, 38, .14); }
+.material-option.active { border: 2px solid #dc2626; padding: 7px; box-shadow: 0 0 0 2px rgba(220, 38, 38, .14); }
 .material-swatch {
-  position: relative; display: block; height: 72px; overflow: hidden;
+  position: relative; display: block; height: 82px; overflow: hidden;
   border: 1px solid rgba(16, 24, 40, .12); border-radius: 7px;
+  background: linear-gradient(135deg, #edf0f4, #d9dee6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
 }
 .material-option-badge {
-  position: absolute; z-index: 3; top: 12px; left: 12px;
+  position: absolute; z-index: 3; top: 13px; left: 13px;
   padding: 3px 7px; border-radius: 999px;
   background: #111827; color: #fff;
   font-size: 9px; font-weight: 850; letter-spacing: .03em; line-height: 1.2;
@@ -732,26 +735,49 @@ textarea { min-height: 72px; resize: vertical; }
 .material-option-badge.effect { background: #7c3aed; }
 .material-option-badge.premium { background: #b45309; }
 .material-swatch::after {
-  position: absolute; content: ""; left: 12%; right: 12%; top: 24%; bottom: 24%;
-  border: 1px solid rgba(255, 255, 255, .75); border-radius: 4px;
+  position: absolute; content: ""; left: 7px; right: 7px; top: 7px; bottom: 7px;
+  border-radius: 5px;
+  background: linear-gradient(115deg, transparent 0 33%, rgba(255,255,255,.48) 44%, transparent 55%);
+  opacity: .38;
+  pointer-events: none;
 }
-.material-swatch.base-standard {
-  background: repeating-linear-gradient(135deg, #f8fafc 0 8px, #e8edf3 8px 10px);
+.material-swatch::before {
+  position: absolute; content: ""; left: 7px; right: 7px; top: 7px; bottom: 7px;
+  border: 1px solid rgba(16,24,40,.14); border-radius: 5px;
+  background-image: url("images/pic1.jpg");
+  background-size: cover;
+  background-position: center 53%;
+  box-shadow: 0 2px 5px rgba(16,24,40,.16), inset 0 1px 0 rgba(255,255,255,.5);
 }
-.material-swatch.base-holo {
-  background: linear-gradient(115deg, #8ee8ff 0%, #c7a6ff 25%, #fff3a6 47%, #9ef2ce 68%, #f8aee6 86%, #8ee8ff 100%);
+.material-swatch.base-standard::before {
+  background-image: url("images/folien/standart.png");
+  background-size: cover;
+  background-position: 54% center;
+  filter: none;
 }
-.material-swatch.base-holo::before {
-  position: absolute; content: ""; inset: 0;
-  background: repeating-linear-gradient(125deg, transparent 0 12px, rgba(255,255,255,.55) 13px 15px, transparent 16px 27px);
+.material-swatch.base-chrome::before {
+  background-image: url("images/folien/chrome.avif");
+  background-size: cover;
+  background-position: 48% center;
+  filter: none;
 }
-.material-swatch.finish-matt { background: linear-gradient(135deg, #475467, #667085); }
-.material-swatch.finish-glossy { background: linear-gradient(145deg, #344054 0 34%, #fff 36% 43%, #98a2b3 47% 60%, #344054 80%); }
-.material-swatch.finish-glitter {
-  background-color: #51416f;
-  background-image: radial-gradient(circle, #fff 0 1px, transparent 1.5px), radial-gradient(circle, #f9d977 0 1.3px, transparent 1.8px), radial-gradient(circle, #a5f3fc 0 1px, transparent 1.7px), linear-gradient(135deg, #392d59, #8066a3);
-  background-position: 0 0, 8px 6px, 3px 11px, 0 0;
-  background-size: 15px 15px, 17px 17px, 13px 13px, auto;
+.material-swatch.finish-matt::before {
+  background-image: url("images/folien/matt.jpg");
+  background-size: cover;
+  background-position: 56% center;
+  filter: none;
+}
+.material-swatch.finish-glossy::before {
+  background-image: url("images/folien/glanz.webp");
+  background-size: cover;
+  background-position: 52% center;
+  filter: none;
+}
+.material-swatch.finish-glitter::before {
+  background-image: url("images/folien/glitzer.webp");
+  background-size: cover;
+  background-position: 50% center;
+  filter: none;
 }
 .material-option-name { font-size: 12.5px; font-weight: 850; line-height: 1.25; }
 .material-option-hint { color: var(--muted); font-size: 10.5px; font-weight: 550; line-height: 1.35; }
@@ -1528,7 +1554,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <div class="pdp-vendor">HORIZON DESIGNS · FULL CUSTOM</div>
           <h2 class="pdp-title disp" data-i18n="full_box_h">Full Custom Kit · €325,00 statt €350,00</h2>
           <p class="cfg-subnote" data-i18n="full_box_p">
-            Von Grund auf auf dein Bike abgestimmtes Unikat-Design. Inklusive Design-Proof vor dem Druck und Anpassungen bis zur Freigabe. Wähle Standard oder Holo Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.
+            Von Grund auf auf dein Bike abgestimmtes Unikat-Design. Inklusive Design-Proof vor dem Druck und Anpassungen bis zur Freigabe. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.
           </p>
           <ul class="perk-list">
             <li data-i18n="fc_p1">Komplett eigenes Layout · Aktionspreis €325,00</li>
@@ -1703,11 +1729,11 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span class="material-option-name" data-i18n="base_std">Standard-Druckfolie</span>
                 <span class="material-option-hint" data-i18n="base_std_hint">Klassische, nicht spiegelnde Folienoptik.</span>
               </button>
-              <button type="button" class="material-option" data-val="Holo-Chrom-Folie" aria-pressed="false">
-                <span class="material-option-badge effect" data-i18n="base_holo_badge">Spezialeffekt</span>
-                <span class="material-swatch base-holo" aria-hidden="true"></span>
-                <span class="material-option-name" data-i18n="base_holo">Holo-Chrom-Druckfolie</span>
-                <span class="material-option-hint" data-i18n="base_holo_hint">Irisierender Farbwechsel-Effekt im Licht.</span>
+              <button type="button" class="material-option" data-val="Chrome-Folie" aria-pressed="false">
+                <span class="material-option-badge effect" data-i18n="base_chrome_badge">Spezialeffekt</span>
+                <span class="material-swatch base-chrome" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="base_chrome">Chrome-Druckfolie</span>
+                <span class="material-option-hint" data-i18n="base_chrome_hint">Hochglänzende Metalloptik mit Spiegel-Effekt.</span>
               </button>
             </div>
             <p class="material-help" data-i18n="base_finish_help">Die Folienbasis bestimmt den Grundeffekt. Das Finish beschreibt die Oberfläche und kann damit kombiniert werden.</p>
@@ -1802,7 +1828,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <div class="accordion">
             <details open>
               <summary data-i18n="acc1_t">Lieferumfang &amp; Material</summary>
-              <p data-i18n="acc1_b">Enthält Aufkleber für Lichtmaske, Kotflügel vorne &amp; hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge. Wähle Standard oder Holo Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.</p>
+              <p data-i18n="acc1_b">Enthält Aufkleber für Lichtmaske, Kotflügel vorne &amp; hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.</p>
             </details>
             <details>
               <summary data-i18n="acc2_t">So funktioniert die Proof-Freigabe</summary>
@@ -2336,7 +2362,7 @@ var I18N = {
     semi_h1: 'Semi Custom Kits', semi_p: 'Aktionspreis €180,00 statt €250,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.',
     full_h1: 'Full Custom Design', full_p: 'Aktionspreis €325,00 statt €350,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.',
     full_box_h: 'Full Custom Kit · €325,00 statt €350,00',
-    full_box_p: 'Ein Unikat, von Grund auf für dein Bike entworfen – mit eigenen Logos, Sponsoren und Farbverläufen. Wähle Standard oder Holo Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.',
+    full_box_p: 'Ein Unikat, von Grund auf für dein Bike entworfen – mit eigenen Logos, Sponsoren und Farbverläufen. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.',
     fc_p1: 'Komplett eigenes Layout · Aktionspreis €325,00', fc_p2: 'Eigene Logos & Sponsoren möglich',
     fc_p3: 'Erster Entwurf in max. 48 h', fc_p4: 'Matt, Glänzend oder Glitzer',
     full_cta: 'Full Custom konfigurieren · €325,00',
@@ -2381,7 +2407,7 @@ var I18N = {
     sec_mat: 'MATERIAL & FINISH',
     lbl_base: 'Premium-Druckfolie', base_std: 'Standard-Druckfolie', base_std_badge: 'Beliebt',
     base_std_hint: 'Klassische Folie ohne Spiegeleffekt.',
-    base_holo: 'Holo-Chrom-Druckfolie', base_holo_badge: 'Spezialeffekt', base_holo_hint: 'Schimmert je nach Lichteinfall in mehreren Farben.',
+    base_chrome: 'Chrome-Druckfolie', base_chrome_badge: 'Spezialeffekt', base_chrome_hint: 'Hochglänzende Metalloptik mit Spiegel-Effekt.',
     base_finish_help: 'Die Folienbasis ist das Material. Das Finish bestimmt die Oberfläche – beides wird kombiniert.',
     material_visual_note: 'Schaubilder sind beispielhafte Darstellungen der Effekte.',
     lbl_finish: 'Premium-Finish', fin_matt: 'Matt-Laminat', fin_matt_badge: 'Beliebt',
@@ -2401,7 +2427,7 @@ var I18N = {
     cap_body: 'Gedruckt wird erst nach deiner ausdrücklichen Freigabe.',
     btn_req_proof: 'Weiter zur Anfrage',
     err_req: 'Bitte fülle alle rot markierten Pflichtfelder (*) korrekt aus.',
-    acc1_t: 'Lieferumfang & Material', acc1_b: 'Enthält Aufkleber für Lichtmaske, Kotflügel vorne & hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge. Wähle Standard oder Holo Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.',
+    acc1_t: 'Lieferumfang & Material', acc1_b: 'Enthält Aufkleber für Lichtmaske, Kotflügel vorne & hinten, Kühlerspoiler, Airbox, Seitenverkleidung und Schwinge. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.',
     acc2_t: 'Wie läuft die Freigabe ab?', acc2_b: 'Wir schicken dir den Entwurf per E-Mail. Du kannst beliebig oft Änderungen wünschen – gedruckt wird erst, wenn du zufrieden bist.',
     sum_bc: 'Zusammenfassung',
     sum_h1: 'Zusammenfassung',
@@ -2538,7 +2564,7 @@ var I18N = {
     semi_h1: 'Semi Custom Kits', semi_p: 'Sale price €180.00 instead of €250.00. Based on existing layouts – tailored to your model, year, race number and colors.',
     full_h1: 'Full Custom Design', full_p: 'Sale price €325.00 instead of €350.00. Ground-up custom graphics designed around your ideas, sponsors, flow and details.',
     full_box_h: 'Full Custom Kit · €325.00 instead of €350.00',
-    full_box_p: 'A one-of-a-kind design built from scratch for your bike – with your own logos, sponsors and gradients. Choose Standard or Holo Chrome print base and Matt, Glossy or Glitter finish.',
+    full_box_p: 'A one-of-a-kind design built from scratch for your bike – with your own logos, sponsors and gradients. Choose Standard or Chrome print base and Matt, Glossy or Glitter finish.',
     fc_p1: 'Fully bespoke layout · sale price €325.00', fc_p2: 'Custom logos & sponsors supported',
     fc_p3: 'First proof in max. 48h', fc_p4: 'Matt, Glossy or Glitter finish',
     full_cta: 'Configure Full Custom · €325.00',
@@ -2583,7 +2609,7 @@ var I18N = {
     sec_mat: 'MATERIALS & FINISHES',
     lbl_base: 'Premium Print Foil', base_std: 'Standard print foil', base_std_badge: 'Popular',
     base_std_hint: 'Classic foil with a non-reflective look.',
-    base_holo: 'Holo Chrome print foil', base_holo_badge: 'Special Effect', base_holo_hint: 'Shifts through rainbow colors as the light moves.',
+    base_chrome: 'Chrome print foil', base_chrome_badge: 'Special Effect', base_chrome_hint: 'High-gloss metallic look with a mirror effect.',
     base_finish_help: 'The foil material is the base layer. The finish describes its surface; you choose one of each.',
     material_visual_note: 'Illustrations are examples of the visual effects.',
     lbl_finish: 'Premium Finish', fin_matt: 'Matte laminate', fin_matt_badge: 'Popular',
@@ -2603,7 +2629,7 @@ var I18N = {
     cap_body: 'Nothing is printed until you explicitly approve it.',
     btn_req_proof: 'Continue to inquiry',
     err_req: 'Please complete all required fields (*) marked in red.',
-    acc1_t: 'What’s Included & Materials', acc1_b: 'Includes graphics for front plate, front & rear fenders, radiator shrouds, airbox, side panels and swingarm. Choose Standard or Holo Chrome print base and Matt, Glossy or Glitter finish.',
+    acc1_t: 'What’s Included & Materials', acc1_b: 'Includes graphics for front plate, front & rear fenders, radiator shrouds, airbox, side panels and swingarm. Choose Standard or Chrome print base and Matt, Glossy or Glitter finish.',
     acc2_t: 'How does approval work?', acc2_b: 'We email you the proof. You can request as many changes as you like – printing only starts once you are happy.',
     sum_bc: 'Summary',
     sum_h1: 'Summary',
@@ -2726,7 +2752,7 @@ function loadSavedCart() {
         item.modeName = isFull ? "Full Custom (€325)" : "Semi Custom (€180)";
         item.price = recalcItemPrice(item);
         if (item.base === "Standard") item.base = "Standardfolie";
-        if (item.base === "Holo Chrome") item.base = "Holo-Chrom-Folie";
+        if (item.base === "Holo Chrome" || item.base === "Holo-Chrom-Folie") item.base = "Chrome-Folie";
       }
       return item;
     });
@@ -3839,7 +3865,7 @@ function renderSummaryPage() {
             : '<select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select>') + '</div>' +
           '<div><label>Premium-Druckfolie</label><select data-edit-field="base" data-id="' + it.id + '">' +
             '<option value="Standardfolie"' + (it.base === "Standardfolie" ? " selected" : "") + '>Standard-Druckfolie</option>' +
-            '<option value="Holo-Chrom-Folie"' + (it.base === "Holo-Chrom-Folie" ? " selected" : "") + '>Holo-Chrom-Druckfolie</option>' +
+            '<option value="Chrome-Folie"' + (it.base === "Chrome-Folie" ? " selected" : "") + '>Chrome-Druckfolie</option>' +
           '</select></div>' +
           '<div><label>Premium-Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
             '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
