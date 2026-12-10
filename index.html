@@ -711,16 +711,26 @@ textarea { min-height: 72px; resize: vertical; }
 .material-options.base-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .material-options.finish-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .material-option {
-  display: grid; gap: 8px; padding: 9px; border: 1px solid #b8c2d1;
+  position: relative; display: grid; gap: 6px; padding: 7px; border: 1px solid #b8c2d1;
   border-radius: var(--radius); background: var(--surface); color: var(--ink);
   font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
 }
-.material-option:hover { border-color: var(--accent); }
-.material-option.active { border: 2px solid var(--accent); padding: 8px; box-shadow: 0 0 0 2px var(--accent-soft); }
+.material-option:hover { border-color: #dc2626; }
+.material-option.active { border: 2px solid #dc2626; padding: 6px; box-shadow: 0 0 0 2px rgba(220, 38, 38, .14); }
 .material-swatch {
-  position: relative; display: block; height: 56px; overflow: hidden;
+  position: relative; display: block; height: 72px; overflow: hidden;
   border: 1px solid rgba(16, 24, 40, .12); border-radius: 7px;
 }
+.material-option-badge {
+  position: absolute; z-index: 3; top: 12px; left: 12px;
+  padding: 3px 7px; border-radius: 999px;
+  background: #111827; color: #fff;
+  font-size: 9px; font-weight: 850; letter-spacing: .03em; line-height: 1.2;
+  text-transform: uppercase;
+}
+.material-option-badge.popular { background: #15803d; }
+.material-option-badge.effect { background: #7c3aed; }
+.material-option-badge.premium { background: #b45309; }
 .material-swatch::after {
   position: absolute; content: ""; left: 12%; right: 12%; top: 24%; bottom: 24%;
   border: 1px solid rgba(255, 255, 255, .75); border-radius: 4px;
@@ -743,8 +753,8 @@ textarea { min-height: 72px; resize: vertical; }
   background-position: 0 0, 8px 6px, 3px 11px, 0 0;
   background-size: 15px 15px, 17px 17px, 13px 13px, auto;
 }
-.material-option-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
-.material-option-hint { color: var(--muted); font-size: 11px; font-weight: 550; line-height: 1.35; }
+.material-option-name { font-size: 12.5px; font-weight: 850; line-height: 1.25; }
+.material-option-hint { color: var(--muted); font-size: 10.5px; font-weight: 550; line-height: 1.35; }
 .material-help { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .pill-btn {
   border: 1px solid #b8c2d1; background: var(--surface); color: var(--ink);
@@ -1685,16 +1695,18 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <div class="cfg-section-title" data-i18n="sec_mat">MATERIALS &amp; FINISHES</div>
 
           <div class="form-group">
-            <div class="form-label"><span data-i18n="lbl_base">Folienbasis</span></div>
-            <div class="material-options base-options" id="base-pills" role="group" aria-label="Folienbasis">
+            <div class="form-label"><span data-i18n="lbl_base">Premium-Druckfolie</span></div>
+            <div class="material-options base-options" id="base-pills" role="group" aria-label="Premium-Druckfolie">
               <button type="button" class="material-option active" data-val="Standardfolie" aria-pressed="true">
+                <span class="material-option-badge popular" data-i18n="base_std_badge">Beliebt</span>
                 <span class="material-swatch base-standard" aria-hidden="true"></span>
-                <span class="material-option-name" data-i18n="base_std">Standardfolie</span>
+                <span class="material-option-name" data-i18n="base_std">Standard-Druckfolie</span>
                 <span class="material-option-hint" data-i18n="base_std_hint">Klassische, nicht spiegelnde Folienoptik.</span>
               </button>
               <button type="button" class="material-option" data-val="Holo-Chrom-Folie" aria-pressed="false">
+                <span class="material-option-badge effect" data-i18n="base_holo_badge">Spezialeffekt</span>
                 <span class="material-swatch base-holo" aria-hidden="true"></span>
-                <span class="material-option-name" data-i18n="base_holo">Holo-Chrom-Folie</span>
+                <span class="material-option-name" data-i18n="base_holo">Holo-Chrom-Druckfolie</span>
                 <span class="material-option-hint" data-i18n="base_holo_hint">Irisierender Farbwechsel-Effekt im Licht.</span>
               </button>
             </div>
@@ -1703,19 +1715,22 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           </div>
 
           <div class="form-group">
-            <div class="form-label"><span data-i18n="lbl_finish">Oberflächenfinish</span> <span class="opt" id="finish-label" data-i18n="fin_matt">Matt-Laminat</span></div>
-            <div class="material-options finish-options" id="finish-pills" role="group" aria-label="Oberflächenfinish">
+            <div class="form-label"><span data-i18n="lbl_finish">Premium-Finish</span> <span class="opt" id="finish-label" data-i18n="fin_matt">Matt-Laminat</span></div>
+            <div class="material-options finish-options" id="finish-pills" role="group" aria-label="Premium-Finish">
               <button type="button" class="material-option active" data-val="Matt" aria-pressed="true">
+                <span class="material-option-badge popular" data-i18n="fin_matt_badge">Beliebt</span>
                 <span class="material-swatch finish-matt" aria-hidden="true"></span>
                 <span class="material-option-name" data-i18n="fin_matt">Matt-Laminat</span>
                 <span class="material-option-hint" data-i18n="fin_matt_hint">Dezente Optik mit wenig Spiegelung.</span>
               </button>
               <button type="button" class="material-option" data-val="Glossy" aria-pressed="false">
+                <span class="material-option-badge premium" data-i18n="fin_glossy_badge">Premium</span>
                 <span class="material-swatch finish-glossy" aria-hidden="true"></span>
                 <span class="material-option-name" data-i18n="fin_glossy">Glanz-Laminat</span>
                 <span class="material-option-hint" data-i18n="fin_glossy_hint">Glatter Glanz mit deutlicher Lichtreflexion.</span>
               </button>
               <button type="button" class="material-option" data-val="Glitzer" aria-pressed="false">
+                <span class="material-option-badge effect" data-i18n="fin_glitter_badge">Spezialeffekt</span>
                 <span class="material-swatch finish-glitter" aria-hidden="true"></span>
                 <span class="material-option-name" data-i18n="fin_glitter">Glitzer-Finish</span>
                 <span class="material-option-hint" data-i18n="fin_glitter_hint">Feine Glitzerpartikel funkeln im Licht.</span>
@@ -2364,12 +2379,13 @@ var I18N = {
     note_logos: 'Eigene Logos kannst du nach dem Absenden an <strong>horizondecalsx@gmail.com</strong> schicken.',
     lbl_racenum: 'Startnummer', ph_racenum: 'z. B. 77',
     sec_mat: 'MATERIAL & FINISH',
-    lbl_base: 'Folienbasis', base_std: 'Standardfolie',
+    lbl_base: 'Premium-Druckfolie', base_std: 'Standard-Druckfolie', base_std_badge: 'Beliebt',
     base_std_hint: 'Klassische Folie ohne Spiegeleffekt.',
-    base_holo: 'Holo-Chrom-Folie', base_holo_hint: 'Schimmert je nach Lichteinfall in mehreren Farben.',
+    base_holo: 'Holo-Chrom-Druckfolie', base_holo_badge: 'Spezialeffekt', base_holo_hint: 'Schimmert je nach Lichteinfall in mehreren Farben.',
     base_finish_help: 'Die Folienbasis ist das Material. Das Finish bestimmt die Oberfläche – beides wird kombiniert.',
     material_visual_note: 'Schaubilder sind beispielhafte Darstellungen der Effekte.',
-    lbl_finish: 'Oberflächenfinish', fin_matt: 'Matt-Laminat', fin_glossy: 'Glanz-Laminat', fin_glitter: 'Glitzer-Finish',
+    lbl_finish: 'Premium-Finish', fin_matt: 'Matt-Laminat', fin_matt_badge: 'Beliebt',
+    fin_glossy: 'Glanz-Laminat', fin_glossy_badge: 'Premium', fin_glitter: 'Glitzer-Finish', fin_glitter_badge: 'Spezialeffekt',
     fin_matt_hint: 'Dezente Optik mit wenig Spiegelung.',
     fin_glossy_hint: 'Glatter Glanz mit deutlicher Lichtreflexion.',
     fin_glitter_hint: 'Feine Glitzerpartikel funkeln im Licht.',
@@ -2565,12 +2581,13 @@ var I18N = {
     note_logos: 'Personal logos can also be sent to <strong>horizondecalsx@gmail.com</strong> after sending your inquiry.',
     lbl_racenum: 'Race Number', ph_racenum: 'e.g. 77',
     sec_mat: 'MATERIALS & FINISHES',
-    lbl_base: 'Foil Material', base_std: 'Standard foil',
+    lbl_base: 'Premium Print Foil', base_std: 'Standard print foil', base_std_badge: 'Popular',
     base_std_hint: 'Classic foil with a non-reflective look.',
-    base_holo: 'Holo Chrome foil', base_holo_hint: 'Shifts through rainbow colors as the light moves.',
+    base_holo: 'Holo Chrome print foil', base_holo_badge: 'Special Effect', base_holo_hint: 'Shifts through rainbow colors as the light moves.',
     base_finish_help: 'The foil material is the base layer. The finish describes its surface; you choose one of each.',
     material_visual_note: 'Illustrations are examples of the visual effects.',
-    lbl_finish: 'Surface Finish', fin_matt: 'Matte laminate', fin_glossy: 'Gloss laminate', fin_glitter: 'Glitter finish',
+    lbl_finish: 'Premium Finish', fin_matt: 'Matte laminate', fin_matt_badge: 'Popular',
+    fin_glossy: 'Gloss laminate', fin_glossy_badge: 'Premium', fin_glitter: 'Glitter finish', fin_glitter_badge: 'Special Effect',
     fin_matt_hint: 'A subtle look with minimal reflection.',
     fin_glossy_hint: 'A smooth shine with clear light reflections.',
     fin_glitter_hint: 'Fine glitter particles sparkle in the light.',
@@ -3820,11 +3837,11 @@ function renderSummaryPage() {
           '<div><label>Farbe</label>' + (String(it.colorName).indexOf("Multicolor") === 0
             ? '<input type="text" data-edit-field="colorName" data-id="' + it.id + '" value="' + esc(it.colorName) + '">'
             : '<select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select>') + '</div>' +
-          '<div><label>Folienbasis</label><select data-edit-field="base" data-id="' + it.id + '">' +
-            '<option value="Standardfolie"' + (it.base === "Standardfolie" ? " selected" : "") + '>Standardfolie</option>' +
-            '<option value="Holo-Chrom-Folie"' + (it.base === "Holo-Chrom-Folie" ? " selected" : "") + '>Holo-Chrom-Folie</option>' +
+          '<div><label>Premium-Druckfolie</label><select data-edit-field="base" data-id="' + it.id + '">' +
+            '<option value="Standardfolie"' + (it.base === "Standardfolie" ? " selected" : "") + '>Standard-Druckfolie</option>' +
+            '<option value="Holo-Chrom-Folie"' + (it.base === "Holo-Chrom-Folie" ? " selected" : "") + '>Holo-Chrom-Druckfolie</option>' +
           '</select></div>' +
-          '<div><label>Oberflächenfinish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
+          '<div><label>Premium-Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
             '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
             '<option value="Glossy"' + (it.finish === "Glossy" ? " selected" : "") + '>Glossy</option>' +
             '<option value="Glitzer"' + (it.finish === "Glitzer" ? " selected" : "") + '>Glitzer</option>' +
