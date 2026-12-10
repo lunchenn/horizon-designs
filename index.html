@@ -707,6 +707,45 @@ textarea { min-height: 72px; resize: vertical; }
 /* Variant Pills */
 .pill-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pill-group.single { grid-template-columns: minmax(0, 1fr); }
+.material-options { display: grid; gap: 10px; }
+.material-options.base-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.material-options.finish-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.material-option {
+  display: grid; gap: 8px; padding: 9px; border: 1px solid #b8c2d1;
+  border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.material-option:hover { border-color: var(--accent); }
+.material-option.active { border: 2px solid var(--accent); padding: 8px; box-shadow: 0 0 0 2px var(--accent-soft); }
+.material-swatch {
+  position: relative; display: block; height: 56px; overflow: hidden;
+  border: 1px solid rgba(16, 24, 40, .12); border-radius: 7px;
+}
+.material-swatch::after {
+  position: absolute; content: ""; left: 12%; right: 12%; top: 24%; bottom: 24%;
+  border: 1px solid rgba(255, 255, 255, .75); border-radius: 4px;
+}
+.material-swatch.base-standard {
+  background: repeating-linear-gradient(135deg, #f8fafc 0 8px, #e8edf3 8px 10px);
+}
+.material-swatch.base-holo {
+  background: linear-gradient(115deg, #8ee8ff 0%, #c7a6ff 25%, #fff3a6 47%, #9ef2ce 68%, #f8aee6 86%, #8ee8ff 100%);
+}
+.material-swatch.base-holo::before {
+  position: absolute; content: ""; inset: 0;
+  background: repeating-linear-gradient(125deg, transparent 0 12px, rgba(255,255,255,.55) 13px 15px, transparent 16px 27px);
+}
+.material-swatch.finish-matt { background: linear-gradient(135deg, #475467, #667085); }
+.material-swatch.finish-glossy { background: linear-gradient(145deg, #344054 0 34%, #fff 36% 43%, #98a2b3 47% 60%, #344054 80%); }
+.material-swatch.finish-glitter {
+  background-color: #51416f;
+  background-image: radial-gradient(circle, #fff 0 1px, transparent 1.5px), radial-gradient(circle, #f9d977 0 1.3px, transparent 1.8px), radial-gradient(circle, #a5f3fc 0 1px, transparent 1.7px), linear-gradient(135deg, #392d59, #8066a3);
+  background-position: 0 0, 8px 6px, 3px 11px, 0 0;
+  background-size: 15px 15px, 17px 17px, 13px 13px, auto;
+}
+.material-option-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+.material-option-hint { color: var(--muted); font-size: 11px; font-weight: 550; line-height: 1.35; }
+.material-help { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .pill-btn {
   border: 1px solid #b8c2d1; background: var(--surface); color: var(--ink);
   border-radius: var(--radius); padding: 10px 12px;
@@ -1201,6 +1240,7 @@ textarea { min-height: 72px; resize: vertical; }
 }
 @media (max-width: 560px) {
   .product-grid, .rev-grid, .footer-grid, .gal-grid, .perk-list, .mode-switch, .inline-edit-panel, .full-summary-meta { grid-template-columns: 1fr; }
+  .material-options.base-options, .material-options.finish-options { grid-template-columns: 1fr; }
   .newsletter-row { flex-direction: column; }
 
   .pdp-wrap { padding: 8px 0 56px; }
@@ -1645,19 +1685,41 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <div class="cfg-section-title" data-i18n="sec_mat">MATERIALS &amp; FINISHES</div>
 
           <div class="form-group">
-            <div class="form-label"><span data-i18n="lbl_base">Print Base</span></div>
-            <div class="pill-group single" id="base-pills">
-              <button type="button" class="pill-btn active" data-val="Standard" data-i18n="base_std">Standard</button>
-              <button type="button" class="pill-btn" data-val="Holo Chrome" data-i18n="base_holo">Holo Chrome</button>
+            <div class="form-label"><span data-i18n="lbl_base">Folienbasis</span></div>
+            <div class="material-options base-options" id="base-pills" role="group" aria-label="Folienbasis">
+              <button type="button" class="material-option active" data-val="Standardfolie" aria-pressed="true">
+                <span class="material-swatch base-standard" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="base_std">Standardfolie</span>
+                <span class="material-option-hint" data-i18n="base_std_hint">Klassische, nicht spiegelnde Folienoptik.</span>
+              </button>
+              <button type="button" class="material-option" data-val="Holo-Chrom-Folie" aria-pressed="false">
+                <span class="material-swatch base-holo" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="base_holo">Holo-Chrom-Folie</span>
+                <span class="material-option-hint" data-i18n="base_holo_hint">Irisierender Farbwechsel-Effekt im Licht.</span>
+              </button>
             </div>
+            <p class="material-help" data-i18n="base_finish_help">Die Folienbasis bestimmt den Grundeffekt. Das Finish beschreibt die Oberfläche und kann damit kombiniert werden.</p>
+            <p class="material-help" data-i18n="material_visual_note">Schaubilder sind beispielhafte Darstellungen der Effekte.</p>
           </div>
 
           <div class="form-group">
-            <div class="form-label"><span data-i18n="lbl_finish">Finish</span> <span class="opt" id="finish-label" data-i18n="fin_matt">Matt</span></div>
-            <div class="pill-group" id="finish-pills">
-              <button type="button" class="pill-btn active" data-val="Matt" data-i18n="fin_matt">Matt</button>
-              <button type="button" class="pill-btn" data-val="Glossy" data-i18n="fin_glossy">Glossy</button>
-              <button type="button" class="pill-btn" data-val="Glitzer" data-i18n="fin_glitter">Glitzer</button>
+            <div class="form-label"><span data-i18n="lbl_finish">Oberflächenfinish</span> <span class="opt" id="finish-label" data-i18n="fin_matt">Matt-Laminat</span></div>
+            <div class="material-options finish-options" id="finish-pills" role="group" aria-label="Oberflächenfinish">
+              <button type="button" class="material-option active" data-val="Matt" aria-pressed="true">
+                <span class="material-swatch finish-matt" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="fin_matt">Matt-Laminat</span>
+                <span class="material-option-hint" data-i18n="fin_matt_hint">Dezente Optik mit wenig Spiegelung.</span>
+              </button>
+              <button type="button" class="material-option" data-val="Glossy" aria-pressed="false">
+                <span class="material-swatch finish-glossy" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="fin_glossy">Glanz-Laminat</span>
+                <span class="material-option-hint" data-i18n="fin_glossy_hint">Glatter Glanz mit deutlicher Lichtreflexion.</span>
+              </button>
+              <button type="button" class="material-option" data-val="Glitzer" aria-pressed="false">
+                <span class="material-swatch finish-glitter" aria-hidden="true"></span>
+                <span class="material-option-name" data-i18n="fin_glitter">Glitzer-Finish</span>
+                <span class="material-option-hint" data-i18n="fin_glitter_hint">Feine Glitzerpartikel funkeln im Licht.</span>
+              </button>
             </div>
           </div>
             </div>
@@ -2302,8 +2364,15 @@ var I18N = {
     note_logos: 'Eigene Logos kannst du nach dem Absenden an <strong>horizondecalsx@gmail.com</strong> schicken.',
     lbl_racenum: 'Startnummer', ph_racenum: 'z. B. 77',
     sec_mat: 'MATERIAL & FINISH',
-    lbl_base: 'Druckbasis', base_std: 'Standard', base_holo: 'Holo Chrome',
-    lbl_finish: 'Finish', fin_matt: 'Matt', fin_glossy: 'Glänzend', fin_glitter: 'Glitzer',
+    lbl_base: 'Folienbasis', base_std: 'Standardfolie',
+    base_std_hint: 'Klassische Folie ohne Spiegeleffekt.',
+    base_holo: 'Holo-Chrom-Folie', base_holo_hint: 'Schimmert je nach Lichteinfall in mehreren Farben.',
+    base_finish_help: 'Die Folienbasis ist das Material. Das Finish bestimmt die Oberfläche – beides wird kombiniert.',
+    material_visual_note: 'Schaubilder sind beispielhafte Darstellungen der Effekte.',
+    lbl_finish: 'Oberflächenfinish', fin_matt: 'Matt-Laminat', fin_glossy: 'Glanz-Laminat', fin_glitter: 'Glitzer-Finish',
+    fin_matt_hint: 'Dezente Optik mit wenig Spiegelung.',
+    fin_glossy_hint: 'Glatter Glanz mit deutlicher Lichtreflexion.',
+    fin_glitter_hint: 'Feine Glitzerpartikel funkeln im Licht.',
     sec_extras: 'EXTRAS & BIKE-FOTOS',
     lbl_extra_parts: 'Zusätzliche Druckteile?',
     opt_please_select: 'Keine Extras',
@@ -2496,8 +2565,15 @@ var I18N = {
     note_logos: 'Personal logos can also be sent to <strong>horizondecalsx@gmail.com</strong> after sending your inquiry.',
     lbl_racenum: 'Race Number', ph_racenum: 'e.g. 77',
     sec_mat: 'MATERIALS & FINISHES',
-    lbl_base: 'Print Base', base_std: 'Standard', base_holo: 'Holo Chrome',
-    lbl_finish: 'Finish', fin_matt: 'Matt', fin_glossy: 'Glossy', fin_glitter: 'Glitter',
+    lbl_base: 'Foil Material', base_std: 'Standard foil',
+    base_std_hint: 'Classic foil with a non-reflective look.',
+    base_holo: 'Holo Chrome foil', base_holo_hint: 'Shifts through rainbow colors as the light moves.',
+    base_finish_help: 'The foil material is the base layer. The finish describes its surface; you choose one of each.',
+    material_visual_note: 'Illustrations are examples of the visual effects.',
+    lbl_finish: 'Surface Finish', fin_matt: 'Matte laminate', fin_glossy: 'Gloss laminate', fin_glitter: 'Glitter finish',
+    fin_matt_hint: 'A subtle look with minimal reflection.',
+    fin_glossy_hint: 'A smooth shine with clear light reflections.',
+    fin_glitter_hint: 'Fine glitter particles sparkle in the light.',
     sec_extras: "EXTRA'S & BIKE PHOTOS",
     lbl_extra_parts: 'Do You Need Extra Printed Parts?',
     opt_please_select: '-- Please select --',
@@ -2632,6 +2708,8 @@ function loadSavedCart() {
         var isFull = item.modeName && item.modeName.indexOf("Full Custom") === 0;
         item.modeName = isFull ? "Full Custom (€325)" : "Semi Custom (€180)";
         item.price = recalcItemPrice(item);
+        if (item.base === "Standard") item.base = "Standardfolie";
+        if (item.base === "Holo Chrome") item.base = "Holo-Chrom-Folie";
       }
       return item;
     });
@@ -2680,7 +2758,7 @@ var st = {
   c: 0,
   d: 0,
   sort: "featured",
-  base: "Standard",
+  base: "Standardfolie",
   finish: "Matt",
   files: [],
   items: initialCart,
@@ -2717,7 +2795,9 @@ function applyTranslations() {
   document.querySelectorAll(".lang-btn").forEach(function(b) { b.classList.toggle("active", b.dataset.lang === st.lang); });
   document.querySelectorAll("[data-i18n]").forEach(function(el) { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el) { el.placeholder = t(el.dataset.i18nPh); });
-  var activeFinish = document.querySelector("#finish-pills .pill-btn.active");
+  $("base-pills").setAttribute("aria-label", t("lbl_base"));
+  $("finish-pills").setAttribute("aria-label", t("lbl_finish"));
+  var activeFinish = document.querySelector("#finish-pills .material-option.active .material-option-name");
   if (activeFinish) $("finish-label").textContent = activeFinish.textContent;
   if (!st.files.length) $("file-status").textContent = t("no_file");
   setConfigStep(st.configStep, false);
@@ -3528,20 +3608,28 @@ function render() {
   $("btn-price").textContent = fmtEur(total);
 }
 
-document.querySelectorAll("#base-pills .pill-btn").forEach(function(btn) {
+document.querySelectorAll("#base-pills .material-option").forEach(function(btn) {
   btn.onclick = function() {
-    document.querySelectorAll("#base-pills .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll("#base-pills .material-option").forEach(function(b) {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     st.base = btn.dataset.val;
   };
 });
 
-document.querySelectorAll("#finish-pills .pill-btn").forEach(function(btn) {
+document.querySelectorAll("#finish-pills .material-option").forEach(function(btn) {
   btn.onclick = function() {
-    document.querySelectorAll("#finish-pills .pill-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll("#finish-pills .material-option").forEach(function(b) {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     st.finish = btn.dataset.val;
-    $("finish-label").textContent = btn.textContent;
+    $("finish-label").textContent = btn.querySelector(".material-option-name").textContent;
   };
 });
 
@@ -3732,9 +3820,14 @@ function renderSummaryPage() {
           '<div><label>Farbe</label>' + (String(it.colorName).indexOf("Multicolor") === 0
             ? '<input type="text" data-edit-field="colorName" data-id="' + it.id + '" value="' + esc(it.colorName) + '">'
             : '<select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select>') + '</div>' +
-          '<div><label>Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
+          '<div><label>Folienbasis</label><select data-edit-field="base" data-id="' + it.id + '">' +
+            '<option value="Standardfolie"' + (it.base === "Standardfolie" ? " selected" : "") + '>Standardfolie</option>' +
+            '<option value="Holo-Chrom-Folie"' + (it.base === "Holo-Chrom-Folie" ? " selected" : "") + '>Holo-Chrom-Folie</option>' +
+          '</select></div>' +
+          '<div><label>Oberflächenfinish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
             '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
             '<option value="Glossy"' + (it.finish === "Glossy" ? " selected" : "") + '>Glossy</option>' +
+            '<option value="Glitzer"' + (it.finish === "Glitzer" ? " selected" : "") + '>Glitzer</option>' +
           '</select></div>' +
           '<div><label>Startnummer</label><input type="text" maxlength="4" data-edit-field="raceNumber" data-id="' + it.id + '" value="' + (esc(it.raceNumber) || "").replace(/"/g, "&quot;") + '"></div>' +
           '<div><label>Extra-Teile</label><select data-edit-field="extraName" data-id="' + it.id + '">' +
