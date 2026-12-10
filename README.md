@@ -1,10 +1,11 @@
 # HORIZON DESIGNS
 
-Website für individuelle Grafik-Kits (Dekor) für Supermoto & Enduro. Kunden konfigurieren ein Kit (Semi Custom €220 Aktion / Full Custom €350), legen es in den Warenkorb und senden eine Anfrage. Den ersten Design-Entwurf gibt es per E-Mail innerhalb von 48 Stunden.
+Website für individuelle Grafik-Kits (Dekor) für Supermoto & Enduro. Kunden konfigurieren ein Kit (Semi Custom €180 statt €250 / Full Custom €325 statt €350), legen es in den Warenkorb und senden eine Anfrage. Holo Chrome als Druckbasis und Glitzer als Finish sind auswählbar. Auf die Aktionspreise sind keine zusätzlichen Rabattcodes anwendbar. Den ersten Design-Entwurf gibt es per E-Mail innerhalb von 48 Stunden.
 
 ## Features
 
 - Semi-Custom-Katalog und Full-Custom-Konfigurator
+- Aktionspreise, Holo-Chrome-Druckbasis und Glitzer-Finish
 - Warenkorb mit Bearbeiten, Entfernen und Zusammenfassung
 - Zweisprachig (DE / EN)
 - Anfragen mit eindeutiger Anfragenummer, Speicherung in Cloudflare D1 und E-Mail-Bestätigung
