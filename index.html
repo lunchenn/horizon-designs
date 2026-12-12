@@ -1091,6 +1091,11 @@ textarea { min-height: 72px; resize: vertical; }
 .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 14px; color: #fff; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #9ca3af; }
 .footer-col a:hover { color: #60a5fa; }
+.footer-contact-link { color: #60a5fa; text-decoration: underline; }
+.footer-crash {
+  margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12);
+  color: #d1d5db; font-size: 12.5px; line-height: 1.55;
+}
 .footer-link-btn {
   background: none; border: 0; padding: 0; color: inherit; font: inherit;
   cursor: pointer; text-align: left;
@@ -2138,8 +2143,10 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <p style="color:#9ca3af; font-size:13.5px; margin:0; line-height:1.6">
           Lukas Billensteiner<br>
           3388 Markersdorf-Haindorf, <span data-i18n="country_short">Österreich</span><br>
-          <a href="mailto:horizondecalsx@gmail.com" style="color:#60a5fa;text-decoration:underline">horizondecalsx@gmail.com</a>
+          <a href="mailto:horizondecalsx@gmail.com" class="footer-contact-link">horizondecalsx@gmail.com</a><br>
+          <a href="https://wa.me/4368120385902" class="footer-contact-link" target="_blank" rel="noopener noreferrer" data-i18n="ft_whatsapp">WhatsApp: +43 68120385902</a>
         </p>
+        <p class="footer-crash" data-i18n="ft_crash">Crash Replacement: einzelne Teile zum Austausch – €40 je Teil.</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2497,6 +2504,8 @@ var I18N = {
     terms_h2_3: '3. Bike-Angaben, Versand & Verklebung', terms_p_3: 'Bitte gib Marke, Modell, Baujahr und abweichende Verkleidungsteile vorab genau an. Der Versand innerhalb der EU ist kostenlos. Für Verklebefehler wird keine Haftung übernommen.',
     ft_about: 'Individuelle Grafik-Kits für Supermoto und Enduro.',
     ft_nav_h: 'Navigation', ft_leg_h: 'Rechtliches', ft_con_h: 'Kontakt & Standort',
+    ft_whatsapp: 'WhatsApp: +43 68120385902',
+    ft_crash: 'Crash Replacement: einzelne Teile zum Austausch – €40 je Teil.',
     ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
     cookie_link: 'Cookie-Einstellungen', cookie_open_btn: 'Cookie-Einstellungen öffnen',
     cb_title: 'Cookies & Warenkorb-Speicherung',
@@ -2697,6 +2706,8 @@ var I18N = {
     terms_h2_3: '3. Bike Info, Delivery & Application', terms_p_3: 'Please provide your bike brand, model, year and any non-standard plastics beforehand. Delivery within the EU is free. No liability is assumed for application errors.',
     ft_about: 'Custom graphic kits for supermoto and enduro.',
     ft_nav_h: 'Navigation', ft_leg_h: 'Legal', ft_con_h: 'Contact & Location',
+    ft_whatsapp: 'WhatsApp: +43 68120385902',
+    ft_crash: 'Crash replacement: individual parts for replacement – €40 per part.',
     ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
     cookie_link: 'Cookie Settings', cookie_open_btn: 'Open Cookie Settings',
     cb_title: 'Cookies & Cart Storage',
