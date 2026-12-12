@@ -1083,6 +1083,29 @@ textarea { min-height: 72px; resize: vertical; }
 .legal-table tr:last-child td { border-bottom: 0; }
 
 /* Footer */
+.crash-tab { padding: 0 0 56px; background: var(--bg); }
+.crash-panel {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.45fr) auto;
+  align-items: center; gap: 28px; padding: 34px 38px;
+  border: 1px solid #b91c1c; border-radius: 18px;
+  background: linear-gradient(120deg, #111827 0%, #1f2937 58%, #7f1d1d 100%);
+  color: #fff; box-shadow: 0 18px 45px rgba(17,24,39,.18);
+}
+.crash-panel::after {
+  position: absolute; content: ""; width: 210px; height: 210px; right: -70px; top: -95px;
+  border: 34px solid rgba(255,255,255,.07); border-radius: 50%;
+}
+.crash-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px; color: #fecaca; font-size: 12px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.crash-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 5px rgba(239,68,68,.18); }
+.crash-panel h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.05; letter-spacing: -.035em; }
+.crash-panel p { max-width: 730px; margin: 13px 0 0; color: #d1d5db; font-size: 15px; line-height: 1.55; }
+.crash-price { display: inline-flex; align-items: baseline; gap: 7px; margin-top: 18px; color: #fff; }
+.crash-price strong { font-size: 30px; line-height: 1; }
+.crash-price span { color: #fecaca; font-size: 13px; font-weight: 750; }
+.crash-actions { position: relative; z-index: 1; display: grid; justify-items: end; gap: 10px; min-width: 220px; }
+.crash-actions .btn { min-width: 220px; justify-content: center; background: #25d366; border-color: #25d366; color: #052e16; font-weight: 850; }
+.crash-actions .btn:hover { background: #20bd5a; border-color: #20bd5a; }
+.crash-actions small { color: #d1d5db; font-size: 11.5px; text-align: right; }
 .site-footer { background: #111827; color: #f8f9fb; padding: 56px 0 28px; }
 .footer-grid {
   display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 36px;
@@ -1092,10 +1115,6 @@ textarea { min-height: 72px; resize: vertical; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #9ca3af; }
 .footer-col a:hover { color: #60a5fa; }
 .footer-contact-link { color: #60a5fa; text-decoration: underline; }
-.footer-crash {
-  margin: 12px 0 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12);
-  color: #d1d5db; font-size: 12.5px; line-height: 1.55;
-}
 .footer-link-btn {
   background: none; border: 0; padding: 0; color: inherit; font: inherit;
   cursor: pointer; text-align: left;
@@ -1282,6 +1301,10 @@ textarea { min-height: 72px; resize: vertical; }
 @media (max-width: 560px) {
   .product-grid, .rev-grid, .footer-grid, .gal-grid, .perk-list, .mode-switch, .inline-edit-panel, .full-summary-meta { grid-template-columns: 1fr; }
   .material-options.base-options, .material-options.finish-options { grid-template-columns: 1fr; }
+  .crash-panel { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; }
+  .crash-actions { justify-items: stretch; min-width: 0; }
+  .crash-actions .btn { width: 100%; min-width: 0; }
+  .crash-actions small { text-align: left; }
   .newsletter-row { flex-direction: column; }
 
   .pdp-wrap { padding: 8px 0 56px; }
@@ -2109,6 +2132,24 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
   </div>
 </main>
 
+<!-- Crash Replacement -->
+<section class="crash-tab" aria-labelledby="crash-title">
+  <div class="w">
+    <div class="crash-panel">
+      <div>
+        <span class="crash-kicker" data-i18n="crash_kicker">Für bestehende Kunden</span>
+        <h2 class="disp" id="crash-title" data-i18n="crash_title">Crash Replacement</h2>
+        <p data-i18n="crash_text">Ist ein Teil deines Dekors beschädigt? Wir ersetzen einzelne Teile schnell und unkompliziert – damit dein Bike wieder aussieht wie zuvor.</p>
+        <div class="crash-price"><strong>€40</strong><span data-i18n="crash_price">je Einzelteil</span></div>
+      </div>
+      <div class="crash-actions">
+        <a href="https://wa.me/4368120385902" class="btn" target="_blank" rel="noopener noreferrer" data-i18n="crash_cta">Teil auf WhatsApp anfragen</a>
+        <small data-i18n="crash_note">Bitte Foto und betroffenen Teil senden.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Footer -->
 <footer class="site-footer">
   <div class="w">
@@ -2146,7 +2187,6 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           <a href="mailto:horizondecalsx@gmail.com" class="footer-contact-link">horizondecalsx@gmail.com</a><br>
           <a href="https://wa.me/4368120385902" class="footer-contact-link" target="_blank" rel="noopener noreferrer" data-i18n="ft_whatsapp">WhatsApp: +43 68120385902</a>
         </p>
-        <p class="footer-crash" data-i18n="ft_crash">Crash Replacement: einzelne Teile zum Austausch – €40 je Teil.</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2505,7 +2545,12 @@ var I18N = {
     ft_about: 'Individuelle Grafik-Kits für Supermoto und Enduro.',
     ft_nav_h: 'Navigation', ft_leg_h: 'Rechtliches', ft_con_h: 'Kontakt & Standort',
     ft_whatsapp: 'WhatsApp: +43 68120385902',
-    ft_crash: 'Crash Replacement: einzelne Teile zum Austausch – €40 je Teil.',
+    crash_kicker: 'Für bestehende Kunden',
+    crash_title: 'Crash Replacement',
+    crash_text: 'Ist ein Teil deines Dekors beschädigt? Wir ersetzen einzelne Teile schnell und unkompliziert – damit dein Bike wieder aussieht wie zuvor.',
+    crash_price: 'je Einzelteil',
+    crash_cta: 'Teil auf WhatsApp anfragen',
+    crash_note: 'Bitte Foto und betroffenen Teil senden.',
     ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
     cookie_link: 'Cookie-Einstellungen', cookie_open_btn: 'Cookie-Einstellungen öffnen',
     cb_title: 'Cookies & Warenkorb-Speicherung',
@@ -2707,7 +2752,12 @@ var I18N = {
     ft_about: 'Custom graphic kits for supermoto and enduro.',
     ft_nav_h: 'Navigation', ft_leg_h: 'Legal', ft_con_h: 'Contact & Location',
     ft_whatsapp: 'WhatsApp: +43 68120385902',
-    ft_crash: 'Crash replacement: individual parts for replacement – €40 per part.',
+    crash_kicker: 'For existing customers',
+    crash_title: 'Crash Replacement',
+    crash_text: 'Is one of your graphic parts damaged? We replace individual parts quickly and easily so your bike looks as it did before.',
+    crash_price: 'per individual part',
+    crash_cta: 'Ask on WhatsApp',
+    crash_note: 'Please send a photo and the affected part.',
     ft_copy: '© 2026 HORIZON DESIGNS · Lukas Billensteiner',
     cookie_link: 'Cookie Settings', cookie_open_btn: 'Open Cookie Settings',
     cb_title: 'Cookies & Cart Storage',
