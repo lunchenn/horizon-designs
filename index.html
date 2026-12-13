@@ -424,10 +424,6 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   padding: 4px 9px; border-radius: 4px;
 }
 .product-badge.blue { background: var(--accent); color: #fff; }
-.product-badge.sale { background: #dc2626; color: #fff; }
-.product-badge.sale + .product-badge { left: 112px; }
-.sale-price-original { margin-left: 8px; color: #98a2b3; text-decoration: line-through; font-size: 0.72em; font-weight: 700; }
-.coupon-semi-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff7ed; color: #9a3412; font-size: 13px; font-weight: 750; }
 .quick-add {
   position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2;
   background: rgba(248, 249, 251, 0.96); color: var(--ink);
@@ -1487,8 +1483,8 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
   </div>
   <div class="mobile-nav" id="mobile-nav">
     <a href="#home" data-route="home" data-i18n="nav_home_full">Startseite</a>
-    <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€180,00 · Aktion)</a>
-    <a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€325,00 · Aktion)</a>
+    <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€200,00)</a>
+    <a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€320,00)</a>
     <a href="#product" data-route="product" data-i18n="nav_cfg">Konfigurator</a>
     <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a>
     <a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a>
@@ -1505,10 +1501,10 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <div>
           <span class="eyebrow" data-i18n="hero_eyebrow">HORIZON DESIGNS · MX &amp; SUPERMOTO</span>
           <h1 class="disp" data-i18n="hero_h1">Dein Bike.<br>Dein Dekor.</h1>
-          <p data-i18n="hero_p">Aktionspreise: Semi-Custom-Kits für €180,00 statt €250,00 und Full-Custom-Designs für €325,00 statt €350,00. Passgenau für dein Modell und Baujahr.</p>
+          <p data-i18n="hero_p">Semi-Custom-Kits für €200,00 und Full-Custom-Designs für €320,00. Passgenau für dein Modell und Baujahr.</p>
           <div class="hero-acts">
-            <a class="btn accent" href="#semi-custom" data-route="semi-custom" data-i18n="hero_btn1">Semi Custom Aktion · €180</a>
-            <a class="btn outline" href="#full-custom" data-route="full-custom" data-i18n="hero_btn2">Full Custom Aktion · €325</a>
+            <a class="btn accent" href="#semi-custom" data-route="semi-custom" data-i18n="hero_btn1">Semi Custom · €200</a>
+            <a class="btn outline" href="#full-custom" data-route="full-custom" data-i18n="hero_btn2">Full Custom · €320</a>
           </div>
         </div>
         <div class="hero-media">
@@ -1523,8 +1519,8 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
     <div class="w">
       <div class="trust-bar">
-        <div class="trust-item"><div class="trust-icon">01</div><div><b data-i18n="tr1_b">Semi Custom · €180 statt €250</b><span data-i18n="tr1_s">Bestehende Designs angepasst an dein Bike</span></div></div>
-        <div class="trust-item"><div class="trust-icon">02</div><div><b data-i18n="tr2_b">Full Custom · €325 statt €350</b><span data-i18n="tr2_s">Komplett individuelles Design nach Wunsch</span></div></div>
+        <div class="trust-item"><div class="trust-icon">01</div><div><b data-i18n="tr1_b">Semi Custom · €200</b><span data-i18n="tr1_s">Bestehende Designs angepasst an dein Bike</span></div></div>
+        <div class="trust-item"><div class="trust-icon">02</div><div><b data-i18n="tr2_b">Full Custom · €320</b><span data-i18n="tr2_s">Komplett individuelles Design nach Wunsch</span></div></div>
         <div class="trust-item"><div class="trust-icon">03</div><div><b data-i18n="tr3_b">First design proof in max. 48h</b><span data-i18n="tr3_s">Erster Entwurf in maximal 48 Stunden</span></div></div>
         <div class="trust-item"><div class="trust-icon">04</div><div><b data-i18n="tr4_b">Free Delivery in EU</b><span data-i18n="tr4_s">Kostenloser Versand innerhalb der EU</span></div></div>
       </div>
@@ -1535,7 +1531,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <div class="section-head">
           <div>
             <h2 class="disp" data-i18n="feat_h2">Semi Custom &amp; Full Custom</h2>
-            <p data-i18n="feat_p">Wähle ein Design aus oder starte direkt ein Full-Custom-Kit zum Aktionspreis von €325,00.</p>
+            <p data-i18n="feat_p">Wähle ein Design aus oder starte direkt ein Full-Custom-Kit für €320,00.</p>
           </div>
           <a href="#semi-custom" data-route="semi-custom" class="btn outline" data-i18n="feat_all">Alle Semi-Custom-Kits →</a>
         </div>
@@ -1544,13 +1540,13 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     </section>
   </div>
 
-  <!-- VIEW 2: SEMI CUSTOM COLLECTION (€180 AKTION) -->
+  <!-- VIEW 2: SEMI CUSTOM COLLECTION (€200) -->
   <div class="view" id="view-semi-custom">
     <div class="collection-header">
       <div class="w">
         <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_semi">Semi Custom</span></div>
         <h1 class="disp" data-i18n="semi_h1">Semi Custom Kits</h1>
-        <p data-i18n="semi_p">Aktionspreis €180,00 statt €250,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.</p>
+        <p data-i18n="semi_p">Semi Custom für €200,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.</p>
       </div>
     </div>
 
@@ -1566,13 +1562,13 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     </div>
   </div>
 
-  <!-- VIEW 3: FULL CUSTOM TAB (€325 AKTION) -->
+  <!-- VIEW 3: FULL CUSTOM TAB (€320) -->
   <div class="view" id="view-full-custom">
     <div class="collection-header">
       <div class="w">
         <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_full">Full Custom</span></div>
         <h1 class="disp" data-i18n="full_h1">Full Custom Design</h1>
-        <p data-i18n="full_p">Aktionspreis €325,00 statt €350,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.</p>
+        <p data-i18n="full_p">Full Custom für €320,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.</p>
       </div>
     </div>
 
@@ -1580,18 +1576,18 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
       <div class="pdp-grid" style="margin-top:0">
         <div class="pdp-info">
           <div class="pdp-vendor">HORIZON DESIGNS · FULL CUSTOM</div>
-          <h2 class="pdp-title disp" data-i18n="full_box_h">Full Custom Kit · €325,00 statt €350,00</h2>
+          <h2 class="pdp-title disp" data-i18n="full_box_h">Full Custom Kit · €320,00</h2>
           <p class="cfg-subnote" data-i18n="full_box_p">
             Von Grund auf auf dein Bike abgestimmtes Unikat-Design. Inklusive Design-Proof vor dem Druck und Anpassungen bis zur Freigabe. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.
           </p>
           <ul class="perk-list">
-            <li data-i18n="fc_p1">Komplett eigenes Layout · Aktionspreis €325,00</li>
+            <li data-i18n="fc_p1">Komplett eigenes Layout · €320,00</li>
             <li data-i18n="fc_p2">Eigene Logos &amp; Sponsoren möglich</li>
             <li data-i18n="fc_p3">First design proof in max. 48h</li>
             <li data-i18n="fc_p4">Matt, Glossy oder Glitzer Finish</li>
           </ul>
           <button type="button" class="btn accent full" id="start-full-custom-btn" data-i18n="full_cta">
-            Full Custom im Konfigurator starten · €325,00
+            Full Custom im Konfigurator starten · €320,00
           </button>
         </div>
 
@@ -1631,15 +1627,15 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
         <div class="pdp-info">
           <div class="mode-switch" role="group" aria-label="Kit Mode">
-            <button type="button" class="mode-btn active" data-mode="semi" data-i18n="mode_semi">Semi Custom · €180,00 statt €250,00</button>
-            <button type="button" class="mode-btn" data-mode="full" data-i18n="mode_full">Full Custom · €325,00 statt €350,00</button>
+            <button type="button" class="mode-btn active" data-mode="semi" data-i18n="mode_semi">Semi Custom · €200,00</button>
+            <button type="button" class="mode-btn" data-mode="full" data-i18n="mode_full">Full Custom · €320,00</button>
           </div>
 
           <div class="pdp-vendor" id="pdp-mode-label" hidden>HORIZON DESIGNS · SEMI CUSTOM</div>
           <h1 class="pdp-title disp" id="kname">SLICKRACING – GRAPHICS KIT</h1>
 
           <div class="pdp-price-row">
-            <span class="pdp-price" id="price">€180,00 <small class="sale-price-original">€250,00</small></span>
+            <span class="pdp-price" id="price">€200,00</span>
             <span class="pdp-tax" data-i18n="pdp_tax">First design proof in max. 48h · Free delivery in EU</span>
           </div>
 
@@ -1841,7 +1837,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           </div>
 
           <button class="btn accent full" id="add-to-cart" type="button">
-            <span data-i18n="btn_req_proof">Weiter zur Anfrage</span> · <span id="btn-price">€180,00</span>
+            <span data-i18n="btn_req_proof">Weiter zur Anfrage</span> · <span id="btn-price">€200,00</span>
           </button>
           <div class="err-msg" id="err" role="alert"></div>
             </div>
@@ -1891,7 +1887,6 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
           </form>
           <div class="coupon-applied" id="coupon-applied" style="display:none"></div>
           <div class="coupon-msg" id="coupon-msg" role="status"></div>
-          <p class="coupon-semi-note" id="coupon-semi-note" data-i18n="cp_sale" hidden>Rabattcodes sind auf bereits reduzierte Aktionskits nicht anwendbar.</p>
         </div>
         <div class="summary-sub-row" id="summary-sub-row" style="display:none"><span data-i18n="cp_sub">Zwischensumme</span><span id="summary-sub">€0,00</span></div>
         <div class="summary-sub-row discount" id="summary-disc-row" style="display:none"><span data-i18n="cp_disc">Rabatt</span><span id="summary-disc">−€0,00</span></div>
@@ -1957,7 +1952,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
     <div class="w" style="padding-bottom:72px">
       <div class="steps-grid">
-        <div class="step-card"><span class="step-num" data-i18n="s1_n">SCHRITT 01</span><h3 data-i18n="s1_t">Semi oder Full Custom wählen</h3><p data-i18n="s1_b">Semi Custom (€180,00 statt €250,00) oder Full Custom (€325,00 statt €350,00), Base, Finish, Nummer und Bikedaten festlegen.</p></div>
+        <div class="step-card"><span class="step-num" data-i18n="s1_n">SCHRITT 01</span><h3 data-i18n="s1_t">Semi oder Full Custom wählen</h3><p data-i18n="s1_b">Semi Custom (€200,00) oder Full Custom (€320,00), Base, Finish, Nummer und Bikedaten festlegen.</p></div>
         <div class="step-card"><span class="step-num" data-i18n="s2_n">SCHRITT 02</span><h3 data-i18n="s2_t">First design proof in max. 48h</h3><p data-i18n="s2_b">Entwurf per E-Mail erhalten und Änderungswünsche bis zur Freigabe abstimmen.</p></div>
         <div class="step-card"><span class="step-num" data-i18n="s3_n">SCHRITT 03</span><h3 data-i18n="s3_t">Druck &amp; Laminat</h3><p data-i18n="s3_b">Nach deiner Freigabe wird das Kit mit deinem gewählten Finish laminiert und geschnitten.</p></div>
         <div class="step-card"><span class="step-num" data-i18n="s4_n">SCHRITT 04</span><h3 data-i18n="s4_t">Verkleben &amp; Fahren</h3><p data-i18n="s4_b">Free delivery in EU – auspacken, verkleben, losfahren.</p></div>
@@ -2005,7 +2000,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
       <div class="legal-notice-banner">
         <strong data-i18n="hobby_banner_t">Hinweis: Privates Hobbyprojekt (Reine Kostendeckung)</strong>
         <p data-i18n="hobby_banner_b">
-          HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Aktionspreise (€180,00 Semi Custom / €325,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.
+          HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Preise (€200,00 Semi Custom / €320,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.
         </p>
       </div>
 
@@ -2163,8 +2158,8 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
       <div class="footer-col">
         <h4 data-i18n="ft_nav_h">Navigation</h4>
         <ul>
-          <li><a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€180,00 · Aktion)</a></li>
-          <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€325,00 · Aktion)</a></li>
+          <li><a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€200,00)</a></li>
+          <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€320,00)</a></li>
           <li><a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a></li>
           <li><a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a></li>
           <li><a href="#track" data-route="track" data-i18n="nav_track">Auftragsfortschritt</a></li>
@@ -2267,7 +2262,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <div class="drawer-disc" id="drawer-disc" style="display:none"></div>
     <div class="subtotal-row">
       <span data-i18n="dr_sub">Gesamt</span>
-      <span id="drawer-total">€180,00</span>
+      <span id="drawer-total">€200,00</span>
     </div>
     <p style="font-size:12px; color:var(--muted); margin:0 0 14px" data-i18n="dr_note">First design proof in max. 48h · Free delivery in EU.</p>
     <button class="btn accent full" id="send-mail-btn" type="button" data-i18n="dr_send">Konfiguration prüfen</button>
@@ -2296,10 +2291,8 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 <script type="module">
 
 var EMPFAENGER = "horizondecalsx@gmail.com";
-var PRICE_SEMI = 180;
-var PRICE_FULL = 325;
-var PRICE_SEMI_ORIGINAL = 250;
-var PRICE_FULL_ORIGINAL = 350;
+var PRICE_SEMI = 200;
+var PRICE_FULL = 320;
 
 /* ---- RABATTCODES ----
    Die Codes liegen NICHT mehr im Quelltext, sondern in Cloudflare KV.
@@ -2378,8 +2371,8 @@ var I18N = {
     multi_add: '+ Farbe hinzufügen',
     multi_err: 'Bitte gib bei Multicolor mindestens einen gültigen Hex-Code ein (z. B. #FF5500).',
     nav_home: 'Start', nav_home_full: 'Startseite',
-    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€180,00 · Aktion)',
-    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€325,00 · Aktion)',
+    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€200,00)',
+    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€320,00)',
     nav_cfg: 'Konfigurator',
     nav_steps: 'Ablauf', nav_steps_full: 'So läuft es ab',
     nav_bikes: 'Galerie', nav_bikes_full: 'Galerie',
@@ -2387,17 +2380,17 @@ var I18N = {
     cta_design: 'Konfigurator',
     hero_eyebrow: 'HORIZON DESIGNS · SUPERMOTO & ENDURO',
     hero_h1: 'Dein Bike.<br>Dein Dekor.',
-    hero_p: 'Aktionspreise: Semi-Custom-Kits für €180,00 statt €250,00 und Full-Custom-Designs für €325,00 statt €350,00. Passgenau für dein Modell und Baujahr.',
-    hero_btn1: 'Semi Custom Aktion · €180',
-    hero_btn2: 'Full Custom Aktion · €325',
+    hero_p: 'Semi-Custom-Kits für €200,00 und Full-Custom-Designs für €320,00. Passgenau für dein Modell und Baujahr.',
+    hero_btn1: 'Semi Custom · €200',
+    hero_btn2: 'Full Custom · €320',
     hero_t1: 'Erster Entwurf in max. 48 h',
     hero_t2: 'Gratis Versand in der EU',
     plate_title: 'Custom Startnummer', plate_sub: 'Individuell anpassbar',
-    tr1_b: 'Semi Custom · €180 statt €250', tr1_s: 'Bestehende Designs angepasst an dein Bike',
-    tr2_b: 'Full Custom · €325 statt €350', tr2_s: 'Komplett individuelles Design nach Wunsch',
+    tr1_b: 'Semi Custom · €200', tr1_s: 'Bestehende Designs angepasst an dein Bike',
+    tr2_b: 'Full Custom · €320', tr2_s: 'Komplett individuelles Design nach Wunsch',
     tr3_b: 'Erster Entwurf in max. 48 h', tr3_s: 'Du siehst dein Design, bevor gedruckt wird',
     tr4_b: 'Gratis Versand in der EU', tr4_s: 'Keine Versandkosten innerhalb der EU',
-    feat_h2: 'Beliebte Designs', feat_p: 'Wähle ein Layout als Basis – wir passen es an dein Bike an. Full Custom aktuell zum Aktionspreis von €325,00.',
+    feat_h2: 'Beliebte Designs', feat_p: 'Wähle ein Layout als Basis – wir passen es an dein Bike an. Full Custom für €320,00.',
     feat_all: 'Alle Designs →',
     rev_h2: 'Das sagen Fahrer', rev_p: 'Platzhalter-Bewertungen – vor dem Launch durch echte Stimmen ersetzen.',
     ph_tag: 'Platzhalter',
@@ -2406,24 +2399,24 @@ var I18N = {
     rev3_q: '„Starke Farbkombination und präziser Zuschnitt.“',
     bc_home: 'Home', bc_steps: 'Ablauf', bc_bikes: 'Galerie',
     bc_imp: 'Impressum', bc_priv: 'Datenschutz', bc_terms: 'Hinweise',
-    semi_h1: 'Semi Custom Kits', semi_p: 'Aktionspreis €180,00 statt €250,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.',
-    full_h1: 'Full Custom Design', full_p: 'Aktionspreis €325,00 statt €350,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.',
-    full_box_h: 'Full Custom Kit · €325,00 statt €350,00',
+    semi_h1: 'Semi Custom Kits', semi_p: 'Semi Custom für €200,00. Basierend auf bestehenden Layouts – angepasst an dein Modell, Baujahr, Startnummer und Wunschfarben.',
+    full_h1: 'Full Custom Design', full_p: 'Full Custom für €320,00. Komplett neu entworfenes Dekor nach deinen Vorstellungen, Sponsoren, Verläufen und Details.',
+    full_box_h: 'Full Custom Kit · €320,00',
     full_box_p: 'Ein Unikat, von Grund auf für dein Bike entworfen – mit eigenen Logos, Sponsoren und Farbverläufen. Wähle Standard oder Chrome als Druckbasis sowie Matt, Glänzend oder Glitzer als Finish.',
-    fc_p1: 'Komplett eigenes Layout · Aktionspreis €325,00', fc_p2: 'Eigene Logos & Sponsoren möglich',
+    fc_p1: 'Komplett eigenes Layout · €320,00', fc_p2: 'Eigene Logos & Sponsoren möglich',
     fc_p3: 'Erster Entwurf in max. 48 h', fc_p4: 'Matt, Glänzend oder Glitzer',
-    full_cta: 'Full Custom konfigurieren · €325,00',
+    full_cta: 'Full Custom konfigurieren · €320,00',
     fc_s1_t: 'Idee & Referenz senden', fc_s1_b: 'Beschreibe Stil, Farbkonzept, Logos und Startnummer – Fotos deines Bikes helfen bei der Abstimmung.',
     fc_s2_t: 'Entwurf prüfen & verfeinern', fc_s2_b: 'Du erhältst deinen Entwurf in max. 48 h und kannst Details bis zur Druckfreigabe anpassen.',
     col_color_lbl: 'FARBVORSCHAU:',
     sort_lbl: 'Sortieren:', sort_feat: 'Empfohlen', sort_asc: 'Preis: Niedrig nach Hoch', sort_desc: 'Preis: Hoch nach Niedrig',
     b_best: 'Klassiker', b_new: 'Neu', b_pro: 'Pro',
-    card_sub: 'Farbe', card_open: 'Konfigurieren (€180,00)',
+    card_sub: 'Farbe', card_open: 'Konfigurieren (€200,00)',
     switch_design: 'DESIGN WECHSELN:',
-    mode_semi: 'Semi Custom · €180,00 statt €250,00',
-    mode_full: 'Full Custom · €325,00 statt €350,00',
-    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM AKTION (€180,00)',
-    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM AKTION (€325,00)',
+    mode_semi: 'Semi Custom · €200,00',
+    mode_full: 'Full Custom · €320,00',
+    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM (€200,00)',
+    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM (€320,00)',
     full_kit_title: 'FULL CUSTOM DESIGN',
     pdp_rating: '4.9 (48 Bewertungen · Platzhalter)',
     pdp_tax: 'Preis pro Kit · Anpassungen bis zur Freigabe inklusive',
@@ -2491,7 +2484,6 @@ var I18N = {
     cp_ok: 'Code {code} angewendet.', cp_bad: 'Dieser Code ist ungültig.', cp_expired: 'Dieser Code ist abgelaufen.', cp_used: 'Dieser Code wurde bereits verwendet.', cp_state_err: 'Die Einmalverwendung konnte nicht bestätigt werden. Bitte kontaktiere uns, bevor du die Anfrage erneut sendest.', cp_state_saved: 'Deine Anfrage {number} wurde gespeichert. Der Einmal-Rabatt konnte nicht bestätigt werden. Bitte kontaktiere uns und sende die Anfrage nicht erneut.',
     cp_min: 'Dieser Code gilt ab einem Warenwert von {min}.', cp_empty: 'Bitte gib einen Code ein.', cp_err: 'Code konnte gerade nicht geprüft werden. Bitte versuche es später erneut.',
     cp_sub: 'Zwischensumme', cp_disc: 'Rabatt',
-    cp_sale: 'Rabattcodes sind auf bereits reduzierte Aktionskits nicht anwendbar.',
     nav_track: 'Auftragsfortschritt', tr_h1: 'Auftragsfortschritt',
     tr_p: 'Gib deine Auftragsnummer und die bei der Bestellung verwendete E-Mail-Adresse ein.',
     tr_order_label: 'Auftragsnummer', tr_order_ph: 'HD-0123456789AB',
@@ -2510,7 +2502,7 @@ var I18N = {
     tr_status_completed: 'Abgeschlossen', tr_status_cancelled: 'Abgebrochen',
     tr_note: 'Deine Auftragsnummer steht in der Bestätigungs-E-Mail. Zum Schutz deiner Daten benötigst du zusätzlich deine Bestell-E-Mail-Adresse.',
     steps_h1: 'In 4 Schritten zum fertigen Bike', steps_p: 'Erst den Entwurf prüfen, dann die Freigabe erteilen.',
-    s1_n: 'SCHRITT 01', s1_t: 'Semi oder Full Custom wählen', s1_b: 'Semi Custom (€180,00 statt €250,00) oder Full Custom (€325,00 statt €350,00), Base, Finish, Nummer und Bikedaten festlegen.',
+    s1_n: 'SCHRITT 01', s1_t: 'Semi oder Full Custom wählen', s1_b: 'Semi Custom (€200,00) oder Full Custom (€320,00), Base, Finish, Nummer und Bikedaten festlegen.',
     s2_n: 'SCHRITT 02', s2_t: 'Erster Entwurf in max. 48 h', s2_b: 'Du erhältst den Entwurf per E-Mail und stimmst Änderungen bis zur Freigabe ab.',
     s3_n: 'SCHRITT 03', s3_t: 'Druck & Laminat', s3_b: 'Nach deiner Freigabe wird das Kit mit deinem gewählten Finish laminiert und geschnitten.',
     s4_n: 'SCHRITT 04', s4_t: 'Verkleben & Fahren', s4_b: 'Kostenlose Lieferung in der EU – auspacken, verkleben, losfahren.',
@@ -2518,7 +2510,7 @@ var I18N = {
     bikes_h1: 'Galerie', bikes_p: 'Builds aus der Supermoto- und Enduro-Community.', bikes_btn: 'Semi Custom Kits ansehen',
     imp_h1: 'Impressum & Offenlegung', imp_p: 'Angaben gemäß § 5 ECG und Offenlegung nach § 25 Mediengesetz (Österreich).',
     hobby_banner_t: 'Hinweis: Privates Hobbyprojekt (Reine Kostendeckung)',
-    hobby_banner_b: 'HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Aktionspreise (€180,00 Semi Custom / €325,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.',
+    hobby_banner_b: 'HORIZON DESIGNS wird als privates Hobbyprojekt betrieben. Es besteht keinerlei Gewinnerzielungsabsicht; angegebene Preise (€200,00 Semi Custom / €320,00 Full Custom) dienen ausschließlich zur Deckung der anfallenden Material-, Druck-, Laminier-, Maschinen- und Versandkosten.',
     imp_h2_1: 'Verantwortlich für den Inhalt', imp_country: 'Niederösterreich, Österreich', country_short: 'Österreich',
     imp_h2_2: 'Kontakt', imp_email_lbl: 'E-Mail:',
     imp_h2_3: 'Gegenstand der Website', imp_p_3: 'Information und Design-Proof-Anfrage für individuell gestaltete Motorrad-Aufklebersätze.',
@@ -2587,8 +2579,8 @@ var I18N = {
     multi_add: '+ Add color',
     multi_err: 'Please enter at least one valid hex code for Multicolor (e.g. #FF5500).',
     nav_home: 'Home', nav_home_full: 'Home',
-    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€180.00 sale)',
-    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€325.00 sale)',
+    nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€200.00)',
+    nav_full: 'Full Custom', nav_full_full: 'Full Custom (€320.00)',
     nav_cfg: 'Configurator',
     nav_steps: 'How It Works', nav_steps_full: 'How It Works',
     nav_bikes: 'Gallery', nav_bikes_full: 'Gallery',
@@ -2596,17 +2588,17 @@ var I18N = {
     cta_design: 'Configurator',
     hero_eyebrow: 'HORIZON DESIGNS · SUPERMOTO & ENDURO',
     hero_h1: 'Your Bike.<br>Your Graphics.',
-    hero_p: 'Sale prices: Semi Custom kits for €180.00 instead of €250.00 and fully bespoke Full Custom designs for €325.00 instead of €350.00.',
-    hero_btn1: 'Semi Custom Sale · €180',
-    hero_btn2: 'Full Custom Sale · €325',
+    hero_p: 'Semi Custom kits for €200.00 and fully bespoke Full Custom designs for €320.00.',
+    hero_btn1: 'Semi Custom · €200',
+    hero_btn2: 'Full Custom · €320',
     hero_t1: 'First design proof in max. 48h',
     hero_t2: 'Free delivery in EU',
     plate_title: 'Custom Race Number', plate_sub: 'Fully customizable',
-    tr1_b: 'Semi Custom · €180 instead of €250', tr1_s: 'Existing layouts adapted to your bike',
-    tr2_b: 'Full Custom · €325 instead of €350', tr2_s: 'Bespoke design built to your specs',
+    tr1_b: 'Semi Custom · €200', tr1_s: 'Existing layouts adapted to your bike',
+    tr2_b: 'Full Custom · €320', tr2_s: 'Bespoke design built to your specs',
     tr3_b: 'First proof in max. 48h', tr3_s: 'See your design before anything is printed',
     tr4_b: 'Free delivery in the EU', tr4_s: 'No shipping costs within the EU',
-    feat_h2: 'Popular Designs', feat_p: 'Pick a layout as your base – we adapt it to your bike. Full Custom is currently €325.00 on sale.',
+    feat_h2: 'Popular Designs', feat_p: 'Pick a layout as your base – we adapt it to your bike. Full Custom is €320.00.',
     feat_all: 'All Designs →',
     rev_h2: 'Rider Feedback', rev_p: 'Placeholder reviews – replace with real customer feedback before launch.',
     ph_tag: 'Placeholder',
@@ -2615,24 +2607,24 @@ var I18N = {
     rev3_q: '“Strong color combo and clean contour cutting.”',
     bc_home: 'Home', bc_steps: 'How It Works', bc_bikes: 'Gallery',
     bc_imp: 'Imprint', bc_priv: 'Privacy Policy', bc_terms: 'Terms & Notes',
-    semi_h1: 'Semi Custom Kits', semi_p: 'Sale price €180.00 instead of €250.00. Based on existing layouts – tailored to your model, year, race number and colors.',
-    full_h1: 'Full Custom Design', full_p: 'Sale price €325.00 instead of €350.00. Ground-up custom graphics designed around your ideas, sponsors, flow and details.',
-    full_box_h: 'Full Custom Kit · €325.00 instead of €350.00',
+    semi_h1: 'Semi Custom Kits', semi_p: 'Semi Custom for €200.00. Based on existing layouts – tailored to your model, year, race number and colors.',
+    full_h1: 'Full Custom Design', full_p: 'Full Custom for €320.00. Ground-up custom graphics designed around your ideas, sponsors, flow and details.',
+    full_box_h: 'Full Custom Kit · €320.00',
     full_box_p: 'A one-of-a-kind design built from scratch for your bike – with your own logos, sponsors and gradients. Choose Standard or Chrome print base and Matt, Glossy or Glitter finish.',
-    fc_p1: 'Fully bespoke layout · sale price €325.00', fc_p2: 'Custom logos & sponsors supported',
+    fc_p1: 'Fully bespoke layout · €320.00', fc_p2: 'Custom logos & sponsors supported',
     fc_p3: 'First proof in max. 48h', fc_p4: 'Matt, Glossy or Glitter finish',
-    full_cta: 'Configure Full Custom · €325.00',
+    full_cta: 'Configure Full Custom · €320.00',
     fc_s1_t: 'Send Idea & Reference', fc_s1_b: 'Describe style, color direction, logos and race number – bike photos help match fitment.',
     fc_s2_t: 'Review & Refine Proof', fc_s2_b: 'Receive your first proof in max. 48h and refine details before approval.',
     col_color_lbl: 'COLOR PREVIEW:',
     sort_lbl: 'Sort:', sort_feat: 'Featured', sort_asc: 'Price: Low to High', sort_desc: 'Price: High to Low',
     b_best: 'Classic', b_new: 'New', b_pro: 'Pro',
-    card_sub: 'Color', card_open: 'Configure (€180.00)',
+    card_sub: 'Color', card_open: 'Configure (€200.00)',
     switch_design: 'SWITCH DESIGN:',
-    mode_semi: 'Semi Custom · €180.00 instead of €250.00',
-    mode_full: 'Full Custom · €325.00 instead of €350.00',
-    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM SALE (€180.00)',
-    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM SALE (€325.00)',
+    mode_semi: 'Semi Custom · €200.00',
+    mode_full: 'Full Custom · €320.00',
+    mode_lbl_semi: 'HORIZON DESIGNS · SEMI CUSTOM (€200.00)',
+    mode_lbl_full: 'HORIZON DESIGNS · FULL CUSTOM (€320.00)',
     full_kit_title: 'FULL CUSTOM DESIGN',
     pdp_rating: '4.9 (48 Reviews · Placeholder)',
     pdp_tax: 'Price per kit · revisions until approval included',
@@ -2698,7 +2690,6 @@ var I18N = {
     cp_ok: 'Code {code} applied.', cp_bad: 'This code is not valid.', cp_expired: 'This code has expired.', cp_used: 'This code has already been used.', cp_state_err: 'The one-time use could not be confirmed. Please contact us before submitting the inquiry again.', cp_state_saved: 'Your inquiry {number} was saved. The one-time discount could not be confirmed. Please contact us and do not submit the inquiry again.',
     cp_min: 'This code requires a cart value of at least {min}.', cp_empty: 'Please enter a code.', cp_err: 'The code could not be checked right now. Please try again later.',
     cp_sub: 'Subtotal', cp_disc: 'Discount',
-    cp_sale: 'Discount codes cannot be applied to discounted kits.',
     nav_track: 'Order progress', tr_h1: 'Order progress',
     tr_p: 'Enter your order number and the email address used when placing the order.',
     tr_order_label: 'Order number', tr_order_ph: 'HD-0123456789AB',
@@ -2717,7 +2708,7 @@ var I18N = {
     tr_status_completed: 'Completed', tr_status_cancelled: 'Cancelled',
     tr_note: 'Your order number is in the confirmation email. For privacy, you also need the email address used at checkout.',
     steps_h1: '4 Steps To Your Bike', steps_p: 'Review your proof first, approve it afterwards.',
-    s1_n: 'STEP 01', s1_t: 'Choose Semi or Full Custom', s1_b: 'Semi Custom (€180.00 instead of €250.00) or Full Custom (€325.00 instead of €350.00), base, finish, number and bike specs.',
+    s1_n: 'STEP 01', s1_t: 'Choose Semi or Full Custom', s1_b: 'Semi Custom (€200.00) or Full Custom (€320.00), base, finish, number and bike specs.',
     s2_n: 'STEP 02', s2_t: 'First proof in max. 48h', s2_b: 'Receive the proof by email and agree on changes until approval.',
     s3_n: 'STEP 03', s3_t: 'Print & Laminate', s3_b: 'Once approved, the kit is laminated with your selected finish and cut.',
     s4_n: 'STEP 04', s4_t: 'Apply & Ride', s4_b: 'Free delivery in the EU – unpack, apply, ride.',
@@ -2725,7 +2716,7 @@ var I18N = {
     bikes_h1: 'Gallery', bikes_p: 'Supermoto and enduro builds from riders.', bikes_btn: 'View Semi Custom Kits',
     imp_h1: 'Imprint & Disclosure', imp_p: 'Details under § 5 ECG and § 25 Media Act (Austria).',
     hobby_banner_t: 'Notice: Private Hobby Project (Cost Recovery Only)',
-    hobby_banner_b: 'HORIZON DESIGNS is run as a private hobby project with no profit intent; sale prices (€180.00 Semi Custom / €325.00 Full Custom) only cover material, printing, lamination, machine, and shipping costs.',
+    hobby_banner_b: 'HORIZON DESIGNS is run as a private hobby project with no profit intent; the listed prices (€200.00 Semi Custom / €320.00 Full Custom) only cover material, printing, lamination, machine, and shipping costs.',
     imp_h2_1: 'Responsible Person', imp_country: 'Lower Austria, Austria', country_short: 'Austria',
     imp_h2_2: 'Contact', imp_email_lbl: 'Email:',
     imp_h2_3: 'Purpose of Website', imp_p_3: 'Information and design proof requests for custom motorcycle decal kits.',
@@ -2810,7 +2801,7 @@ function loadSavedCart() {
     return parsed.map(function(item) {
       if (item) {
         var isFull = item.modeName && item.modeName.indexOf("Full Custom") === 0;
-        item.modeName = isFull ? "Full Custom (€325)" : "Semi Custom (€180)";
+        item.modeName = isFull ? "Full Custom (€320)" : "Semi Custom (€200)";
         item.price = recalcItemPrice(item);
         if (item.base === "Standard") item.base = "Standardfolie";
         if (item.base === "Holo Chrome" || item.base === "Holo-Chrom-Folie") item.base = "Chrome-Folie";
@@ -3440,8 +3431,7 @@ function createProductCard(d) {
   var card = document.createElement("div");
   card.className = "product-card";
   var badgeText = d.badgeKey ? t(d.badgeKey) : (d.badge || "");
-  var badgeHtml = '<span class="product-badge sale">' + esc(st.lang === "de" ? "AKTION · −€70" : "SALE · −€70") + '</span>';
-  badgeHtml += badgeText ? '<span class="product-badge' + (d.badgeKey === "b_best" ? " blue" : "") + '">' + badgeText + '</span>' : '';
+  var badgeHtml = badgeText ? '<span class="product-badge' + (d.badgeKey === "b_best" ? " blue" : "") + '">' + badgeText + '</span>' : '';
   card.innerHTML =
     '<div class="product-media">' +
       badgeHtml +
@@ -3449,7 +3439,7 @@ function createProductCard(d) {
       '<div class="quick-add">' + t("card_open") + '</div>' +
     '</div>' +
     '<h3 class="product-title">' + d.n + '</h3>' +
-    '<div class="product-meta"><span>' + (t("card_sub") + ': ' + C[st.c].n) + '</span><span class="product-price">' + fmtEur(d.price || PRICE_SEMI) + '<small class="sale-price-original">' + fmtEur(PRICE_SEMI_ORIGINAL) + '</small></span></div>';
+    '<div class="product-meta"><span>' + (t("card_sub") + ': ' + C[st.c].n) + '</span><span class="product-price">' + fmtEur(d.price || PRICE_SEMI) + '</span></div>';
   card.onclick = function() { st.d = d.id; st.mode = "semi"; st.imgIdx = 0; setConfigStep(0, false); render(); go("product"); };
   return card;
 }
@@ -3478,7 +3468,7 @@ function calcSubtotal() {
 }
 
 function eligibleCouponSubtotal() {
-  return 0;
+  return calcSubtotal();
 }
 
 /* Prüft den aktuell eingelösten Code gegen den Warenkorb. */
@@ -3487,7 +3477,7 @@ function couponStatus(code) {
   if (!c) return { ok: false, reason: "bad", amount: 0 };
   if (c.until && new Date() > new Date(c.until + "T23:59:59")) return { ok: false, reason: "expired", amount: 0 };
   var eligible = eligibleCouponSubtotal();
-  if (!eligible) return { ok: false, reason: "sale", amount: 0 };
+  if (!eligible) return { ok: false, reason: "bad", amount: 0 };
   if (c.min && eligible < c.min) return { ok: false, reason: "min", min: c.min, amount: 0 };
   var amt = c.type === "percent" ? eligible * c.value / 100 : c.value;
   amt = Math.min(Math.round(amt * 100) / 100, eligible);
@@ -3524,13 +3514,6 @@ function renderTotals() {
 
   var form = $("coupon-form"), applied = $("coupon-applied"), msg = $("coupon-msg");
   if (!form || !applied || !msg) return;
-  var saleOnlyCart = st.items.length > 0 && eligibleCouponSubtotal() === 0;
-  var semiNote = $("coupon-semi-note");
-  if (semiNote) semiNote.hidden = !saleOnlyCart;
-  if (saleOnlyCart) {
-    st.coupon = null;
-    st.couponDef = null;
-  }
   if (st.coupon && stt && stt.ok) {
     form.style.display = "none";
     applied.style.display = "flex";
@@ -3550,22 +3533,12 @@ function renderTotals() {
       msg.className = "coupon-msg"; msg.textContent = "";
     }
   }
-  if (saleOnlyCart) {
-    form.style.display = "none";
-    applied.style.display = "none";
-  }
 }
 
 var couponBusy = false;
 function applyCoupon(raw) {
   var code = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
   if (!code) { st.couponMsg = { kind: "bad", text: t("cp_empty") }; st.coupon = null; st.couponDef = null; return renderTotals(); }
-  if (eligibleCouponSubtotal() === 0) {
-    st.couponMsg = { kind: "bad", text: t("cp_sale") };
-    st.coupon = null;
-    st.couponDef = null;
-    return renderTotals();
-  }
   if (couponBusy) return;
   couponBusy = true;
   var btn = $("coupon-btn");
@@ -3574,10 +3547,7 @@ function applyCoupon(raw) {
   fetch("/api/coupon", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      code: code,
-      items: st.items.map(function(item) { return { modeName: item.modeName }; })
-    })
+    body: JSON.stringify({ code: code })
   })
     .then(function(res) { return res.json(); })
     .then(function(d) {
@@ -3585,8 +3555,7 @@ function applyCoupon(raw) {
         st.coupon = null; st.couponDef = null;
         var errorKey = d && d.reason === "expired" ? "cp_expired" :
           d && d.reason === "used" ? "cp_used" :
-          d && d.reason === "config" ? "cp_err" :
-          d && d.reason === "sale" ? "cp_sale" : "cp_bad";
+          d && d.reason === "config" ? "cp_err" : "cp_bad";
         st.couponMsg = { kind: "bad", text: t(errorKey) };
         return;
       }
@@ -3712,8 +3681,7 @@ function render() {
     swWrap.appendChild(chip);
   });
 
-  var originalTotal = total + (isFull ? PRICE_FULL_ORIGINAL - PRICE_FULL : PRICE_SEMI_ORIGINAL - PRICE_SEMI);
-  $("price").innerHTML = fmtEur(total) + '<small class="sale-price-original">' + fmtEur(originalTotal) + '</small>';
+  $("price").textContent = fmtEur(total);
   $("btn-price").textContent = fmtEur(total);
 }
 
@@ -4260,7 +4228,7 @@ $("add-to-cart").onclick = function() {
 
   var d = D[st.d] || DEFAULT_DECALS[0];
   var isFull = st.mode === "full";
-  var modeName = isFull ? "Full Custom (€325)" : "Semi Custom (€180)";
+  var modeName = isFull ? "Full Custom (€320)" : "Semi Custom (€200)";
   var kitName = (isFull ? "Full Custom Design" : d.n);
   var shortName = isFull ? "Full Custom" : d.short;
   var colorName = colorLabel();
