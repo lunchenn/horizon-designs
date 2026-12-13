@@ -1019,7 +1019,8 @@ textarea { min-height: 72px; resize: vertical; }
 /* Process Steps */
 .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .process-figure {
-  margin: 0 0 28px;
+  max-width: 760px;
+  margin: 0 auto 28px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -1028,9 +1029,8 @@ textarea { min-height: 72px; resize: vertical; }
 .process-figure img {
   display: block;
   width: 100%;
-  height: clamp(320px, 42vw, 520px);
-  object-fit: cover;
-  object-position: 50% 66%;
+  height: auto;
+  object-fit: contain;
 }
 .step-card {
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
@@ -1057,7 +1057,6 @@ textarea { min-height: 72px; resize: vertical; }
 
 @media (max-width: 760px) {
   .gal-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .process-figure img { height: 360px; object-position: 50% 62%; }
 }
 .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .rev-card {
