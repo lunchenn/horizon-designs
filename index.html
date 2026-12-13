@@ -1105,16 +1105,141 @@ textarea { min-height: 72px; resize: vertical; }
 
 @media (max-width: 760px) {
   .gal-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .process-layout {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
-  .process-figure {
-    max-width: 100%;
-  }
-  .process-layout .steps-grid {
-    grid-template-columns: 1fr;
-  }
+/* ===== Ablauf: Bild links, Timeline rechts ===== */
+.process-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: stretch;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* Bild füllt die komplette Höhe der rechten Spalte */
+.process-figure {
+  position: relative;
+  max-width: none;
+  min-height: 520px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+}
+.process-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+}
+.process-figure::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 35%;
+  background: linear-gradient(to top, rgba(17,24,39,.35), transparent);
+  pointer-events: none;
+}
+
+/* Schritte als vertikale Timeline */
+.process-layout .steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  counter-reset: step;
+}
+.process-layout .step-card {
+  counter-increment: step;
+  flex: 1;
+  position: relative;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 20px;
+  align-content: center;
+  align-items: start;
+  min-height: 0;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #ffffff 0%, var(--surface) 100%);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.process-layout .step-card:hover {
+  transform: translateX(4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Nummern-Kreis */
+.process-layout .step-card::before {
+  content: counter(step, decimal-leading-zero);
+  position: static;
+  grid-row: 1 / span 3;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  box-shadow: 0 6px 16px rgba(37,99,235,.3);
+}
+
+/* Verbindungslinie zum nächsten Schritt */
+.process-layout .step-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 51px;           /* Mitte des Kreises: 26px Padding + 26px Radius − 1px */
+  top: calc(100% - 22px + 70px - 70px);
+  top: calc(50% + 26px + 4px);
+  bottom: -16px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px);
+  opacity: .35;
+  z-index: 0;
+}
+
+.process-layout .step-num {
+  grid-column: 2;
+  justify-self: start;
+  margin: 0 0 4px;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+.process-layout .step-card h3 {
+  grid-column: 2;
+  margin: 0 0 6px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.25;
+}
+.process-layout .step-card p {
+  grid-column: 2;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Tablet & Mobil */
+@media (max-width: 900px) {
+  .process-layout { grid-template-columns: 1fr; padding: 20px; gap: 22px; }
+  .process-figure { min-height: 0; aspect-ratio: 4 / 3; }
+  .process-figure img { object-position: center 60%; }
+  .process-layout .step-card { flex: none; padding: 18px 18px; column-gap: 16px; grid-template-columns: 44px minmax(0, 1fr); }
+  .process-layout .step-card::before { width: 44px; height: 44px; font-size: 20px; }
+  .process-layout .step-card:not(:last-child)::after { left: 39px; }
+}
 }
 .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .rev-card {
