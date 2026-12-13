@@ -1020,12 +1020,12 @@ textarea { min-height: 72px; resize: vertical; }
 .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .process-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
   gap: 28px;
 }
 .process-figure {
-  max-width: 460px;
+  max-width: 500px;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -1040,6 +1040,40 @@ textarea { min-height: 72px; resize: vertical; }
 }
 .process-layout .steps-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.process-layout .step-card {
+  min-height: 245px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: linear-gradient(145deg, #ffffff 0%, var(--surface) 100%);
+}
+.process-layout .step-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #60a5fa);
+}
+.process-layout .step-num {
+  font-size: 12px;
+  padding: 5px 11px;
+  margin-bottom: 18px;
+  letter-spacing: .03em;
+}
+.process-layout .step-card h3 {
+  font-size: clamp(18px, 1.55vw, 21px);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.process-layout .step-card p {
+  font-size: 15px;
+  line-height: 1.65;
 }
 .step-card {
   border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px;
