@@ -2278,7 +2278,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
       </svg>
     </div>
-    <h2 class="ty-headline disp" id="ty-headline">DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN!</h2>
+    <h2 class="ty-headline disp" id="ty-headline">WILLKOMMEN BEI HORIZON DESIGN!</h2>
     <p class="ty-thanks" id="ty-thanks">
       Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Bike-Fotos oder Logos kannst du an horizondecalsx@gmail.com schicken.
     </p>
@@ -3776,10 +3776,10 @@ $("backdrop").onclick = closeDrawer;
 function openThankYou(userName, summaryText, requestNumber, customerEmailSent) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
-    $("ty-headline").textContent = "THANK YOU FOR YOUR TRUST, WE WON'T LET YOU DOWN, " + labelName + "!";
+    $("ty-headline").textContent = "WELCOME TO HORIZON DESIGN, " + labelName + "!";
     $("ty-thanks").textContent = "Thank you for choosing us! Your inquiry has been sent – your first proof arrives in max. 48h. Your inquiry number is " + requestNumber + "." + (st.photosHint ? " Your bike photos could not be attached – please send them together with any logos to horizondecalsx@gmail.com." : " You can send custom logos to horizondecalsx@gmail.com.") + (customerEmailSent === false ? " " + t("sum_customer_email_fail") : "");
   } else {
-    $("ty-headline").textContent = "DANKE FÜR DEIN VERTRAUEN, WIR WERDEN DICH NICHT ENTÄUSCHEN, " + labelName + "!";
+    $("ty-headline").textContent = "WILLKOMMEN BEI HORIZON DESIGN, " + labelName + "!";
     $("ty-thanks").textContent = "Vielen Dank, dass du dich für uns entschieden hast! Deine Anfrage wurde übermittelt – deinen ersten Entwurf erhältst du in max. 48 h. Deine Anfragenummer lautet " + requestNumber + "." + (st.photosHint ? " Deine Bike-Fotos konnten nicht angehängt werden – bitte schick sie zusammen mit eventuellen Logos an horizondecalsx@gmail.com." : " Eigene Logos kannst du an horizondecalsx@gmail.com schicken.") + (customerEmailSent === false ? " " + t("sum_customer_email_fail") : "");
   }
   $("ty-spam-note").textContent = t("ty_spam_note");
