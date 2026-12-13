@@ -1997,6 +1997,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
               <option value="19" data-n="Extra Front Fender Decal" data-i18n="ep_fender">Extra Front Fender Decal (+€19,00)</option>
               <option value="22" data-n="Extra Swingarm Decals" data-i18n="ep_swing">Extra Swingarm Decals (+€22,00)</option>
               <option value="35" data-n="Extra Shroud / Radiator Decals" data-i18n="ep_shroud">Extra Shroud / Radiator Decals (+€35,00)</option>
+              <option value="20" data-n="20 Mini Headlights" data-i18n="ep_headlights">20 Mini Headlights (+€20,00)</option>
             </select>
           </div>
 
@@ -2663,7 +2664,7 @@ var I18N = {
     sec_extras: 'EXTRAS & BIKE-FOTOS',
     lbl_extra_parts: 'Zusätzliche Druckteile?',
     opt_please_select: 'Keine Extras',
-    ep_fender: 'Zusätzliches Frontfender-Dekor (+€19,00)', ep_swing: 'Zusätzliche Schwingen-Dekore (+€22,00)', ep_shroud: 'Zusätzliche Spoiler-/Kühlerdekore (+€35,00)',
+    ep_fender: 'Zusätzliches Frontfender-Dekor (+€19,00)', ep_swing: 'Zusätzliche Schwingen-Dekore (+€22,00)', ep_shroud: 'Zusätzliche Spoiler-/Kühlerdekore (+€35,00)', ep_headlights: '20 Mini-Headlights (+€20,00)',
     lbl_upload: 'Fotos deines Bikes', btn_choose_file: 'Datei wählen', txt_drop_file: 'oder hierher ziehen',
     no_file: 'Keine ausgewählt',
     sec_contact: 'KONTAKT',
@@ -2872,7 +2873,7 @@ var I18N = {
     sec_extras: "EXTRA'S & BIKE PHOTOS",
     lbl_extra_parts: 'Do You Need Extra Printed Parts?',
     opt_please_select: '-- Please select --',
-    ep_fender: 'Extra Front Fender Decal (+€19,00)', ep_swing: 'Extra Swingarm Decals (+€22,00)', ep_shroud: 'Extra Shroud / Radiator Decals (+€35,00)',
+    ep_fender: 'Extra Front Fender Decal (+€19,00)', ep_swing: 'Extra Swingarm Decals (+€22,00)', ep_shroud: 'Extra Shroud / Radiator Decals (+€35,00)', ep_headlights: '20 Mini Headlights (+€20,00)',
     lbl_upload: 'Photos of your bike', btn_choose_file: 'Choose file', txt_drop_file: 'or drop them here',
     no_file: 'No file selected',
     sec_contact: 'CONTACT',
@@ -3664,7 +3665,8 @@ function recalcItemPrice(it) {
     "": 0,
     "Extra Front Fender Decal": 19,
     "Extra Swingarm Decals": 22,
-    "Extra Shroud / Radiator Decals": 35
+    "Extra Shroud / Radiator Decals": 35,
+    "20 Mini Headlights": 20
   };
   return base + effectSurcharge(it.base, it.finish) + (extraMap[it.extraName || ""] || 0);
 }
@@ -4120,6 +4122,7 @@ function renderSummaryPage() {
             '<option value="Extra Front Fender Decal"' + (it.extraName === "Extra Front Fender Decal" ? " selected" : "") + '>Front Fender (+€19)</option>' +
             '<option value="Extra Swingarm Decals"' + (it.extraName === "Extra Swingarm Decals" ? " selected" : "") + '>Swingarm (+€22)</option>' +
             '<option value="Extra Shroud / Radiator Decals"' + (it.extraName === "Extra Shroud / Radiator Decals" ? " selected" : "") + '>Shroud / Radiator (+€35)</option>' +
+            '<option value="20 Mini Headlights"' + (it.extraName === "20 Mini Headlights" ? " selected" : "") + '>20 Mini-Headlights (+€20)</option>' +
           '</select></div>' +
           '<div class="full-span"><label>Text / Logos</label><input type="text" data-edit-field="textLogo" data-id="' + it.id + '" value="' + (esc(it.textLogo) || "").replace(/"/g, "&quot;") + '"></div>' +
           '<div class="full-span"><label>Änderungswünsche</label><input type="text" data-edit-field="changes" data-id="' + it.id + '" value="' + (esc(it.changes) || "").replace(/"/g, "&quot;") + '"></div>' +
