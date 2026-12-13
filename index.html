@@ -1758,7 +1758,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span class="material-option-hint" data-i18n="base_std_hint">Klassische, nicht spiegelnde Folienoptik.</span>
               </button>
               <button type="button" class="material-option" data-val="Chrome-Folie" aria-pressed="false">
-                <span class="material-option-badge effect" data-i18n="base_chrome_badge">Spezialeffekt</span>
+                <span class="material-option-badge effect" data-i18n="base_chrome_badge">Spezialeffekt · +€50</span>
                 <span class="material-swatch base-chrome" aria-hidden="true"></span>
                 <span class="material-option-name" data-i18n="base_chrome">Chrome-Druckfolie</span>
                 <span class="material-option-hint" data-i18n="base_chrome_hint">Hochglänzende Metalloptik mit Spiegel-Effekt.</span>
@@ -1784,7 +1784,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span class="material-option-hint" data-i18n="fin_glossy_hint">Glatter Glanz mit deutlicher Lichtreflexion.</span>
               </button>
               <button type="button" class="material-option" data-val="Glitzer" aria-pressed="false">
-                <span class="material-option-badge effect" data-i18n="fin_glitter_badge">Spezialeffekt</span>
+                <span class="material-option-badge effect" data-i18n="fin_glitter_badge">Spezialeffekt · +€50</span>
                 <span class="material-swatch finish-glitter" aria-hidden="true"></span>
                 <span class="material-option-name" data-i18n="fin_glitter">Glitzer-Finish</span>
                 <span class="material-option-hint" data-i18n="fin_glitter_hint">Feine Glitzerpartikel funkeln im Licht.</span>
@@ -2454,11 +2454,11 @@ var I18N = {
     sec_mat: 'MATERIAL & FINISH',
     lbl_base: 'Premium-Druckfolie', base_std: 'Standard-Druckfolie', base_std_badge: 'Beliebt',
     base_std_hint: 'Klassische Folie ohne Spiegeleffekt.',
-    base_chrome: 'Chrome-Druckfolie', base_chrome_badge: 'Spezialeffekt', base_chrome_hint: 'Hochglänzende Metalloptik mit Spiegel-Effekt.',
+    base_chrome: 'Chrome-Druckfolie', base_chrome_badge: 'Spezialeffekt · +€50', base_chrome_hint: 'Hochglänzende Metalloptik mit Spiegel-Effekt.',
     base_finish_help: 'Die Folienbasis ist das Material. Das Finish bestimmt die Oberfläche – beides wird kombiniert.',
     material_visual_note: 'Schaubilder sind beispielhafte Darstellungen der Effekte.',
     lbl_finish: 'Premium-Finish', fin_matt: 'Matt-Laminat', fin_matt_badge: 'Beliebt',
-    fin_glossy: 'Glanz-Laminat', fin_glossy_badge: 'Premium', fin_glitter: 'Glitzer-Finish', fin_glitter_badge: 'Spezialeffekt',
+    fin_glossy: 'Glanz-Laminat', fin_glossy_badge: 'Premium', fin_glitter: 'Glitzer-Finish', fin_glitter_badge: 'Spezialeffekt · +€50',
     fin_matt_hint: 'Dezente Optik mit wenig Spiegelung.',
     fin_glossy_hint: 'Glatter Glanz mit deutlicher Lichtreflexion.',
     fin_glitter_hint: 'Feine Glitzerpartikel funkeln im Licht.',
@@ -2663,11 +2663,11 @@ var I18N = {
     sec_mat: 'MATERIALS & FINISHES',
     lbl_base: 'Premium Print Foil', base_std: 'Standard print foil', base_std_badge: 'Popular',
     base_std_hint: 'Classic foil with a non-reflective look.',
-    base_chrome: 'Chrome print foil', base_chrome_badge: 'Special Effect', base_chrome_hint: 'High-gloss metallic look with a mirror effect.',
+    base_chrome: 'Chrome print foil', base_chrome_badge: 'Special Effect · +€50', base_chrome_hint: 'High-gloss metallic look with a mirror effect.',
     base_finish_help: 'The foil material is the base layer. The finish describes its surface; you choose one of each.',
     material_visual_note: 'Illustrations are examples of the visual effects.',
     lbl_finish: 'Premium Finish', fin_matt: 'Matte laminate', fin_matt_badge: 'Popular',
-    fin_glossy: 'Gloss laminate', fin_glossy_badge: 'Premium', fin_glitter: 'Glitter finish', fin_glitter_badge: 'Special Effect',
+    fin_glossy: 'Gloss laminate', fin_glossy_badge: 'Premium', fin_glitter: 'Glitter finish', fin_glitter_badge: 'Special Effect · +€50',
     fin_matt_hint: 'A subtle look with minimal reflection.',
     fin_glossy_hint: 'A smooth shine with clear light reflections.',
     fin_glitter_hint: 'Fine glitter particles sparkle in the light.',
@@ -2892,6 +2892,10 @@ function fmtEur(num) {
     : "€" + Number(num).toFixed(2).replace(".", ",");
 }
 function basePrice() { return st.mode === "full" ? PRICE_FULL : PRICE_SEMI; }
+function effectSurcharge(base, finish) {
+  var holoBase = base === "Chrome-Folie" || base === "Holo Chrome" || base === "Holo-Chrom-Folie";
+  return (holoBase ? 50 : 0) + (finish === "Glitzer" ? 50 : 0);
+}
 
 function applyTranslations() {
   document.documentElement.lang = st.lang;
@@ -3452,6 +3456,7 @@ function createProductCard(d) {
 
 function calcSinglePrice() {
   var s = basePrice();
+  s += effectSurcharge(st.base, st.finish);
   var extraSel = $("extra-parts");
   if (extraSel && +extraSel.value > 0) s += +extraSel.value;
   return s;
@@ -3465,7 +3470,7 @@ function recalcItemPrice(it) {
     "Extra Swingarm Decals": 22,
     "Extra Shroud / Radiator Decals": 35
   };
-  return base + (extraMap[it.extraName || ""] || 0);
+  return base + effectSurcharge(it.base, it.finish) + (extraMap[it.extraName || ""] || 0);
 }
 
 function calcSubtotal() {
@@ -3721,6 +3726,7 @@ document.querySelectorAll("#base-pills .material-option").forEach(function(btn) 
     btn.classList.add("active");
     btn.setAttribute("aria-pressed", "true");
     st.base = btn.dataset.val;
+    render();
   };
 });
 
@@ -3734,6 +3740,7 @@ document.querySelectorAll("#finish-pills .material-option").forEach(function(btn
     btn.setAttribute("aria-pressed", "true");
     st.finish = btn.dataset.val;
     $("finish-label").textContent = btn.querySelector(".material-option-name").textContent;
+    render();
   };
 });
 
@@ -3926,12 +3933,12 @@ function renderSummaryPage() {
             : '<select data-edit-field="colorName" data-id="' + it.id + '">' + colorOpts + '</select>') + '</div>' +
           '<div><label>Premium-Druckfolie</label><select data-edit-field="base" data-id="' + it.id + '">' +
             '<option value="Standardfolie"' + (it.base === "Standardfolie" ? " selected" : "") + '>Standard-Druckfolie</option>' +
-            '<option value="Chrome-Folie"' + (it.base === "Chrome-Folie" ? " selected" : "") + '>Chrome-Druckfolie</option>' +
+            '<option value="Chrome-Folie"' + (it.base === "Chrome-Folie" ? " selected" : "") + '>Chrome-Druckfolie (+€50)</option>' +
           '</select></div>' +
           '<div><label>Premium-Finish</label><select data-edit-field="finish" data-id="' + it.id + '">' +
             '<option value="Matt"' + (it.finish === "Matt" ? " selected" : "") + '>Matt</option>' +
             '<option value="Glossy"' + (it.finish === "Glossy" ? " selected" : "") + '>Glossy</option>' +
-            '<option value="Glitzer"' + (it.finish === "Glitzer" ? " selected" : "") + '>Glitzer</option>' +
+            '<option value="Glitzer"' + (it.finish === "Glitzer" ? " selected" : "") + '>Glitzer (+€50)</option>' +
           '</select></div>' +
           '<div><label>Startnummer</label><input type="text" maxlength="4" data-edit-field="raceNumber" data-id="' + it.id + '" value="' + (esc(it.raceNumber) || "").replace(/"/g, "&quot;") + '"></div>' +
           '<div><label>Extra-Teile</label><select data-edit-field="extraName" data-id="' + it.id + '">' +
