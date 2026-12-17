@@ -15,9 +15,97 @@ const couponEmpty = document.querySelector("#coupon-empty");
 const couponSaveButton = document.querySelector("#coupon-save");
 const couponPanel = document.querySelector("#coupons-panel");
 const couponAdvanced = document.querySelector(".coupon-advanced");
+const inquiriesPanel = document.querySelector("#inquiries-panel");
+const pricesPanel = document.querySelector("#prices-panel");
+const pricesMessage = document.querySelector("#prices-message");
 let inquiries = [];
 let coupons = [];
 let selectedNumber = "";
+const defaultPrices = {
+  price_semi: 200,
+  price_full: 320,
+  price_extra_fender: 19,
+  price_extra_swing: 22,
+  price_extra_shroud: 35,
+  price_extra_headlights: 20,
+  price_express: 15,
+  price_luxury: 75
+};
+
+function showPricesMessage(text, kind) {
+  pricesMessage.textContent = text;
+  pricesMessage.className = kind || "";
+}
+
+function setPriceFields(settings) {
+  const values = { ...defaultPrices, ...(settings || {}) };
+  document.querySelector("#price-semi").value = values.price_semi;
+  document.querySelector("#price-full").value = values.price_full;
+  document.querySelector("#price-extra-fender").value = values.price_extra_fender;
+  document.querySelector("#price-extra-swing").value = values.price_extra_swing;
+  document.querySelector("#price-extra-shroud").value = values.price_extra_shroud;
+  document.querySelector("#price-extra-headlights").value = values.price_extra_headlights;
+  document.querySelector("#price-express").value = values.price_express;
+  document.querySelector("#price-luxury").value = values.price_luxury;
+}
+
+async function loadPrices() {
+  showPricesMessage("Preise werden geladen …");
+  try {
+    const response = await fetchAdmin("/api/admin/settings", { headers: { "Accept": "application/json" } });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Preise konnten nicht geladen werden.");
+    setPriceFields(data.settings);
+    showPricesMessage("");
+  } catch (error) {
+    setPriceFields(defaultPrices);
+    showPricesMessage(error.message, "error");
+  }
+}
+
+document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-admin-tab]").forEach((item) => item.classList.toggle("active", item === tab));
+    inquiriesPanel.hidden = tab.dataset.adminTab !== "inquiries";
+    pricesPanel.hidden = tab.dataset.adminTab !== "prices";
+    couponPanel.hidden = tab.dataset.adminTab !== "coupons";
+    if (tab.dataset.adminTab === "prices") loadPrices();
+    if (tab.dataset.adminTab === "coupons") {
+      couponPanel.open = true;
+      loadCoupons();
+    }
+  });
+});
+
+document.querySelector("#prices-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const payload = {
+    price_semi: Number(document.querySelector("#price-semi").value),
+    price_full: Number(document.querySelector("#price-full").value),
+    price_extra_fender: Number(document.querySelector("#price-extra-fender").value),
+    price_extra_swing: Number(document.querySelector("#price-extra-swing").value),
+    price_extra_shroud: Number(document.querySelector("#price-extra-shroud").value),
+    price_extra_headlights: Number(document.querySelector("#price-extra-headlights").value),
+    price_express: Number(document.querySelector("#price-express").value),
+    price_luxury: Number(document.querySelector("#price-luxury").value)
+  };
+  document.querySelector("#prices-save").disabled = true;
+  showPricesMessage("Preise werden gespeichert …");
+  try {
+    const response = await fetchAdmin("/api/admin/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Preise konnten nicht gespeichert werden.");
+    showPricesMessage("Preise gespeichert.", "ok");
+  } catch (error) {
+    showPricesMessage(error.message, "error");
+  } finally {
+    document.querySelector("#prices-save").disabled = false;
+  }
+});
 
 const statusNames = {
   new: "Neu",
@@ -393,4 +481,3 @@ search.addEventListener("keydown", (event) => {
 });
 statusFilter.addEventListener("change", loadInquiries);
 loadInquiries();
-loadCoupons();

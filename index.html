@@ -2543,8 +2543,14 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 <script type="module">
 
 var EMPFAENGER = "horizondecalsx@gmail.com";
-var PRICE_SEMI = 200;
-var PRICE_FULL = 320;
+let PRICE_SEMI = 200;
+let PRICE_FULL = 320;
+let PRICE_EXTRA_FENDER = 19;
+let PRICE_EXTRA_SWING = 22;
+let PRICE_EXTRA_SHROUD = 35;
+let PRICE_EXTRA_HEADLIGHTS = 20;
+let PRICE_EXPRESS = 15;
+let PRICE_LUXURY = 75;
 
 /* ---- RABATTCODES ----
    Die Codes liegen NICHT mehr im Quelltext, sondern in Cloudflare KV.
@@ -3750,10 +3756,10 @@ function recalcItemPrice(it) {
   var base = it.modeName && it.modeName.indexOf("Full Custom") === 0 ? PRICE_FULL : PRICE_SEMI;
   var extraMap = {
     "": 0,
-    "Extra Front Fender Decal": 19,
-    "Extra Swingarm Decals": 22,
-    "Extra Shroud / Radiator Decals": 35,
-    "20 Mini Headlights": 20
+    "Extra Front Fender Decal": PRICE_EXTRA_FENDER,
+    "Extra Swingarm Decals": PRICE_EXTRA_SWING,
+    "Extra Shroud / Radiator Decals": PRICE_EXTRA_SHROUD,
+    "20 Mini Headlights": PRICE_EXTRA_HEADLIGHTS
   };
   return base + effectSurcharge(it.base, it.finish) + (extraMap[it.extraName || ""] || 0);
 }
@@ -3786,7 +3792,7 @@ function calcDiscount() {
 
 function calcShippingFee() {
   if (!st.items.length) return 0;
-  return st.deliveryMethod === "express" ? 15 : st.deliveryMethod === "luxury" ? 75 : 0;
+  return st.deliveryMethod === "express" ? PRICE_EXPRESS : st.deliveryMethod === "luxury" ? PRICE_LUXURY : 0;
 }
 
 function calcCartTotal() {
@@ -4119,6 +4125,46 @@ $("gal").innerHTML = MEDIA.bikes.map(function(b) {
     '</div></section>';
 }).join("");
 $("extra-parts").onchange = render;
+
+async function loadShopSettings() {
+  try {
+    const response = await fetch("/api/settings", { headers: { "Accept": "application/json" } });
+    const data = await response.json();
+    if (!response.ok || !data.success) return;
+    const s = data.settings || {};
+    const setPrice = function(current, value) {
+      const number = Number(value);
+      return value !== undefined && value !== null && value !== "" && Number.isFinite(number) && number >= 0 ? number : current;
+    };
+    PRICE_SEMI = setPrice(PRICE_SEMI, s.price_semi);
+    PRICE_FULL = setPrice(PRICE_FULL, s.price_full);
+    PRICE_EXTRA_FENDER = setPrice(PRICE_EXTRA_FENDER, s.price_extra_fender);
+    PRICE_EXTRA_SWING = setPrice(PRICE_EXTRA_SWING, s.price_extra_swing);
+    PRICE_EXTRA_SHROUD = setPrice(PRICE_EXTRA_SHROUD, s.price_extra_shroud);
+    PRICE_EXTRA_HEADLIGHTS = setPrice(PRICE_EXTRA_HEADLIGHTS, s.price_extra_headlights);
+    PRICE_EXPRESS = setPrice(PRICE_EXPRESS, s.price_express);
+    PRICE_LUXURY = setPrice(PRICE_LUXURY, s.price_luxury);
+
+    var extraSelect = $("extra-parts");
+    var extraOptions = {
+      "Extra Front Fender Decal": PRICE_EXTRA_FENDER,
+      "Extra Swingarm Decals": PRICE_EXTRA_SWING,
+      "Extra Shroud / Radiator Decals": PRICE_EXTRA_SHROUD,
+      "20 Mini Headlights": PRICE_EXTRA_HEADLIGHTS
+    };
+    Array.from(extraSelect.options).forEach(function(option) {
+      var price = extraOptions[option.dataset.n];
+      if (price !== undefined) option.value = String(price);
+    });
+    st.items.forEach(function(item) {
+      item.price = recalcItemPrice(item);
+    });
+    saveCartToStorage();
+    render();
+  } catch (error) {
+    console.warn("Shop settings could not be loaded.", error);
+  }
+}
 
 function buildInquiryFromItems(items, customerEmail) {
   var first = items[0] || {};
@@ -4684,6 +4730,7 @@ applyTranslations();
 render();
 renderDrawer();
 renderSummaryPage();
+loadShopSettings();
 D.forEach(function(dd) {
   (dd.images || []).slice().forEach(function(src) {
     var im = new Image();
