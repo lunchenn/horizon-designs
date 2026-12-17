@@ -2551,6 +2551,7 @@ let PRICE_EXTRA_SHROUD = 35;
 let PRICE_EXTRA_HEADLIGHTS = 20;
 let PRICE_EXPRESS = 15;
 let PRICE_LUXURY = 75;
+let DYNAMIC_EXTRAS = [];
 
 /* ---- RABATTCODES ----
    Die Codes liegen NICHT mehr im Quelltext, sondern in Cloudflare KV.
@@ -3179,7 +3180,11 @@ function fmtEur(num) {
     ? "€" + Number(num).toFixed(2)
     : "€" + Number(num).toFixed(2).replace(".", ",");
 }
-function basePrice() { return st.mode === "full" ? PRICE_FULL : PRICE_SEMI; }
+function basePrice() {
+  if (st.mode === "full") return PRICE_FULL;
+  var current = D[st.d];
+  return current && current.price !== undefined ? Number(current.price) : PRICE_SEMI;
+}
 function effectSurcharge(base, finish) {
   var holoBase = base === "Chrome-Folie" || base === "Holo Chrome" || base === "Holo-Chrom-Folie";
   return (holoBase ? 50 : 0) + (finish === "Glitzer" ? 50 : 0);
@@ -3753,7 +3758,9 @@ function calcSinglePrice() {
 }
 
 function recalcItemPrice(it) {
-  var base = it.modeName && it.modeName.indexOf("Full Custom") === 0 ? PRICE_FULL : PRICE_SEMI;
+  var isFull = it.modeName && it.modeName.indexOf("Full Custom") === 0;
+  var current = !isFull ? D.find(function(item) { return item.n === it.kitName || item.short === it.kitName; }) : null;
+  var base = isFull ? PRICE_FULL : (current && current.price !== undefined ? Number(current.price) : PRICE_SEMI);
   var extraMap = {
     "": 0,
     "Extra Front Fender Decal": PRICE_EXTRA_FENDER,
@@ -3761,6 +3768,7 @@ function recalcItemPrice(it) {
     "Extra Shroud / Radiator Decals": PRICE_EXTRA_SHROUD,
     "20 Mini Headlights": PRICE_EXTRA_HEADLIGHTS
   };
+  DYNAMIC_EXTRAS.forEach(function(extra) { extraMap[extra.name] = extra.price; });
   return base + effectSurcharge(it.base, it.finish) + (extraMap[it.extraName || ""] || 0);
 }
 
@@ -4156,6 +4164,39 @@ async function loadShopSettings() {
       var price = extraOptions[option.dataset.n];
       if (price !== undefined) option.value = String(price);
     });
+    DYNAMIC_EXTRAS = (data.extras || []).map(function(extra) {
+      return {
+        id: extra.id,
+        name: extra.name,
+        description: extra.description || "",
+        price: Number(extra.price) || 0,
+        image_url: extra.image_url || ""
+      };
+    });
+    DYNAMIC_EXTRAS.forEach(function(extra) {
+      var option = document.createElement("option");
+      option.value = String(extra.price);
+      option.dataset.n = extra.name;
+      option.textContent = extra.name + " (" + fmtEur(extra.price) + ")";
+      extraSelect.append(option);
+    });
+
+    var dynamicProducts = (data.products || []).map(function(product, index) {
+      return {
+        id: DEFAULT_DECALS.length + index,
+        n: product.name,
+        short: product.short_name || product.name,
+        badge: "",
+        img: product.image_url,
+        images: product.image_url ? [product.image_url] : [],
+        price: Number(product.price) || 0,
+        needed: "Marke, Modell, Baujahr, Startnummer, Finish",
+        dynamic: true
+      };
+    });
+    D = DEFAULT_DECALS.concat(dynamicProducts);
+    D[0].price = PRICE_SEMI;
+
     st.items.forEach(function(item) {
       item.price = recalcItemPrice(item);
     });
@@ -4291,6 +4332,9 @@ function renderSummaryPage() {
             '<option value="Extra Swingarm Decals"' + (it.extraName === "Extra Swingarm Decals" ? " selected" : "") + '>Swingarm (+€22)</option>' +
             '<option value="Extra Shroud / Radiator Decals"' + (it.extraName === "Extra Shroud / Radiator Decals" ? " selected" : "") + '>Shroud / Radiator (+€35)</option>' +
             '<option value="20 Mini Headlights"' + (it.extraName === "20 Mini Headlights" ? " selected" : "") + '>20 Mini-Headlights (+€20)</option>' +
+            DYNAMIC_EXTRAS.map(function(extra) {
+              return '<option value="' + esc(extra.name) + '"' + (it.extraName === extra.name ? " selected" : "") + '>' + esc(extra.name) + ' (' + fmtEur(extra.price) + ')</option>';
+            }).join("") +
           '</select></div>' +
           '<div class="full-span"><label>Text / Logos</label><input type="text" data-edit-field="textLogo" data-id="' + it.id + '" value="' + (esc(it.textLogo) || "").replace(/"/g, "&quot;") + '"></div>' +
           '<div class="full-span"><label>Änderungswünsche</label><input type="text" data-edit-field="changes" data-id="' + it.id + '" value="' + (esc(it.changes) || "").replace(/"/g, "&quot;") + '"></div>' +

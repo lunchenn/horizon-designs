@@ -41,6 +41,21 @@
     .price-card p { margin:0 0 14px; color:#667085; font-size:12px; }
     .price-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; }
     .price-actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:8px; }
+    .catalog-admin { display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr); gap:18px; margin-top:18px; }
+    .catalog-card { padding:18px; border:1px solid #e0e5ec; border-radius:10px; background:#fff; }
+    .catalog-card h3 { margin:0 0 12px; font-size:16px; }
+    .catalog-list { display:grid; gap:8px; max-height:430px; overflow:auto; }
+    .catalog-row { display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:center; gap:10px; padding:8px; border:1px solid #e2e7ef; border-radius:8px; }
+    .catalog-row img { width:48px; height:48px; object-fit:cover; border-radius:6px; background:#eef1f5; }
+    .catalog-row strong, .catalog-row span { display:block; }
+    .catalog-row span { color:#667085; font-size:12px; }
+    .catalog-row-actions { display:flex; gap:6px; }
+    .catalog-row-actions button { padding:6px 8px; font-size:11px; }
+    .catalog-form label { margin-bottom:10px; }
+    .catalog-form-actions { display:flex; gap:8px; }
+    .catalog-message { min-height:18px; color:#667085; font-size:12px; }
+    .catalog-message.ok { color:#15803d; } .catalog-message.error { color:#b42318; }
+    .catalog-divider { grid-column:1/-1; border-top:1px solid #e0e5ec; padding-top:18px; }
     #prices-message { min-height:20px; color:#667085; font-size:13px; }
     #prices-message.ok { color:#15803d; } #prices-message.error { color:#b42318; }
     .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 16px; }
@@ -173,6 +188,7 @@
       .admin-tabs { overflow-x:auto; }
       .admin-tab { white-space:nowrap; }
       .price-panel, .price-grid { grid-template-columns:1fr; }
+      .catalog-admin { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -299,6 +315,42 @@
           </div>
         </div>
       </form>
+      <div class="catalog-divider"></div>
+      <h2 style="font-size:20px;margin:18px 0">Produkte & Extras verwalten</h2>
+      <div class="catalog-admin">
+        <div class="catalog-card">
+          <h3 id="catalog-form-title">Neues Produkt</h3>
+          <form id="catalog-form" class="catalog-form">
+            <input id="catalog-edit-id" type="hidden">
+            <input id="catalog-kind" type="hidden" value="product">
+            <label>Typ
+              <select id="catalog-type">
+                <option value="product">Produkt</option>
+                <option value="extra">Extra</option>
+              </select>
+            </label>
+            <label>Name<input id="catalog-name" maxlength="120" required></label>
+            <label>Preis (€)<input id="catalog-price" type="number" min="0" step="0.01" required></label>
+            <label>Beschreibung (nur Extra)<textarea id="catalog-description" maxlength="300"></textarea></label>
+            <label>Bild<input id="catalog-image-file" type="file" accept="image/*"></label>
+            <input id="catalog-image-url" type="hidden">
+            <label>Bild-URL (optional)<input id="catalog-image-link" type="url" placeholder="https://..."></label>
+            <label>Reihenfolge<input id="catalog-sort" type="number" step="1" value="0"></label>
+            <label><input id="catalog-enabled" type="checkbox" checked> Aktiv</label>
+            <p class="catalog-message" id="catalog-message"></p>
+            <div class="catalog-form-actions">
+              <button type="submit" id="catalog-save">Speichern</button>
+              <button type="button" id="catalog-new" class="secondary">Neu</button>
+            </div>
+          </form>
+        </div>
+        <div class="catalog-card">
+          <h3>Vorhandene Produkte</h3>
+          <div id="catalog-products" class="catalog-list"></div>
+          <h3 style="margin-top:18px">Vorhandene Extras</h3>
+          <div id="catalog-extras" class="catalog-list"></div>
+        </div>
+      </div>
     </section>
     <details id="coupons-panel" class="coupons-panel" hidden>
       <summary>

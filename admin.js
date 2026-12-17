@@ -20,6 +20,8 @@ const pricesPanel = document.querySelector("#prices-panel");
 const pricesMessage = document.querySelector("#prices-message");
 let inquiries = [];
 let coupons = [];
+let catalogProducts = [];
+let catalogExtras = [];
 let selectedNumber = "";
 const defaultPrices = {
   price_semi: 200,
@@ -63,13 +65,194 @@ async function loadPrices() {
   }
 }
 
+function showCatalogMessage(text, kind) {
+  const el = document.querySelector("#catalog-message");
+  el.textContent = text;
+  el.className = "catalog-message" + (kind ? " " + kind : "");
+}
+
+function resetCatalogForm(kind) {
+  document.querySelector("#catalog-form").reset();
+  document.querySelector("#catalog-edit-id").value = "";
+  document.querySelector("#catalog-kind").value = kind || "product";
+  document.querySelector("#catalog-type").value = kind || "product";
+  document.querySelector("#catalog-image-url").value = "";
+  document.querySelector("#catalog-sort").value = "0";
+  document.querySelector("#catalog-enabled").checked = true;
+  document.querySelector("#catalog-form-title").textContent = (kind || "product") === "extra" ? "Neues Extra" : "Neues Produkt";
+  showCatalogMessage("");
+}
+
+async function resizeCatalogImage(file) {
+  if (!file) return "";
+  if (file.size > 8 * 1024 * 1024) throw new Error("Bild darf maximal 8 MB groß sein.");
+  const source = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+  const image = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = source;
+  });
+  const max = 1000;
+  const scale = Math.min(1, max / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.78);
+}
+
+function renderCatalog() {
+  const renderList = (containerId, items, kind) => {
+    const container = document.querySelector(containerId);
+    container.replaceChildren();
+    items.forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "catalog-row";
+      const image = document.createElement("img");
+      image.src = item.image_url || "";
+      image.alt = "";
+      const text = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const meta = document.createElement("span");
+      meta.textContent = "€" + Number(item.price).toFixed(2) + (item.enabled === 1 ? "" : " · inaktiv");
+      text.append(name, meta);
+      const actions = document.createElement("div");
+      actions.className = "catalog-row-actions";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "secondary";
+      edit.textContent = "Bearbeiten";
+      edit.addEventListener("click", () => editCatalogItem(kind, item));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "danger";
+      remove.textContent = "Löschen";
+      remove.addEventListener("click", () => deleteCatalogItem(kind, item));
+      actions.append(edit, remove);
+      row.append(image, text, actions);
+      container.append(row);
+    });
+  };
+  renderList("#catalog-products", catalogProducts, "product");
+  renderList("#catalog-extras", catalogExtras, "extra");
+}
+
+function editCatalogItem(kind, item) {
+  document.querySelector("#catalog-edit-id").value = item.id;
+  document.querySelector("#catalog-kind").value = kind;
+  document.querySelector("#catalog-type").value = kind;
+  document.querySelector("#catalog-name").value = item.name;
+  document.querySelector("#catalog-price").value = item.price;
+  document.querySelector("#catalog-description").value = item.description || "";
+  document.querySelector("#catalog-image-url").value = item.image_url || "";
+  document.querySelector("#catalog-image-link").value = item.image_url && !item.image_url.startsWith("data:")
+    ? item.image_url : "";
+  document.querySelector("#catalog-sort").value = item.sort_order || 0;
+  document.querySelector("#catalog-enabled").checked = item.enabled === 1;
+  document.querySelector("#catalog-form-title").textContent = kind === "extra" ? "Extra bearbeiten" : "Produkt bearbeiten";
+  showCatalogMessage(kind === "extra" ? "Extra bearbeiten." : "Produkt bearbeiten.");
+}
+
+async function deleteCatalogItem(kind, item) {
+  if (!window.confirm((kind === "extra" ? "Extra " : "Produkt ") + item.name + " wirklich löschen?")) return;
+  try {
+    const response = await fetchAdmin("/api/admin/catalog", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ action: "delete", kind, id: item.id })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Eintrag konnte nicht gelöscht werden.");
+    await loadCatalog();
+  } catch (error) {
+    showCatalogMessage(error.message, "error");
+  }
+}
+
+async function loadCatalog() {
+  showCatalogMessage("Katalog wird geladen …");
+  try {
+    const response = await fetchAdmin("/api/admin/catalog", { headers: { "Accept": "application/json" } });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Katalog konnte nicht geladen werden.");
+    catalogProducts = data.products || [];
+    catalogExtras = data.extras || [];
+    renderCatalog();
+    showCatalogMessage("");
+  } catch (error) {
+    showCatalogMessage(error.message, "error");
+  }
+}
+
+document.querySelector("#catalog-type").addEventListener("change", function() {
+  resetCatalogForm(this.value);
+});
+document.querySelector("#catalog-new").addEventListener("click", function() {
+  resetCatalogForm(document.querySelector("#catalog-type").value);
+});
+document.querySelector("#catalog-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const kind = document.querySelector("#catalog-type").value;
+  const file = document.querySelector("#catalog-image-file").files[0];
+  let imageUrl = document.querySelector("#catalog-image-url").value || document.querySelector("#catalog-image-link").value.trim();
+  try {
+    if (file) imageUrl = await resizeCatalogImage(file);
+  } catch (error) {
+    showCatalogMessage(error.message, "error");
+    return;
+  }
+  if (kind === "product" && !imageUrl) {
+    showCatalogMessage("Für ein Produkt wird ein Bild benötigt.", "error");
+    return;
+  }
+  const payload = {
+    action: "save",
+    kind,
+    id: document.querySelector("#catalog-edit-id").value,
+    name: document.querySelector("#catalog-name").value.trim(),
+    description: document.querySelector("#catalog-description").value.trim(),
+    price: Number(document.querySelector("#catalog-price").value),
+    image_url: imageUrl,
+    sort_order: Number(document.querySelector("#catalog-sort").value || 0),
+    enabled: document.querySelector("#catalog-enabled").checked
+  };
+  document.querySelector("#catalog-save").disabled = true;
+  showCatalogMessage("Eintrag wird gespeichert …");
+  try {
+    const response = await fetchAdmin("/api/admin/catalog", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Eintrag konnte nicht gespeichert werden.");
+    resetCatalogForm(kind);
+    await loadCatalog();
+    showCatalogMessage("Eintrag gespeichert.", "ok");
+  } catch (error) {
+    showCatalogMessage(error.message, "error");
+  } finally {
+    document.querySelector("#catalog-save").disabled = false;
+  }
+});
+
 document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
   tab.addEventListener("click", () => {
     document.querySelectorAll("[data-admin-tab]").forEach((item) => item.classList.toggle("active", item === tab));
     inquiriesPanel.hidden = tab.dataset.adminTab !== "inquiries";
     pricesPanel.hidden = tab.dataset.adminTab !== "prices";
     couponPanel.hidden = tab.dataset.adminTab !== "coupons";
-    if (tab.dataset.adminTab === "prices") loadPrices();
+    if (tab.dataset.adminTab === "prices") {
+      loadPrices();
+      loadCatalog();
+    }
     if (tab.dataset.adminTab === "coupons") {
       couponPanel.open = true;
       loadCoupons();
