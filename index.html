@@ -384,6 +384,61 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
 .collection-header h1 { font-size: clamp(34px, 4.8vw, 54px); margin: 10px 0 8px; }
 .collection-header p { color: var(--muted); max-width: 580px; margin: 0; }
 
+.service-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(320px, 1.2fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 72px;
+}
+.service-options, .service-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.service-option {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  margin-top: 14px;
+}
+.service-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.service-option input { margin-top: 4px; accent-color: var(--accent); }
+.service-option strong { display: block; }
+.service-option small { color: var(--muted); display: block; margin-top: 4px; }
+.service-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.service-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.service-form label.full { grid-column: 1 / -1; }
+.service-form input, .service-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  padding: 11px 12px;
+  font-weight: 400;
+}
+.service-form textarea { min-height: 110px; resize: vertical; }
+.service-form .btn { margin-top: 18px; }
+.service-note { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; }
+@media (max-width: 820px) {
+  .service-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .service-options, .service-form { padding: 20px; }
+  .service-form-grid { grid-template-columns: 1fr; }
+  .service-form label.full { grid-column: auto; }
+}
+
 .collection-toolbar {
   display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 20px;
@@ -1683,6 +1738,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <a href="#home" data-route="home" data-i18n="nav_home" class="active">Start</a>
         <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi">Semi Custom</a>
         <a href="#full-custom" data-route="full-custom" data-i18n="nav_full">Full Custom</a>
+        <a href="#bekleb-service" data-route="bekleb-service" data-i18n="nav_service">Bekleb-Service</a>
         <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps">Ablauf</a>
         <a href="#bikes" data-route="bikes" data-i18n="nav_bikes">Galerie</a>
       </nav>
@@ -1706,6 +1762,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <a href="#home" data-route="home" data-i18n="nav_home_full">Startseite</a>
     <a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€200,00)</a>
     <a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€320,00)</a>
+    <a href="#bekleb-service" data-route="bekleb-service" data-i18n="nav_service_full">Bekleb-Service</a>
     <a href="#product" data-route="product" data-i18n="nav_cfg">Konfigurator</a>
     <a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a>
     <a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a>
@@ -2186,6 +2243,46 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     </div>
   </div>
 
+  <!-- VIEW 7: BEKLEB-SERVICE -->
+  <div class="view" id="view-bekleb-service">
+    <div class="collection-header">
+      <div class="w">
+        <div class="breadcrumbs"><a href="#home" data-route="home" data-i18n="bc_home">Home</a> / <span data-i18n="nav_service_full">Bekleb-Service</span></div>
+        <h1 class="disp" data-i18n="service_h1">Bekleb-Service</h1>
+        <p data-i18n="service_p">Du kannst eigene Plastikteile einsenden oder neue Teile über uns beschaffen lassen – danach übernehmen wir das Bekleben.</p>
+      </div>
+    </div>
+
+    <div class="w service-layout">
+      <aside class="service-options">
+        <h2 style="margin-top:0" data-i18n="service_choose_h">So kann es laufen</h2>
+        <label class="service-option">
+          <input type="radio" name="service-option" value="Eigene Plastikteile einsenden" checked>
+          <span><strong data-i18n="service_send_t">Eigene Plastikteile einsenden</strong><small data-i18n="service_send_b">Sauber gereinigte Teile werden von dir eingeschickt. Versandadresse und Vorbereitung stimmen wir vorab ab.</small></span>
+        </label>
+        <label class="service-option">
+          <input type="radio" name="service-option" value="Neue Plastikteile beschaffen">
+          <span><strong data-i18n="service_buy_t">Neue Plastikteile dazukaufen</strong><small data-i18n="service_buy_b">Teilemodell, Verfügbarkeit und Preis klären wir individuell, bevor eine Bestellung erfolgt.</small></span>
+        </label>
+        <p class="service-note" data-i18n="service_note">Das ist eine unverbindliche Anfrage. Einkauf, Montageumfang, Termin und Versand werden erst persönlich bestätigt.</p>
+      </aside>
+
+      <form class="service-form" id="service-form">
+        <h2 style="margin-top:0" data-i18n="service_form_h">Anfrage für den Bekleb-Service</h2>
+        <div class="service-form-grid">
+          <label><span data-i18n="service_name">Name *</span><input id="service-name" name="name" autocomplete="name" required></label>
+          <label><span data-i18n="service_email">E-Mail *</span><input id="service-email" name="email" type="email" autocomplete="email" required></label>
+          <label><span data-i18n="service_bike">Bike / Modell *</span><input id="service-bike" name="bike" required></label>
+          <label><span data-i18n="service_year">Baujahr</span><input id="service-year" name="year"></label>
+          <label class="full"><span data-i18n="service_parts">Gewünschte Teile / Umfang *</span><textarea id="service-parts" name="parts" required placeholder="z. B. Spoiler, Frontkotflügel, Seitenteile"></textarea></label>
+          <label class="full"><span data-i18n="service_message">Zusätzliche Angaben</span><textarea id="service-message" name="message" placeholder="Farbe, gewünschtes Design, Versand oder Fragen"></textarea></label>
+        </div>
+        <button type="submit" class="btn accent" data-i18n="service_submit">Unverbindliche Anfrage vorbereiten</button>
+        <p class="service-note" data-i18n="service_mail_note">Beim Absenden öffnet sich dein E-Mail-Programm. Die Anfrage wird erst versendet, wenn du sie dort bestätigst.</p>
+      </form>
+    </div>
+  </div>
+
   <div class="view" id="view-ablauf">
     <div class="collection-header">
       <div class="w">
@@ -2411,6 +2508,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <ul>
           <li><a href="#semi-custom" data-route="semi-custom" data-i18n="nav_semi_full">Semi Custom (€200,00)</a></li>
           <li><a href="#full-custom" data-route="full-custom" data-i18n="nav_full_full">Full Custom (€320,00)</a></li>
+          <li><a href="#bekleb-service" data-route="bekleb-service" data-i18n="nav_service_full">Bekleb-Service</a></li>
           <li><a href="#ablauf" data-route="ablauf" data-i18n="nav_steps_full">So läuft es ab</a></li>
           <li><a href="#bikes" data-route="bikes" data-i18n="nav_bikes_full">Galerie</a></li>
           <li><a href="#track" data-route="track" data-i18n="nav_track">Auftragsfortschritt</a></li>
@@ -2632,10 +2730,28 @@ var I18N = {
     nav_home: 'Start', nav_home_full: 'Startseite',
     nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€200,00)',
     nav_full: 'Full Custom', nav_full_full: 'Full Custom (€320,00)',
+    nav_service: 'Bekleb-Service', nav_service_full: 'Bekleb-Service',
     nav_cfg: 'Konfigurator',
     nav_steps: 'Ablauf', nav_steps_full: 'So läuft es ab',
     nav_bikes: 'Galerie', nav_bikes_full: 'Galerie',
     nav_legal: 'Impressum & Rechtliches',
+    service_h1: 'Bekleb-Service',
+    service_p: 'Du kannst eigene Plastikteile einsenden oder neue Teile über uns beschaffen lassen – danach übernehmen wir das Bekleben.',
+    service_choose_h: 'So kann es laufen',
+    service_send_t: 'Eigene Plastikteile einsenden',
+    service_send_b: 'Sauber gereinigte Teile werden von dir eingeschickt. Versandadresse und Vorbereitung stimmen wir vorab ab.',
+    service_buy_t: 'Neue Plastikteile dazukaufen',
+    service_buy_b: 'Teilemodell, Verfügbarkeit und Preis klären wir individuell, bevor eine Bestellung erfolgt.',
+    service_note: 'Das ist eine unverbindliche Anfrage. Einkauf, Montageumfang, Termin und Versand werden erst persönlich bestätigt.',
+    service_form_h: 'Anfrage für den Bekleb-Service',
+    service_name: 'Name *',
+    service_email: 'E-Mail *',
+    service_bike: 'Bike / Modell *',
+    service_year: 'Baujahr',
+    service_parts: 'Gewünschte Teile / Umfang *',
+    service_message: 'Zusätzliche Angaben',
+    service_submit: 'Unverbindliche Anfrage vorbereiten',
+    service_mail_note: 'Beim Absenden öffnet sich dein E-Mail-Programm. Die Anfrage wird erst versendet, wenn du sie dort bestätigst.',
     cta_design: 'Konfigurator',
     hero_eyebrow: 'HORIZON DESIGNS · SUPERMOTO & ENDURO',
     hero_h1: 'Dein Bike.<br>Dein Dekor.',
@@ -2858,10 +2974,28 @@ var I18N = {
     nav_home: 'Home', nav_home_full: 'Home',
     nav_semi: 'Semi Custom', nav_semi_full: 'Semi Custom (€200.00)',
     nav_full: 'Full Custom', nav_full_full: 'Full Custom (€320.00)',
+    nav_service: 'Installation Service', nav_service_full: 'Installation Service',
     nav_cfg: 'Configurator',
     nav_steps: 'How It Works', nav_steps_full: 'How It Works',
     nav_bikes: 'Gallery', nav_bikes_full: 'Gallery',
     nav_legal: 'Imprint & Legal',
+    service_h1: 'Installation Service',
+    service_p: 'Send us your own plastic parts or let us source new parts – we will then take care of the installation.',
+    service_choose_h: 'How it can work',
+    service_send_t: 'Send your own plastic parts',
+    service_send_b: 'Clean parts are shipped by you. We coordinate the address and preparation beforehand.',
+    service_buy_t: 'Purchase new plastic parts',
+    service_buy_b: 'We confirm the part model, availability and price individually before an order is placed.',
+    service_note: 'This is a non-binding inquiry. Purchase, installation scope, timing and shipping are confirmed personally.',
+    service_form_h: 'Installation service inquiry',
+    service_name: 'Name *',
+    service_email: 'Email *',
+    service_bike: 'Bike / model *',
+    service_year: 'Year',
+    service_parts: 'Requested parts / scope *',
+    service_message: 'Additional details',
+    service_submit: 'Prepare non-binding inquiry',
+    service_mail_note: 'Submitting opens your email application. The inquiry is only sent after you confirm it there.',
     cta_design: 'Configurator',
     hero_eyebrow: 'HORIZON DESIGNS · SUPERMOTO & ENDURO',
     hero_h1: 'Your Bike.<br>Your Graphics.',
@@ -3414,6 +3548,35 @@ $("open-cookie-settings-legal").onclick = openCookieModal;
 if (!st.cookieConsent) {
   $("cookie-banner").classList.add("open");
 }
+
+$("service-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  if (!this.reportValidity()) return;
+  var option = document.querySelector('input[name="service-option"]:checked');
+  var optionText = option ? option.closest(".service-option").querySelector("strong").textContent.trim() : "";
+  if (!optionText) optionText = option ? option.value : "";
+  var name = $("service-name").value.trim();
+  var email = $("service-email").value.trim();
+  var bike = $("service-bike").value.trim();
+  var year = $("service-year").value.trim();
+  var parts = $("service-parts").value.trim();
+  var message = $("service-message").value.trim();
+  var body = [
+    "Bekleb-Service Anfrage",
+    "",
+    "Option: " + optionText,
+    "Name: " + name,
+    "E-Mail: " + email,
+    "Bike / Modell: " + bike,
+    "Baujahr: " + year,
+    "Gewünschte Teile / Umfang:",
+    parts,
+    "",
+    "Zusätzliche Angaben:",
+    message
+  ].join("\n");
+  window.location.href = "mailto:horizondecalsx@gmail.com?subject=" + encodeURIComponent("Bekleb-Service Anfrage") + "&body=" + encodeURIComponent(body);
+});
 
 function go(route, scrollTop) {
   var fullRoute = route, query = "";
