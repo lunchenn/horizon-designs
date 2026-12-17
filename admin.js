@@ -498,11 +498,34 @@ function renderCoupons() {
     button.className = "secondary";
     button.textContent = "Bearbeiten";
     button.addEventListener("click", () => editCoupon(coupon.code));
-    action.append(button);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "Löschen";
+    remove.style.marginLeft = "6px";
+    remove.addEventListener("click", () => deleteCoupon(coupon.code));
+    action.append(button, remove);
     row.append(action);
     couponList.append(row);
   });
   couponEmpty.hidden = coupons.length !== 0;
+}
+
+async function deleteCoupon(code) {
+  if (!window.confirm("Gutschein " + code + " wirklich löschen?")) return;
+  try {
+    const response = await fetchAdmin("/api/admin/coupons", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ action: "delete", code })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message || "Gutschein konnte nicht gelöscht werden.");
+    await loadCoupons();
+    showCouponMessage("Gutschein gelöscht.", "ok");
+  } catch (error) {
+    showCouponMessage(error.message, "error");
+  }
 }
 
 async function loadCoupons() {

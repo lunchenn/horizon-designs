@@ -24,6 +24,13 @@ export async function onRequestPost({ request, env }) {
     return json({ success: false, message: "Invalid JSON" }, 400);
   }
 
+  if (body.action === "delete") {
+    const code = String(body.code || "").trim().toUpperCase();
+    if (!code) return json({ success: false, message: "Missing code" }, 400);
+    await env.INQUIRIES_DB.prepare("DELETE FROM coupons WHERE code = ?").bind(code).run();
+    return json({ success: true });
+  }
+
   const originalCode = String(body.original_code || "").trim().toUpperCase();
   const code = String(body.code || "").trim().toUpperCase().replace(/\s+/g, "");
   const discountPercent = Number(body.discount_percent);

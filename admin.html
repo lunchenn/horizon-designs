@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Anfragenverwaltung | HORIZON DESIGNS</title>
+  <title>Admin Workspace | HORIZON DESIGNS</title>
   <style>
     :root {
       color-scheme: light;
@@ -189,6 +189,63 @@
       .admin-tab { white-space:nowrap; }
       .price-panel, .price-grid { grid-template-columns:1fr; }
       .catalog-admin { grid-template-columns:1fr; }
+    }
+    /* Modern admin workspace overrides */
+    :root { background:#f4f6fa; --admin-primary:#2563eb; --admin-border:#dde3ed; --admin-muted:#667085; }
+    body { background:linear-gradient(180deg,#f8fafc 0,#f3f5f8 320px); }
+    header { height:72px; padding:0 max(24px,calc((100% - 1180px)/2)); box-shadow:0 1px 0 rgba(255,255,255,.08); }
+    header h1 { font-size:18px; }
+    header nav { gap:10px !important; }
+    main { max-width:1180px; margin:28px auto 64px; }
+    #message { min-height:20px; margin:0 0 14px; }
+    .admin-tabs {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+      margin:0 0 22px; padding:6px; border:1px solid var(--admin-border);
+      border-radius:14px; background:#fff; box-shadow:0 8px 24px rgba(23,32,51,.06);
+    }
+    .admin-tab { min-height:44px; border-radius:9px; background:transparent; color:#475467; font-size:13px; }
+    .admin-tab:hover { background:#eef4ff; color:#1d4ed8; }
+    .admin-tab.active { background:#172033; color:#fff; box-shadow:0 4px 12px rgba(23,32,51,.18); }
+    .section-heading { margin-bottom:18px; }
+    .section-heading h2 { font-size:26px; }
+    .panel, .catalog-card, .price-card, details.coupons-panel { border-color:var(--admin-border); border-radius:14px; box-shadow:0 10px 30px rgba(23,32,51,.055); }
+    .toolbar { padding:12px; border:1px solid var(--admin-border); border-radius:12px; background:#fff; }
+    .toolbar input, .toolbar select { height:42px; }
+    .toolbar button { height:42px; }
+    input, select, textarea { min-height:42px; border-radius:9px; }
+    textarea { min-height:150px; }
+    .fields { gap:0 18px; }
+    label { font-size:12.5px; }
+    .item { border-radius:12px; padding:16px 18px; }
+    .item:hover { transform:none; box-shadow:0 7px 18px rgba(37,99,235,.10); }
+    .item[aria-current="true"] { background:#172033; border-color:#172033; box-shadow:0 8px 22px rgba(23,32,51,.22); }
+    .stat { min-width:104px; border-radius:10px; }
+    .price-panel { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .price-card { background:#fafbfc; }
+    .catalog-admin { align-items:start; grid-template-columns:340px minmax(0,1fr); }
+    .catalog-card { background:#fff; }
+    .catalog-list { max-height:520px; }
+    .catalog-row { grid-template-columns:56px minmax(0,1fr) auto; padding:10px; }
+    .catalog-row img { width:56px;height:56px;border-radius:8px; }
+    .catalog-row-actions { align-items:center; }
+    .coupon-content { padding:0 20px 20px; }
+    .coupon-admin-layout { align-items:start; }
+    #coupon-form { padding:16px; border:1px solid var(--admin-border); border-radius:12px; background:#fafbfc; }
+    .coupon-table-wrap { border:1px solid var(--admin-border); border-radius:12px; padding:0 12px; }
+    @media (max-width: 850px) {
+      .catalog-admin { grid-template-columns:1fr; }
+      .price-panel { grid-template-columns:1fr; }
+    }
+    @media (max-width: 560px) {
+      header { height:auto; min-height:64px; padding:12px 14px; }
+      header h1 span { display:none; }
+      main { margin-top:18px; }
+      .admin-tabs { grid-template-columns:repeat(3,auto); overflow-x:auto; }
+      .admin-tab { padding:9px 12px; white-space:nowrap; }
+      .toolbar { display:grid; grid-template-columns:1fr; }
+      .toolbar input, .toolbar select { width:100%; }
+      .catalog-row { grid-template-columns:48px minmax(0,1fr); }
+      .catalog-row-actions { grid-column:1/-1; }
     }
   </style>
 </head>
