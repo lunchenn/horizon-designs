@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="HORIZON DESIGNS – Supermoto &amp; Enduro Grafik-Kits">
 <meta property="og:description" content="Individuelle Grafik-Kits für Supermoto &amp; Enduro. Semi Custom und Full Custom.">
-<meta property="og:image" content="images/pic1.jpg">
+<meta property="og:image" content="images/showbike/pic1.jpg">
 <title>HORIZON DESIGNS – Supermoto & Enduro Grafik-Kits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="preload" as="image" href="images/pic1.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/showbike/pic1.jpg" fetchpriority="high">
 <style>
 :root {
   --bg: #eef1f5;
@@ -752,37 +752,37 @@ textarea { min-height: 72px; resize: vertical; }
 .material-swatch::before {
   position: absolute; content: ""; left: 7px; right: 7px; top: 7px; bottom: 7px;
   border: 1px solid rgba(16,24,40,.14); border-radius: 5px;
-  background-image: url("images/pic1.jpg");
+  background-image: url("images/showbike/pic1.jpg");
   background-size: cover;
   background-position: center 53%;
   box-shadow: 0 2px 5px rgba(16,24,40,.16), inset 0 1px 0 rgba(255,255,255,.5);
 }
 .material-swatch.base-standard::before {
-  background-image: url("images/folien/standart.png");
+  background-image: url("images/showbike/pic2.jpg");
   background-size: cover;
   background-position: 54% center;
   filter: none;
 }
 .material-swatch.base-chrome::before {
-  background-image: url("images/folien/chrome.avif");
+  background-image: url("images/showbike/pic3.jpg");
   background-size: cover;
   background-position: 48% center;
   filter: none;
 }
 .material-swatch.finish-matt::before {
-  background-image: url("images/folien/matt.jpg");
+  background-image: url("images/showbike/pic4.jpg");
   background-size: cover;
   background-position: 56% center;
   filter: none;
 }
 .material-swatch.finish-glossy::before {
-  background-image: url("images/folien/glanz.webp");
+  background-image: url("images/showbike/pic5.jpg");
   background-size: cover;
   background-position: 52% center;
   filter: none;
 }
 .material-swatch.finish-glitter::before {
-  background-image: url("images/folien/glitzer.webp");
+  background-image: url("images/showbike/pic6.jpg");
   background-size: cover;
   background-position: 50% center;
   filter: none;
@@ -1460,6 +1460,28 @@ textarea { min-height: 72px; resize: vertical; }
 .ty-backdrop.open .ty-modal {
   transform: translateY(0) scale(1);
   opacity: 1;
+}
+.upsell-backdrop {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(17,24,39,.68); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity .28s ease;
+}
+.upsell-backdrop.open { opacity: 1; pointer-events: auto; }
+.upsell-modal {
+  width: 100%; max-width: 620px; background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 18px; padding: 26px;
+  box-shadow: 0 24px 64px rgba(17,24,39,.28);
+}
+.upsell-modal h2 { margin: 0 0 8px; font-size: 28px; }
+.upsell-modal p { margin: 0 0 18px; color: var(--muted); }
+.upsell-product { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+.upsell-product img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; }
+.upsell-product strong { display:block; font-size:18px; margin-bottom:6px; }
+.upsell-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; flex-wrap:wrap; }
+@media (max-width: 560px) {
+  .upsell-product { grid-template-columns: 1fr; }
+  .upsell-product img { height: 220px; }
 }
 .ty-pulse-ring {
   width: 68px; height: 68px; margin: 0 auto 18px;
@@ -2222,7 +2244,7 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <div class="w" style="padding-bottom:72px">
       <div class="process-layout">
         <figure class="process-figure">
-          <img src="images/prozess/prozess.jpg" width="1600" height="2400" loading="lazy" decoding="async" alt="Grafikdruck auf einer großen Druckmaschine">
+          <img src="images/showbike/pic7.jpeg" width="1600" height="2400" loading="lazy" decoding="async" alt="Grafikdruck auf einer großen Druckmaschine">
         </figure>
 
         <div class="steps-grid">
@@ -2546,6 +2568,25 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
   </div>
 </aside>
 
+<!-- Beklebe-Set Upsell -->
+<div class="upsell-backdrop" id="beklebe-upsell" role="dialog" aria-modal="true" aria-labelledby="beklebe-upsell-title">
+  <div class="upsell-modal">
+    <h2 class="disp" id="beklebe-upsell-title">Perfektes Beklebe-Set dazu?</h2>
+    <p>Für ein sauberes Ergebnis beim Anbringen deines Dekors.</p>
+    <div class="upsell-product">
+      <img src="images/extraproducts/pordukt_heatgun.jpeg" alt="Perfektes Beklebe-Set">
+      <div>
+        <strong>Perfektes Beklebe-Set</strong>
+        <span>Als Zusatz zum Dekor: <b>€45,00</b></span>
+      </div>
+    </div>
+    <div class="upsell-actions">
+      <button type="button" class="btn outline" id="beklebe-upsell-no">Nein danke</button>
+      <button type="button" class="btn accent" id="beklebe-upsell-yes">Set für €45 dazu</button>
+    </div>
+  </div>
+</div>
+
 <!-- Animated Thank You Window (Modal) -->
 <div class="ty-backdrop" id="ty-backdrop" role="dialog" aria-modal="true" aria-labelledby="ty-headline">
   <div class="ty-modal">
@@ -2590,7 +2631,7 @@ var STORAGE_KEYS = {
 
 var MEDIA = {
   topBannerText: "FREE DELIVERY IN EU",
-  hero: "images/pic1.jpg",
+  hero: "images/showbike/pic1.jpg",
   fullCustom: "",
   semiCustom: {
     "SLICKRACING": { default: "", colors: {} },
@@ -2602,16 +2643,16 @@ var MEDIA = {
   },
   bikes: [
     { name: "GasGas EC 350 F", images: [
-    "images/pic5.jpg", "images/pic4.jpg", "images/pic6.jpg"
+    "images/showbike/pic5.jpg", "images/showbike/pic4.jpg", "images/showbike/pic6.jpg"
   ]},
    { name: "Husqvarna FE 350", images: [
-    "images/pic1.jpg", "images/pic2.jpg", "images/pic3.jpg", "images/pic8.jpg"
+    "images/showbike/pic1.jpg", "images/showbike/pic2.jpg", "images/showbike/pic3.jpg", "images/showbike/pic8.jpg"
   ]},
    { name: "Derbi Senda 50", images: [
-    "images/pic7.jpeg", "images/pic8.jpeg"
+    "images/showbike/pic7.jpeg", "images/showbike/pic8.jpeg"
   ]},
   { name: "Gilera SMT 50", images: [
-    "images/pic9.jpg"
+    "images/showbike/pic9.jpg"
   ]}
 ]
 };
@@ -2631,7 +2672,7 @@ var C = [
 ];
 
 var DEFAULT_DECALS = [
-  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/raceline/firstpicraceline.jpg","images/raceline/raceline1.jpg","images/raceline/raceline2.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
+  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/showbike/pic1.jpg","images/showbike/pic2.jpg","images/showbike/pic3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
 ];
 
 var D = DEFAULT_DECALS.slice();
@@ -3783,6 +3824,37 @@ function createProductCard(d) {
   return card;
 }
 
+function createBeklebeSetCard() {
+  var card = document.createElement("div");
+  card.className = "product-card";
+  card.innerHTML =
+    '<div class="product-media">' +
+      '<span class="product-badge">Zubehör</span>' +
+      slot("images/extraproducts/pordukt_heatgun.jpeg", "Perfektes Beklebe-Set", "4/3", "#2563eb") +
+      '<div class="quick-add">In den Warenkorb</div>' +
+    '</div>' +
+    '<h3 class="product-title">Perfektes Beklebe-Set</h3>' +
+    '<div class="product-meta"><span>Zubehör</span><span class="product-price">€55,00</span></div>';
+  card.onclick = function() {
+    st.items.push({
+      id: st.nextId++,
+      addon: true,
+      title: "Perfektes Beklebe-Set",
+      kitName: "Perfektes Beklebe-Set",
+      short: "Beklebe-Set",
+      modeName: "Zubehör",
+      img: "images/extraproducts/pordukt_heatgun.jpeg",
+      price: 55,
+      customerName: "",
+      customerEmail: ""
+    });
+    saveCartToStorage();
+    renderDrawer();
+    openSummaryPage();
+  };
+  return card;
+}
+
 function calcSinglePrice() {
   var s = basePrice();
   s += effectSurcharge(st.base, st.finish);
@@ -4013,6 +4085,7 @@ function render() {
   var g = $("grid");
   g.innerHTML = "";
   sorted.forEach(function(d) { g.appendChild(createProductCard(d)); });
+  g.appendChild(createBeklebeSetCard());
 
   var d = D[st.d] || DEFAULT_DECALS[0], total = calcSinglePrice();
   var isFull = st.mode === "full";
@@ -4137,6 +4210,40 @@ $("open-cart").onclick = openDrawer;
 $("close-cart").onclick = closeDrawer;
 $("backdrop").onclick = closeDrawer;
 
+function closeBeklebeUpsell() {
+  $("beklebe-upsell").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function openBeklebeUpsell() {
+  $("beklebe-upsell").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+$("beklebe-upsell-no").onclick = function() {
+  closeBeklebeUpsell();
+  openSummaryPage();
+};
+
+$("beklebe-upsell-yes").onclick = function() {
+  st.items.push({
+    id: st.nextId++,
+    addon: true,
+    title: "Perfektes Beklebe-Set",
+    kitName: "Perfektes Beklebe-Set",
+    short: "Beklebe-Set",
+    modeName: "Zubehör",
+    img: "images/extraproducts/pordukt_heatgun.jpeg",
+    price: 45,
+    customerName: "",
+    customerEmail: ""
+  });
+  saveCartToStorage();
+  renderDrawer();
+  closeBeklebeUpsell();
+  openSummaryPage();
+};
+
 function openThankYou(userName, summaryText, requestNumber, customerEmailSent) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
@@ -4216,13 +4323,25 @@ async function loadShopSettings() {
     });
 
     var dynamicProducts = (data.products || []).map(function(product, index) {
+      var showbikeImages = [
+        "images/showbike/pic1.jpg",
+        "images/showbike/pic2.jpg",
+        "images/showbike/pic3.jpg",
+        "images/showbike/pic4.jpg",
+        "images/showbike/pic5.jpg",
+        "images/showbike/pic6.jpg",
+        "images/showbike/pic7.jpeg",
+        "images/showbike/pic8.jpeg",
+        "images/showbike/pic9.jpg"
+      ];
+      var showbikeImage = showbikeImages[index % showbikeImages.length];
       return {
         id: DEFAULT_DECALS.length + index,
         n: product.name,
         short: product.short_name || product.name,
         badge: "",
-        img: product.image_url,
-        images: product.image_url ? [product.image_url] : [],
+        img: showbikeImage,
+        images: [showbikeImage],
         price: Number(product.price) || 0,
         needed: "Marke, Modell, Baujahr, Startnummer, Finish",
         dynamic: true
@@ -4276,6 +4395,12 @@ function buildInquiryFromItems(items, customerEmail) {
   items.forEach(function(it, idx) {
     lines.push("");
     lines.push("=== KIT #" + (idx + 1) + " ===");
+    if (it.addon) {
+      lines.push("Type: Zubehör");
+      lines.push("Item: " + it.kitName);
+      lines.push("Price: " + fmtEur(it.price));
+      return;
+    }
     lines.push("Tier: " + it.modeName);
     lines.push("Kit: " + it.kitName);
     lines.push("Color: " + it.colorName);
@@ -4303,7 +4428,9 @@ function buildInquiryFromItems(items, customerEmail) {
     esc(deliveryName) + " · " + fmtEur(calcShippingFee()) +
     (st.deliveryMethod === "luxury" ? "<br>" + esc(st.deliveryAddress).replace(/\n/g, "<br>") : "") + "<br>" +
     items.map(function(it, idx) {
-      return (idx + 1) + ". <strong>" + esc(it.kitName) + "</strong> (" + esc(it.colorName) + ") – " + esc(it.brand) + " " + esc(it.model) + " (" + fmtEur(it.price) + ")";
+      return (idx + 1) + ". <strong>" + esc(it.kitName) + "</strong>" +
+        (it.addon ? "" : " (" + esc(it.colorName) + ") – " + esc(it.brand) + " " + esc(it.model)) +
+        " (" + fmtEur(it.price) + ")";
     }).join("<br>") +
     (emailVal ? "<br>E-Mail: <strong>" + esc(emailVal) + "</strong>" : "");
 }
@@ -4339,6 +4466,21 @@ function renderSummaryPage() {
   renderTotals();
 
   box.innerHTML = st.items.map(function(it, idx) {
+    if (it.addon) {
+      return (
+        '<div class="summary-item">' +
+          slot(it.img, esc(it.short), "1/1", "#2563eb") +
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15.5px">' +
+              '<span>' + (idx + 1) + '. ' + esc(it.kitName) + '</span>' +
+              '<span style="white-space:nowrap">' + fmtEur(it.price) + '</span>' +
+            '</div>' +
+            '<div class="cart-specs">Zubehör</div>' +
+            '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
     var isEditing = st.editingId === it.id;
     var colorOpts = C.filter(function(c) { return !c.multi; }).map(function(col) {
       return '<option value="' + col.n + '"' + (col.n === it.colorName ? ' selected' : '') + '>' + col.n + '</option>';
@@ -4401,6 +4543,16 @@ function renderSummaryPage() {
   }).join("");
 
   fullBox.innerHTML = st.items.map(function(it, idx) {
+    if (it.addon) {
+      return (
+        '<div class="full-summary-block">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800">' +
+            '<span>Zubehör #' + (idx + 1) + ': ' + esc(it.kitName) + '</span>' +
+            '<span>' + fmtEur(it.price) + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }
     return (
       '<div class="full-summary-block">' +
         '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:800">' +
@@ -4494,20 +4646,23 @@ function renderDrawer() {
   renderTotals();
 
   var html = st.items.map(function(it) {
+    var itemSpecs = it.addon
+      ? '<div class="cart-specs">Zubehör</div>'
+      : '<div class="cart-specs">' +
+          it.modeName + '<br>' +
+          'Bike: ' + esc(it.brand) + ' ' + esc(it.model) + '<br>' +
+          'Base: ' + it.base + ' · Finish: ' + it.finish +
+          (esc(it.raceNumber) ? '<br>Race #: ' + esc(it.raceNumber) : '') +
+          (it.extraName ? '<br>Extra: ' + it.extraName : '') +
+          (it.serviceOption ? '<br>Bekleb-Service: ' + esc(it.serviceOption) : '') +
+          (it.files && it.files.length ? '<br>Files:' + itemPhotos(it) : '') +
+        '</div>';
     return (
       '<div class="cart-item">' +
         slot(it.img, esc(it.short) || esc(it.kitName), "1/1", it.colorHex) +
         '<div>' +
           '<div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>' + esc(it.title) + '</span><span style="white-space:nowrap">' + fmtEur(it.price) + '</span></div>' +
-          '<div class="cart-specs">' +
-            it.modeName + '<br>' +
-            'Bike: ' + esc(it.brand) + ' ' + esc(it.model) + '<br>' +
-            'Base: ' + it.base + ' · Finish: ' + it.finish +
-            (esc(it.raceNumber) ? '<br>Race #: ' + esc(it.raceNumber) : '') +
-            (it.extraName ? '<br>Extra: ' + it.extraName : '') +
-            (it.serviceOption ? '<br>Bekleb-Service: ' + esc(it.serviceOption) : '') +
-            (it.files && it.files.length ? '<br>Files:' + itemPhotos(it) : '') +
-          '</div>' +
+          itemSpecs +
           '<button type="button" class="remove-btn" data-remove-id="' + it.id + '">✕ ' + t("dr_remove") + '</button>' +
         '</div>' +
       '</div>'
@@ -4763,7 +4918,7 @@ $("add-to-cart").onclick = function() {
   }
 
   renderDrawer();
-  openSummaryPage();
+  openBeklebeUpsell();
 };
 
 $("send-mail-btn").onclick = function() { openSummaryPage(); };
