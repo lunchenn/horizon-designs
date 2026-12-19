@@ -790,6 +790,35 @@ textarea { min-height: 72px; resize: vertical; }
 .material-option-name { font-size: 12.5px; font-weight: 850; line-height: 1.25; }
 .material-option-hint { color: var(--muted); font-size: 10.5px; font-weight: 550; line-height: 1.35; }
 .material-help { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.heatgun-addon-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 42%) 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid #b8c2d1;
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+.heatgun-addon-card:has(#heatgun-addon:checked) {
+  border: 2px solid #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, .14);
+  padding: 9px;
+}
+.heatgun-addon-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+.heatgun-addon-content { display: grid; gap: 6px; min-width: 0; }
+.heatgun-addon-title { font-size: 15px; font-weight: 850; line-height: 1.25; }
+.heatgun-addon-description { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.heatgun-addon-price { color: #dc2626; font-size: 16px; font-weight: 900; }
+.heatgun-addon-card input { width: 20px; height: 20px; accent-color: #dc2626; }
 .pill-btn {
   border: 1px solid #b8c2d1; background: var(--surface); color: var(--ink);
   border-radius: var(--radius); padding: 10px 12px;
@@ -1552,6 +1581,10 @@ textarea { min-height: 72px; resize: vertical; }
 @media (max-width: 560px) {
   .product-grid, .rev-grid, .footer-grid, .gal-grid, .perk-list, .mode-switch, .inline-edit-panel, .full-summary-meta { grid-template-columns: 1fr; }
   .material-options.base-options, .material-options.finish-options { grid-template-columns: 1fr; }
+  .heatgun-addon-card { grid-template-columns: 1fr auto; }
+  .heatgun-addon-card img { grid-column: 1 / -1; height: 220px; }
+  .heatgun-addon-content { grid-column: 1; }
+  .heatgun-addon-card input { grid-column: 2; grid-row: 2; }
   .crash-panel { grid-template-columns: 1fr; padding: 26px 22px; gap: 22px; }
   .crash-actions { justify-items: stretch; min-width: 0; }
   .crash-actions .btn { width: 100%; min-width: 0; }
@@ -2042,9 +2075,14 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span class="material-option-hint" data-i18n="fin_glitter_hint">Feine Glitzerpartikel funkeln im Licht.</span>
               </button>
             </div>
-            <label style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:13px;font-weight:700;cursor:pointer">
-              <input type="checkbox" id="heatgun-addon" style="margin-top:2px">
-              <span>Heißluftgebläse &amp; Rakel dazu <b>(+€45,00)</b></span>
+            <label class="heatgun-addon-card" for="heatgun-addon">
+              <img src="images/extraproducts/pordukt_heatgun.jpeg" alt="Heißluftgebläse mit Rakel">
+              <span class="heatgun-addon-content">
+                <span class="heatgun-addon-title">Heißluftgebläse &amp; Rakel dazu</span>
+                <span class="heatgun-addon-description">Hilfsmittel für eine saubere Montage deines Dekors.</span>
+                <span class="heatgun-addon-price">+€45,00</span>
+              </span>
+              <input type="checkbox" id="heatgun-addon" aria-label="Heißluftgebläse und Rakel dazu wählen">
             </label>
           </div>
             </div>
