@@ -2042,6 +2042,10 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
                 <span class="material-option-hint" data-i18n="fin_glitter_hint">Feine Glitzerpartikel funkeln im Licht.</span>
               </button>
             </div>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:13px;font-weight:700;cursor:pointer">
+              <input type="checkbox" id="heatgun-addon" style="margin-top:2px">
+              <span>Heißluftgebläse &amp; Rakel dazu <b>(+€45,00)</b></span>
+            </label>
           </div>
             </div>
 
@@ -2567,25 +2571,6 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     <button class="btn outline full" id="copy-btn" type="button" style="margin-top:8px" data-i18n="dr_copy">Anfrage-Text kopieren</button>
   </div>
 </aside>
-
-<!-- Beklebe-Set Upsell -->
-<div class="upsell-backdrop" id="beklebe-upsell" role="dialog" aria-modal="true" aria-labelledby="beklebe-upsell-title">
-  <div class="upsell-modal">
-    <h2 class="disp" id="beklebe-upsell-title">Perfektes Beklebe-Set dazu?</h2>
-    <p>Für ein sauberes Ergebnis beim Anbringen deines Dekors.</p>
-    <div class="upsell-product">
-      <img src="images/extraproducts/pordukt_heatgun.jpeg" alt="Perfektes Beklebe-Set">
-      <div>
-        <strong>Perfektes Beklebe-Set</strong>
-        <span>Als Zusatz zum Dekor: <b>€45,00</b></span>
-      </div>
-    </div>
-    <div class="upsell-actions">
-      <button type="button" class="btn outline" id="beklebe-upsell-no">Nein danke</button>
-      <button type="button" class="btn accent" id="beklebe-upsell-yes">Set für €45 dazu</button>
-    </div>
-  </div>
-</div>
 
 <!-- Animated Thank You Window (Modal) -->
 <div class="ty-backdrop" id="ty-backdrop" role="dialog" aria-modal="true" aria-labelledby="ty-headline">
@@ -3225,6 +3210,7 @@ var st = {
   sort: "featured",
   base: "Standardfolie",
   finish: "Matt",
+  heatgunAddon: false,
   files: [],
   items: initialCart,
   nextId: computedNextId,
@@ -3824,40 +3810,10 @@ function createProductCard(d) {
   return card;
 }
 
-function createBeklebeSetCard() {
-  var card = document.createElement("div");
-  card.className = "product-card";
-  card.innerHTML =
-    '<div class="product-media">' +
-      '<span class="product-badge">Zubehör</span>' +
-      slot("images/extraproducts/pordukt_heatgun.jpeg", "Perfektes Beklebe-Set", "4/3", "#2563eb") +
-      '<div class="quick-add">In den Warenkorb</div>' +
-    '</div>' +
-    '<h3 class="product-title">Perfektes Beklebe-Set</h3>' +
-    '<div class="product-meta"><span>Zubehör</span><span class="product-price">€55,00</span></div>';
-  card.onclick = function() {
-    st.items.push({
-      id: st.nextId++,
-      addon: true,
-      title: "Perfektes Beklebe-Set",
-      kitName: "Perfektes Beklebe-Set",
-      short: "Beklebe-Set",
-      modeName: "Zubehör",
-      img: "images/extraproducts/pordukt_heatgun.jpeg",
-      price: 55,
-      customerName: "",
-      customerEmail: ""
-    });
-    saveCartToStorage();
-    renderDrawer();
-    openSummaryPage();
-  };
-  return card;
-}
-
 function calcSinglePrice() {
   var s = basePrice();
   s += effectSurcharge(st.base, st.finish);
+  if ($("heatgun-addon") && $("heatgun-addon").checked) s += 45;
   var extraSel = $("extra-parts");
   if (extraSel && +extraSel.value > 0) s += +extraSel.value;
   return s;
@@ -3875,7 +3831,7 @@ function recalcItemPrice(it) {
     "20 Mini Headlights": PRICE_EXTRA_HEADLIGHTS
   };
   DYNAMIC_EXTRAS.forEach(function(extra) { extraMap[extra.name] = extra.price; });
-  return base + effectSurcharge(it.base, it.finish) + (extraMap[it.extraName || ""] || 0);
+  return base + effectSurcharge(it.base, it.finish) + (it.heatgunAddon ? 45 : 0) + (extraMap[it.extraName || ""] || 0);
 }
 
 function calcSubtotal() {
@@ -4085,8 +4041,6 @@ function render() {
   var g = $("grid");
   g.innerHTML = "";
   sorted.forEach(function(d) { g.appendChild(createProductCard(d)); });
-  g.appendChild(createBeklebeSetCard());
-
   var d = D[st.d] || DEFAULT_DECALS[0], total = calcSinglePrice();
   var isFull = st.mode === "full";
   var displayTitle = isFull ? t("full_kit_title") : d.n;
@@ -4210,40 +4164,6 @@ $("open-cart").onclick = openDrawer;
 $("close-cart").onclick = closeDrawer;
 $("backdrop").onclick = closeDrawer;
 
-function closeBeklebeUpsell() {
-  $("beklebe-upsell").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-function openBeklebeUpsell() {
-  $("beklebe-upsell").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-$("beklebe-upsell-no").onclick = function() {
-  closeBeklebeUpsell();
-  openSummaryPage();
-};
-
-$("beklebe-upsell-yes").onclick = function() {
-  st.items.push({
-    id: st.nextId++,
-    addon: true,
-    title: "Perfektes Beklebe-Set",
-    kitName: "Perfektes Beklebe-Set",
-    short: "Beklebe-Set",
-    modeName: "Zubehör",
-    img: "images/extraproducts/pordukt_heatgun.jpeg",
-    price: 45,
-    customerName: "",
-    customerEmail: ""
-  });
-  saveCartToStorage();
-  renderDrawer();
-  closeBeklebeUpsell();
-  openSummaryPage();
-};
-
 function openThankYou(userName, summaryText, requestNumber, customerEmailSent) {
   var labelName = (userName || (st.lang === "en" ? "RIDER" : "FAHRER")).toUpperCase();
   if (st.lang === "en") {
@@ -4274,6 +4194,7 @@ $("gal").innerHTML = MEDIA.bikes.map(function(b) {
     '</div></section>';
 }).join("");
 $("extra-parts").onchange = render;
+$("heatgun-addon").onchange = render;
 
 async function loadShopSettings() {
   try {
@@ -4413,6 +4334,7 @@ function buildInquiryFromItems(items, customerEmail) {
     lines.push("Design / Color Changes: " + (it.changes || "–"));
     lines.push("Print Base: " + it.base);
     lines.push("Finish: " + it.finish);
+    lines.push("Heißluftgebläse & Rakel: " + (it.heatgunAddon ? "Ja (+€45)" : "Nein"));
     lines.push("Extra Printed Parts: " + (it.extraName || "–"));
     lines.push("Bekleb-Service: " + (it.serviceOption || "–"));
     lines.push("Bike Pictures: " + (it.files && it.files.length ? it.files.join(", ") : "–"));
@@ -4565,6 +4487,7 @@ function renderSummaryPage() {
           '<div>Plastics: <strong>' + (esc(it.plastics) || "–") + '</strong></div>' +
           '<div>Startnummer: <strong>' + (esc(it.raceNumber) || "–") + '</strong></div>' +
           '<div>Print Base / Finish: <strong>' + it.base + ' / ' + it.finish + '</strong></div>' +
+          '<div>Heißluftgebläse &amp; Rakel: <strong>' + (it.heatgunAddon ? "Ja (+€45)" : "Nein") + '</strong></div>' +
           '<div>Extra-Teile: <strong>' + (it.extraName || "–") + '</strong></div>' +
           '<div>Bekleb-Service: <strong>' + (esc(it.serviceOption) || "–") + '</strong></div>' +
           '<div>Text / Logos: <strong>' + (esc(it.textLogo) || "–") + '</strong></div>' +
@@ -4894,6 +4817,7 @@ $("add-to-cart").onclick = function() {
     changes: v("wunsch"),
     base: st.base,
     finish: st.finish,
+    heatgunAddon: $("heatgun-addon") ? $("heatgun-addon").checked : false,
     extraName: extraName,
     serviceOption: selectedService,
     files: st.files.slice(),
@@ -4918,7 +4842,7 @@ $("add-to-cart").onclick = function() {
   }
 
   renderDrawer();
-  openBeklebeUpsell();
+  openSummaryPage();
 };
 
 $("send-mail-btn").onclick = function() { openSummaryPage(); };
