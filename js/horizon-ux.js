@@ -110,4 +110,18 @@
     window.addEventListener("resize", syncBar);
     syncBar();
   }
+
+  /* 6. Preis-Effekt: kurzes "Aufploppen", wenn sich der Betrag wirklich ändert */
+  ["#price", "#btn-price", "#summary-total", "#drawer-total"].forEach(function (sel) {
+    var el = $(sel);
+    if (!el) return;
+    var last = el.textContent;
+    new MutationObserver(function () {
+      if (el.textContent === last) return;
+      last = el.textContent;
+      el.classList.remove("bump");
+      void el.offsetWidth;
+      el.classList.add("bump");
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
 })();
