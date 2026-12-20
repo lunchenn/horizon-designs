@@ -1,0 +1,16 @@
+{
+  "name": "horizon-designs",
+  "version": "1.0.0",
+  "description": "Horizon Designs frontend relaunch",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "webpack --mode production",
+    "dev": "webpack-dev-server --open"
+  },
+  "dependencies": {
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.1",
+    "webpack-dev-server": "^4.13.2"
+  }
+}
