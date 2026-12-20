@@ -491,6 +491,55 @@ body.has-buybar { padding-bottom: 86px; }
   .collection-header { padding: 26px 0 34px; margin-bottom: 24px; }
 }
 
+/* Lesbarkeit auf hellen Flächen: nie helle Schrift auf weiße Hintergründe setzen. */
+:root {
+  --redesign-muted: #475569;
+}
+
+.collection-toolbar,
+.config-wizard,
+.pdp-info,
+.summary-card,
+.full-summary-card,
+.newsletter-box,
+.track-card,
+.legal-box,
+.cookie-modal,
+.ty-modal,
+.upsell-modal {
+  color: var(--ink);
+}
+
+.collection-toolbar :is(p, small),
+.config-wizard :is(p, small, .cfg-subnote),
+.pdp-info :is(p, small),
+.summary-card :is(p, small),
+.full-summary-card :is(p, small),
+.newsletter-box :is(p, small),
+.track-card :is(p, small),
+.legal-box :is(p, small) {
+  color: var(--redesign-muted);
+}
+
+.material-option-name,
+.material-option-hint,
+.form-label,
+.cfg-section-title,
+.config-progress-label,
+.summary-card,
+.full-summary-card {
+  color: var(--ink);
+}
+
+.mode-btn:not(.active) {
+  color: #334155;
+}
+
+.mode-btn.active {
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+
 /* ==========================================================================
    15. KONFIGURATOR – Effekte, Spacing, Anordnung (Semi & Full Custom)
    ========================================================================== */

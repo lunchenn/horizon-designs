@@ -2696,7 +2696,7 @@ var C = [
 ];
 
 var DEFAULT_DECALS = [
-  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"", images:["images/showbike/pic1.jpg","images/showbike/pic2.jpg","images/showbike/pic3.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
+  {id:0, n:"Raceline", short:"Raceline", badgeKey:"b_new", img:"images/raceline/firstpicraceline.jpg", images:["images/raceline/firstpicraceline.jpg","images/raceline/raceline1.jpg","images/raceline/raceline2.jpg"], needed:"Marke, Modell, Baujahr, Startnummer, Finish"}
 ];
 
 var D = DEFAULT_DECALS.slice();
@@ -4282,32 +4282,43 @@ async function loadShopSettings() {
       extraSelect.append(option);
     });
 
-    var dynamicProducts = (data.products || []).map(function(product, index) {
-      var showbikeImages = [
-        "images/showbike/pic1.jpg",
-        "images/showbike/pic2.jpg",
-        "images/showbike/pic3.jpg",
-        "images/showbike/pic4.jpg",
-        "images/showbike/pic5.jpg",
-        "images/showbike/pic6.jpg",
-        "images/showbike/pic7.jpeg",
-        "images/showbike/pic8.jpeg",
-        "images/showbike/pic9.jpg"
-      ];
-      var showbikeImage = showbikeImages[index % showbikeImages.length];
-      return {
-        id: DEFAULT_DECALS.length + index,
-        n: product.name,
-        short: product.short_name || product.name,
-        badge: "",
-        img: showbikeImage,
-        images: [showbikeImage],
+    var normalizeProductName = function(value) {
+      return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    };
+    var racelineImages = [
+      "images/raceline/firstpicraceline.jpg",
+      "images/raceline/raceline1.jpg",
+      "images/raceline/raceline2.jpg"
+    ];
+    D = DEFAULT_DECALS.map(function(item) { return Object.assign({}, item); });
+    (data.products || []).forEach(function(product, index) {
+      var name = String(product.name || "").trim();
+      var shortName = String(product.short_name || name).trim();
+      var isRaceline = normalizeProductName(name) === "raceline" || normalizeProductName(shortName) === "raceline";
+      var configuredImage = String(product.image_url || "").trim();
+      var images = isRaceline
+        ? racelineImages
+        : (configuredImage ? [configuredImage] : []);
+      var existingIndex = D.findIndex(function(item) {
+        return normalizeProductName(item.n) === normalizeProductName(name)
+          || normalizeProductName(item.short) === normalizeProductName(shortName);
+      });
+      var catalogItem = {
+        id: existingIndex >= 0 ? D[existingIndex].id : DEFAULT_DECALS.length + index,
+        n: name,
+        short: shortName,
+        badge: existingIndex >= 0 ? D[existingIndex].badge || "" : "",
+        img: images[0] || "",
+        images: images,
         price: Number(product.price) || 0,
         needed: "Marke, Modell, Baujahr, Startnummer, Finish",
         dynamic: true
       };
+      if (existingIndex >= 0) D[existingIndex] = Object.assign({}, D[existingIndex], catalogItem);
+      else D.push(catalogItem);
     });
-    D = DEFAULT_DECALS.concat(dynamicProducts);
+    D[0].img = racelineImages[0];
+    D[0].images = racelineImages;
     D[0].price = PRICE_SEMI;
 
     st.items.forEach(function(item) {
