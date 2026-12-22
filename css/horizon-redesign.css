@@ -309,7 +309,7 @@ html[lang="en"] .l-de, html:not([lang="en"]) .l-en { display: none; }
 .config-nav .btn { min-width: 120px; }
 
 /* Formularfelder */
-input[type="text"], input[type="email"], input[type="number"], select, textarea {
+input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea {
   border-radius: 12px; border-color: #c6cfdd; padding: 12px 14px;
 }
 input:hover, select:hover, textarea:hover { border-color: #9fb1cf; }

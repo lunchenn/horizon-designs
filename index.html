@@ -686,7 +686,7 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
 }
 .form-label span.opt { font-weight: 500; color: var(--muted); font-size: 12px; }
 
-input[type="text"], input[type="email"], input[type="number"], select, textarea {
+input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea {
   width: 100%; font-size: 14px; color: var(--ink);
   background: var(--surface); border: 1px solid #b8c2d1; border-radius: var(--radius);
   padding: 10px 13px; transition: border-color .15s, box-shadow .15s, background .15s;
@@ -1707,9 +1707,9 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
 /* Touch-Geräte: iOS zoomt bei <16px Schrift in Eingabefeldern – das verhindern wir; Tap-Ziele mind. 44px */
 @media (pointer: coarse) {
-  input[type="text"], input[type="email"], input[type="number"], select, textarea,
+  input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea,
   .coupon-row input, .newsletter-row input[type="email"], .multi-hex { font-size: 16px; }
-  input[type="text"], input[type="email"], input[type="number"], select { min-height: 46px; }
+  input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select { min-height: 46px; }
   .btn, .mode-btn { min-height: 44px; }
   .icon-btn { min-width: 44px; min-height: 44px; }
   .kit-chip { min-height: 40px; padding: 8px 15px; }
