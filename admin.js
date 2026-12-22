@@ -319,6 +319,7 @@ function getChangedFields(original, payload) {
   }
   if (original.name !== payload.name) changed.push("Name");
   if (original.email !== payload.email) changed.push("E-Mail");
+  if ((original.whatsapp || "") !== payload.whatsapp) changed.push("WhatsApp");
   if (original.total !== payload.total) changed.push("Gesamtbetrag");
   if (original.details !== payload.details) changed.push("Anfragedetails");
   if ((original.admin_notes || "") !== payload.admin_notes) changed.push("Interne Notizen");
@@ -403,6 +404,7 @@ function selectInquiry(requestNumber) {
   document.querySelector("#status").value = inquiry.status;
   document.querySelector("#name").value = inquiry.name;
   document.querySelector("#email").value = inquiry.email;
+  document.querySelector("#whatsapp").value = inquiry.whatsapp || "";
   document.querySelector("#total").value = inquiry.total;
   document.querySelector("#details").value = inquiry.details;
   document.querySelector("#admin-notes").value = inquiry.admin_notes;
@@ -556,6 +558,7 @@ form.addEventListener("submit", async (event) => {
     status: document.querySelector("#status").value,
     name: document.querySelector("#name").value.trim(),
     email: document.querySelector("#email").value.trim(),
+    whatsapp: document.querySelector("#whatsapp").value.trim(),
     total: document.querySelector("#total").value.trim(),
     details: document.querySelector("#details").value,
     admin_notes: document.querySelector("#admin-notes").value,

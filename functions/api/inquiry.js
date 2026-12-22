@@ -111,11 +111,15 @@ async function handleInquiry({ request, env }) {
 
   const email = String(body.email || "").trim();
   const name = String(body.name || "").trim();
+  const whatsapp = String(body.whatsapp || "").trim();
   const total = String(body.total || "").trim();
   const details = String(body.text || "");
   const discountCode = String(body.discount_code || "").trim().toUpperCase().slice(0, 24);
   if (!/^\S+@\S+\.\S+$/.test(email) || email.length > 254) return json({ success: false, message: "Bad email" }, 400);
   if (!name || name.length > 200) return json({ success: false, message: "Bad name" }, 400);
+  if (whatsapp && (!/^[+\d][\d\s().\/\-]*$/.test(whatsapp) || whatsapp.replace(/\D/g, "").length < 7 || whatsapp.replace(/\D/g, "").length > 15)) {
+    return json({ success: false, message: "Bad WhatsApp number" }, 400);
+  }
   if (!total || total.length > 50) return json({ success: false, message: "Bad total" }, 400);
   if (!details.trim() || details.length > 50000) return json({ success: false, message: "Bad inquiry details" }, 400);
 
@@ -158,9 +162,9 @@ async function handleInquiry({ request, env }) {
   const createdAt = new Date().toISOString();
   try {
     await env.INQUIRIES_DB.prepare(
-      "INSERT INTO inquiries (request_number, name, email, total, discount_code, details, status, email_status, created_at, updated_at) " +
-      "VALUES (?, ?, ?, ?, ?, ?, 'new', 'pending', ?, ?)"
-    ).bind(requestNumber, name, email, total, discountCode, details, createdAt, createdAt).run();
+      "INSERT INTO inquiries (request_number, name, email, whatsapp, total, discount_code, details, status, email_status, created_at, updated_at) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, 'new', 'pending', ?, ?)"
+    ).bind(requestNumber, name, email, whatsapp, total, discountCode, details, createdAt, createdAt).run();
   } catch (error) {
     console.error("D1 insert failed", error);
     return json({ success: false, message: "Could not save inquiry" }, 500);
@@ -238,7 +242,8 @@ async function handleInquiry({ request, env }) {
   const adminHtml =
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#111827;max-width:640px">' +
     '<h2 style="margin:0 0 4px">Neue Anfrage ' + escapeHtml(requestNumber) + ' – ' + escapeHtml(name) + '</h2>' +
-    '<p style="margin:0 0 16px;color:#526071">' + escapeHtml(email) + ' · Gesamt: <strong>' + escapeHtml(total) + '</strong></p>' +
+    '<p style="margin:0 0 16px;color:#526071">' + escapeHtml(email) +
+    (whatsapp ? ' · WhatsApp: ' + escapeHtml(whatsapp) : '') + ' · Gesamt: <strong>' + escapeHtml(total) + '</strong></p>' +
     '<pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;background:#f3f4f6;border-radius:8px;padding:14px;margin:0">' +
     escapeHtml(details) + '</pre>' + images + '</div>';
 

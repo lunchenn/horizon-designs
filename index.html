@@ -2141,6 +2141,10 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
               <label class="form-label" id="lbl-mail-el" for="mail"><span data-i18n="lbl_email">Deine E-Mail *</span></label>
               <input type="email" id="mail" autocomplete="email" data-i18n-ph="ph_email" placeholder="deine@email.com">
             </div>
+            <div>
+              <label class="form-label" id="lbl-whatsapp-el" for="whatsapp"><span data-i18n="lbl_whatsapp">WhatsApp-Nummer (optional)</span></label>
+              <input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" data-i18n-ph="ph_whatsapp" placeholder="+43 123 456789">
+            </div>
           </div>
 
           <div class="capacity-box">
@@ -2817,6 +2821,7 @@ var I18N = {
     no_file: 'Keine ausgewählt',
     sec_contact: 'KONTAKT',
     lbl_name: 'Dein Name *', ph_name: 'Dein Name', lbl_email: 'Deine E-Mail *', ph_email: 'deine@email.com',
+    lbl_whatsapp: 'WhatsApp-Nummer (optional)', ph_whatsapp: '+43 123 456789',
     cap_title: 'ERSTER ENTWURF IN MAX. 48 H',
     cap_body: 'Gedruckt wird erst nach deiner ausdrücklichen Freigabe.',
     btn_req_proof: 'Weiter zur Anfrage',
@@ -2899,7 +2904,7 @@ var I18N = {
     tbl_r2_l: '§ 165 Abs. 3 TKG 2021 / Art. 6 Abs. 1 lit. f DSGVO; bis zur Änderung oder Löschung.',
     tbl_r3_p: 'Optionale Komfort-Voreinstellungen (nur bei aktiver Zustimmung).',
     tbl_r3_l: 'Art. 6 Abs. 1 lit. a DSGVO (Einwilligung); jederzeit widerrufbar über „Cookie-Einstellungen“.',
-    priv_h2_3: '3. Anfrage-Übermittlung', priv_p_3: 'Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Bei Auswahl des Luxusversands wird die Lieferadresse zur Abwicklung und Prüfung des Liefergebiets in den Anfragedetails gespeichert. Die Anfrage einschließlich dieser Adresse (bei Luxusversand) und gegebenenfalls ausgewählter Bike-Fotos wird über Resend an <code>horizondecalsx@gmail.com</code> gesendet. Du erhältst eine Bestätigung mit Anfragenummer sowie E-Mail-Benachrichtigungen zu Statusänderungen. Mit Anfragenummer und Bestell-E-Mail-Adresse kannst du den Auftragsfortschritt einschließlich Bestelldetails und ausdrücklich für Kunden verfasster Notizen abrufen. Interne Admin-Notizen bleiben privat. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.',
+    priv_h2_3: '3. Anfrage-Übermittlung',     priv_p_3: 'Wenn du deine Anfrage abschickst, werden deine Angaben zur Bearbeitung und für Rückfragen in einer Cloudflare-D1-Datenbank gespeichert. Eine optional angegebene WhatsApp-Nummer wird ebenfalls für mögliche Kontaktaufnahme gespeichert. Bei Auswahl des Luxusversands wird die Lieferadresse zur Abwicklung und Prüfung des Liefergebiets in den Anfragedetails gespeichert. Die Anfrage einschließlich dieser Adresse (bei Luxusversand) und gegebenenfalls ausgewählter Bike-Fotos wird über Resend an <code>horizondecalsx@gmail.com</code> gesendet. Du erhältst eine Bestätigung mit Anfragenummer sowie E-Mail-Benachrichtigungen zu Statusänderungen. Mit Anfragenummer und Bestell-E-Mail-Adresse kannst du den Auftragsfortschritt einschließlich Bestelldetails und ausdrücklich für Kunden verfasster Notizen abrufen. Interne Admin-Notizen bleiben privat. Bike-Fotos werden per E-Mail übertragen und nicht in der Datenbank gespeichert.',
     priv_h2_4: '4. Hosting, Schriftarten & Deine Rechte', priv_p_4: 'Der Hosting-Anbieter verarbeitet technisch notwendige Verbindungsdaten (Server-Logfiles). Schriftarten werden über Google Fonts geladen. Dir stehen nach der DSGVO jederzeit die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch und Beschwerde bei der Österreichischen Datenschutzbehörde (Barichgasse 40–42, 1030 Wien) zu.',
     terms_h1: 'Hinweise & Bedingungen', terms_p: 'Infos zu Design-Proof, Warenkorb-Speicherung, EU-Lieferung und Sonderanfertigung.',
     terms_h2_1: '1. Design-Proof, Warenkorb & Ablauf', terms_p_1: 'Deine Dekore werden im Warenkorb gespeichert, damit du sie vor dem Absenden prüfen, bearbeiten oder entfernen kannst. Nach deiner Anfrage erhältst du deinen ersten Entwurf in max. 48 h. Anpassungen sind bis zu deiner Freigabe inklusive.',
@@ -3048,6 +3053,7 @@ var I18N = {
     no_file: 'No file selected',
     sec_contact: 'CONTACT',
     lbl_name: 'Your Name *', ph_name: 'Your Name', lbl_email: 'Your Email *', ph_email: 'you@example.com',
+    lbl_whatsapp: 'WhatsApp number (optional)', ph_whatsapp: '+43 123 456789',
     cap_title: 'FIRST PROOF IN MAX. 48H',
     cap_body: 'Nothing is printed until you explicitly approve it.',
     btn_req_proof: 'Continue to inquiry',
@@ -3128,7 +3134,7 @@ var I18N = {
     tbl_r2_l: '§ 165(3) TKG 2021 / Art. 6(1)(f) GDPR; until changed or cleared.',
     tbl_r3_p: 'Optional convenience preferences (only when explicitly enabled).',
     tbl_r3_l: 'Art. 6(1)(a) GDPR (Consent); withdrawable anytime via “Cookie Settings”.',
-    priv_h2_3: '3. Inquiry Submission', priv_p_3: 'When you submit an inquiry, your details are stored in a Cloudflare D1 database so we can process and follow up on it. If you choose luxury delivery, the delivery address is included in the inquiry details so we can arrange delivery and check the service area. The inquiry, including this address when luxury delivery is selected, and any selected bike photos are sent via Resend to <code>horizondecalsx@gmail.com</code>. You receive a confirmation with an inquiry number and email notifications about status changes. You can look up order progress, order details, and notes explicitly written for customers using the inquiry number and checkout email address. Internal admin notes remain private. Bike photos are sent by email and are not stored in the database.',
+    priv_h2_3: '3. Inquiry Submission',     priv_p_3: 'When you submit an inquiry, your details are stored in a Cloudflare D1 database so we can process and follow up on it. An optional WhatsApp number is also stored for possible contact. If you choose luxury delivery, the delivery address is included in the inquiry details so we can arrange delivery and check the service area. The inquiry, including this address when luxury delivery is selected, and any selected bike photos are sent via Resend to <code>horizondecalsx@gmail.com</code>. You receive a confirmation with an inquiry number and email notifications about status changes. You can look up order progress, order details, and notes explicitly written for customers using the inquiry number and checkout email address. Internal admin notes remain private. Bike photos are sent by email and are not stored in the database.',
     priv_h2_4: '4. Hosting, Fonts & Your Rights', priv_p_4: 'The hosting provider processes technically necessary connection logs. Fonts are loaded via Google Fonts. Under GDPR you have rights of access, rectification, erasure, restriction, data portability, objection, and lodging a complaint with the Austrian Data Protection Authority (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna).',
     terms_h1: 'Terms & Notes', terms_p: 'Details on design proof, cart storage, EU shipping and custom fabrication.',
     terms_h2_1: '1. Design Proof, Cart & Process', terms_p_1: 'Your decals are saved in the cart so you can review, edit or remove them before submitting. After your inquiry you receive your first proof in max. 48h. Revisions are included until approval.',
@@ -3259,6 +3265,7 @@ var st = {
   lastText: "",
   lastSubject: "",
   lastEmail: "",
+  lastWhatsapp: "",
   lastSummaryHtml: "",
   lastCustomerName: "",
   fileObjs: [],
@@ -4335,7 +4342,9 @@ function buildInquiryFromItems(items, customerEmail) {
   var first = items[0] || {};
   var emailVal = (customerEmail || first.customerEmail || "").trim();
   var nameVal = (first.customerName || emailVal || "Kunde").trim();
+  var whatsappVal = (first.customerWhatsapp || "").trim();
   st.lastCustomerName = nameVal;
+  st.lastWhatsapp = whatsappVal;
 
   var totalNum = calcCartTotal();
   var totalStr = fmtEur(totalNum);
@@ -4352,7 +4361,8 @@ function buildInquiryFromItems(items, customerEmail) {
     "",
     "--- CONTACT ---",
     "Name: " + nameVal,
-    "Email: " + emailVal
+    "Email: " + emailVal,
+    "WhatsApp: " + (whatsappVal || "–")
   ];
 
   if (st.deliveryMethod === "luxury") {
@@ -4683,6 +4693,7 @@ function postInquiry(att) {
         subject: st.lastSubject,
         name: st.lastCustomerName,
         email: st.lastEmail,
+        whatsapp: st.lastWhatsapp,
         total: fmtEur(calcCartTotal()),
         discount_code: calcDiscount() > 0 ? st.coupon : "",
         text: st.lastText,
@@ -4807,7 +4818,10 @@ $("add-to-cart").onclick = function() {
   var modelVal = v("modell");
   var nameVal = v("name");
   var mailVal = v("mail");
+  var whatsappVal = v("whatsapp");
   var mailOk = /^\S+@\S+\.\S+$/.test(mailVal);
+  var whatsappDigits = whatsappVal.replace(/\D/g, "");
+  var whatsappOk = !whatsappVal || (/^[+\d][\d\s().\/\-]*$/.test(whatsappVal) && whatsappDigits.length >= 7 && whatsappDigits.length <= 15);
 
   var okBrand = !!brandSelected;
   var okCustomBrand = !isOther || !!customBrandVal;
@@ -4820,8 +4834,9 @@ $("add-to-cart").onclick = function() {
   markField("modell", "lbl-modell-el", okModel);
   markField("name", "lbl-name-el", okName);
   markField("mail", "lbl-mail-el", mailOk);
+  markField("whatsapp", "lbl-whatsapp-el", whatsappOk);
 
-  if (!okBrand || !okCustomBrand || !okModel || !okName || !mailOk || !okColor) {
+  if (!okBrand || !okCustomBrand || !okModel || !okName || !mailOk || !whatsappOk || !okColor) {
     $("err").textContent = (!okColor && okBrand && okCustomBrand && okModel && okName && mailOk) ? t("multi_err") : t("err_req");
     var firstBad = document.querySelector(".field-invalid") || (!okColor ? $("multi-box") : null);
     if (firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -4872,7 +4887,8 @@ $("add-to-cart").onclick = function() {
     serviceOption: selectedService,
     files: st.files.slice(),
     customerName: nameVal,
-    customerEmail: mailVal
+    customerEmail: mailVal,
+    customerWhatsapp: whatsappVal
   });
   st.fileStore[st.items[st.items.length - 1].id] = st.fileObjs.slice();
   st.fileObjs = [];

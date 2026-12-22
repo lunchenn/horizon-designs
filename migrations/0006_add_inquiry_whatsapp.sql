@@ -1,0 +1,2 @@
+ALTER TABLE inquiries
+ADD COLUMN whatsapp TEXT NOT NULL DEFAULT '';
