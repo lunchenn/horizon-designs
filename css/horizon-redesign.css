@@ -710,9 +710,41 @@ body.has-buybar { padding-bottom: 86px; }
 .dropzone { padding: 20px 16px; }
 
 /* ---- 15.7 Preis-Effekt (Klasse setzt horizon-ux.js) ---- */
-.bump { animation: bump .5s var(--ease); }
-@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.14); color: var(--accent); } 100% { transform: scale(1); } }
-.pdp-price, #btn-price { display: inline-block; transform-origin: left center; }
+.bump {
+  animation: price-highlight .55s var(--ease);
+  border-radius: 8px;
+  background: rgba(47,107,255,.11);
+  box-shadow: 0 0 0 5px rgba(47,107,255,.11);
+  color: var(--accent-hover);
+}
+@keyframes price-highlight {
+  0%, 100% { background: rgba(47,107,255,0); box-shadow: 0 0 0 0 rgba(47,107,255,0); }
+  35% { background: rgba(47,107,255,.11); box-shadow: 0 0 0 5px rgba(47,107,255,.11); }
+}
+.pdp-price, #btn-price { display: inline-block; }
+.price-change-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+  animation: price-note-in .18s ease-out;
+}
+.price-change-note.is-down { background: #dcfce7; color: #15803d; }
+@keyframes price-note-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ---- 15.8 Mobil ---- */
 @media (max-width: 560px) {

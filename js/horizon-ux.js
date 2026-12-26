@@ -111,17 +111,53 @@
     syncBar();
   }
 
-  /* 6. Preis-Effekt: kurzes "Aufploppen", wenn sich der Betrag wirklich ändert */
+  /* 6. Preisänderung dezent im Layout anzeigen, ohne über Bilder oder Inhalte zu liegen */
+  function euroAmount(text) {
+    var match = String(text).match(/([\d.,]+)/);
+    if (!match) return null;
+    var normalized = match[1].replace(/\./g, "").replace(",", ".");
+    var amount = Number(normalized);
+    return isFinite(amount) ? amount : null;
+  }
+
+  function formatDelta(amount) {
+    var sign = amount >= 0 ? "+" : "−";
+    var abs = Math.abs(amount).toFixed(2).replace(".", ",");
+    return sign + "€" + abs;
+  }
+
   ["#price", "#btn-price", "#summary-total", "#drawer-total"].forEach(function (sel) {
     var el = $(sel);
     if (!el) return;
     var last = el.textContent;
+    var noteTimer = null;
     new MutationObserver(function () {
       if (el.textContent === last) return;
+      var before = euroAmount(last);
       last = el.textContent;
+      var after = euroAmount(last);
       el.classList.remove("bump");
       void el.offsetWidth;
       el.classList.add("bump");
+      setTimeout(function () {
+        el.classList.remove("bump");
+      }, 600);
+
+      var oldNote = el.nextElementSibling;
+      if (oldNote && oldNote.classList.contains("price-change-note")) oldNote.remove();
+      if (before !== null && after !== null) {
+        var delta = after - before;
+        if (Math.abs(delta) > 0.001) {
+          var note = document.createElement("span");
+          note.className = "price-change-note" + (delta < 0 ? " is-down" : "");
+          note.textContent = formatDelta(delta);
+          el.insertAdjacentElement("afterend", note);
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(function () {
+            note.remove();
+          }, 1800);
+        }
+      }
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
