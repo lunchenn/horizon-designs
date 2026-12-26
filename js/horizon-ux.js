@@ -136,6 +136,23 @@
       var before = euroAmount(last);
       last = el.textContent;
       var after = euroAmount(last);
+      if (sel === "#price") {
+        var liveValue = $("#pdp-live-price-value");
+        var liveChange = $("#pdp-live-price-change");
+        if (liveValue) liveValue.textContent = last;
+        if (liveChange && before !== null && after !== null) {
+          var liveDelta = after - before;
+          if (Math.abs(liveDelta) > 0.001) {
+            liveChange.textContent = formatDelta(liveDelta);
+            liveChange.classList.toggle("is-down", liveDelta < 0);
+            liveChange.hidden = false;
+            clearTimeout(liveChange._hideTimer);
+            liveChange._hideTimer = setTimeout(function () {
+              liveChange.hidden = true;
+            }, 1800);
+          }
+        }
+      }
       el.classList.remove("bump");
       void el.offsetWidth;
       el.classList.add("bump");

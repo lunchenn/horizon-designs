@@ -487,6 +487,46 @@ button, input, select, textarea { font-family: inherit; max-width: 100%; }
   margin-top: 18px;
 }
 .pdp-gallery { position: sticky; top: 88px; }
+.pdp-live-price {
+  position: relative;
+  z-index: 5;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 10px auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  border: 1px solid rgba(47,107,255,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 24px rgba(15,23,42,.13);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+.pdp-live-price-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.pdp-live-price strong {
+  color: var(--ink);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1;
+}
+.pdp-live-price-change {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 900;
+}
+.pdp-live-price-change.is-down { background: #dcfce7; color: #15803d; }
 [hidden] { display: none !important; }
 #s-big .img.f img, #gal .img.f img, #s-hero .img.f img, #s-full-custom .img.f img { cursor: zoom-in; }
 .lb { position: fixed; inset: 0; z-index: 200; background: rgba(10,14,22,0.94); }
@@ -1930,6 +1970,11 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
 
       <div class="pdp-grid">
         <div class="pdp-gallery">
+          <div class="pdp-live-price" id="pdp-live-price" aria-live="polite">
+            <span class="pdp-live-price-label">Live-Gesamt</span>
+            <strong id="pdp-live-price-value">€200,00</strong>
+            <span class="pdp-live-price-change" id="pdp-live-price-change" hidden></span>
+          </div>
           <div id="s-big"></div>
           <div class="pdp-thumbs" id="pdp-thumbs"></div>
           <div style="margin-top:16px;font-size:12px;font-weight:700;color:var(--muted)" data-i18n="switch_design">DESIGN WECHSELN:</div>
