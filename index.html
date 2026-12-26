@@ -1828,6 +1828,27 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
         <div class="product-grid" id="home-featured-grid"></div>
       </div>
     </section>
+
+    <section class="section home-comparison-section">
+      <div class="w">
+        <div class="section-head">
+          <div>
+            <h2 class="disp">Standard oder Dekor?</h2>
+            <p>Ziehe den Regler, um den Unterschied direkt zu sehen.</p>
+          </div>
+        </div>
+        <section class="bike-comparison" aria-label="Standard und Dekor Vergleich">
+          <div class="bike-comparison-stage">
+            <img class="bike-comparison-base" src="images/slider/standart.png" alt="Motorrad in Standardansicht">
+            <img class="bike-comparison-overlay" src="images/slider/decals.png" alt="Motorrad mit Dekor">
+            <div class="bike-comparison-divider" aria-hidden="true"><span class="bike-comparison-handle">↔</span></div>
+            <input class="bike-comparison-range" type="range" min="0" max="100" value="50" aria-label="Vergleich zwischen Standard und Dekor verschieben">
+            <span class="bike-comparison-label bike-comparison-label-before">Standard</span>
+            <span class="bike-comparison-label bike-comparison-label-after">Dekor</span>
+          </div>
+        </section>
+      </div>
+    </section>
   </div>
 
   <!-- VIEW 2: SEMI CUSTOM COLLECTION (€200) -->
@@ -2323,16 +2344,6 @@ a, button, label, select, .btn, .mode-btn, .kit-chip, .gal-thumb { touch-action:
     </div>
 
     <div class="w" style="padding-bottom:72px">
-      <section class="bike-comparison" aria-label="Standard und Dekor Vergleich">
-        <div class="bike-comparison-stage">
-          <img class="bike-comparison-base" src="images/slider/standart.png" alt="Motorrad in Standardansicht">
-          <img class="bike-comparison-overlay" src="images/slider/decals.png" alt="Motorrad mit Dekor">
-          <div class="bike-comparison-divider" aria-hidden="true"><span class="bike-comparison-handle">↔</span></div>
-          <input class="bike-comparison-range" type="range" min="0" max="100" value="50" aria-label="Vergleich zwischen Standard und Dekor verschieben">
-          <span class="bike-comparison-label bike-comparison-label-before">Standard</span>
-          <span class="bike-comparison-label bike-comparison-label-after">Dekor</span>
-        </div>
-      </section>
       <div class="gal-grid" id="gal"></div>
       <div style="text-align:center;margin-top:44px">
         <a href="#semi-custom" data-route="semi-custom" class="btn accent" data-i18n="bikes_btn">Semi Custom Kits ansehen</a>
