@@ -739,3 +739,91 @@ body.has-buybar { padding-bottom: 86px; }
   .brand-ticker-row { animation: none; flex-wrap: wrap; width: auto; }
   .bt-set:nth-child(2) { display: none; }
 }
+
+/* Gallery before/after comparison */
+.bike-comparison {
+  max-width: 1080px;
+  margin: 0 auto 44px;
+}
+.bike-comparison-stage {
+  --comparison-position: 50%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2500 / 1745;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  touch-action: pan-y;
+}
+.bike-comparison-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.bike-comparison-overlay {
+  clip-path: inset(0 0 0 var(--comparison-position));
+}
+.bike-comparison-divider {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: var(--comparison-position);
+  width: 2px;
+  transform: translateX(-1px);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(15,23,42,.18);
+  pointer-events: none;
+}
+.bike-comparison-handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 5px 16px rgba(15,23,42,.28);
+}
+.bike-comparison-range {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.bike-comparison-label {
+  position: absolute;
+  z-index: 5;
+  bottom: 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.78);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+}
+.bike-comparison-label-before { left: 18px; }
+.bike-comparison-label-after { right: 18px; }
+@media (max-width: 760px) {
+  .bike-comparison { margin-bottom: 32px; }
+  .bike-comparison-handle { width: 38px; height: 38px; font-size: 18px; }
+  .bike-comparison-label { bottom: 10px; font-size: 11px; padding: 5px 9px; }
+  .bike-comparison-label-before { left: 10px; }
+  .bike-comparison-label-after { right: 10px; }
+}

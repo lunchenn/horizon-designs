@@ -125,3 +125,21 @@
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
+
+(function () {
+  "use strict";
+  var comparisons = document.querySelectorAll(".bike-comparison");
+  Array.prototype.forEach.call(comparisons, function (comparison) {
+    var stage = comparison.querySelector(".bike-comparison-stage");
+    var range = comparison.querySelector(".bike-comparison-range");
+    if (!stage || !range) return;
+
+    function update() {
+      stage.style.setProperty("--comparison-position", range.value + "%");
+    }
+
+    range.addEventListener("input", update);
+    range.addEventListener("change", update);
+    update();
+  });
+})();
